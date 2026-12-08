@@ -3,23 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meu perfil · Do Átomo à Célula</title>
 <script>try{var t=localStorage.getItem('atc-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Do Átomo à Célula · Monitoria</title>
+<meta name="description" content="Plataforma de estudo da disciplina Do Átomo à Célula (UnB Ceilândia), organizada pelos 4 módulos e provas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../core/style.css">
+<link rel="stylesheet" href="core/style.css">
 </head>
 <body>
 <header class="top"><div class="topin">
- <a class="brand" href="../"><i>⚛</i>Do Átomo à Célula</a>
+ <a class="brand" href="./"><i>⚛</i>Do Átomo à Célula</a>
  <span style="flex:1"></span>
  <span id="conta"></span>
 </div></header>
-<main id="main"><p class="mut">Carregando…</p></main>
-<script src="../core/config.js"></script>
+<main id="main">
+ <section class="hero" style="grid-template-columns:1fr">
+  <div><span class="chip c1">UnB Ceilândia · Monitoria de ATC</span>
+   <h1>Estude cada prova passo a passo</h1>
+   <p class="lead">A disciplina tem 4 módulos e cada um fecha com uma prova. Escolha o módulo da sua próxima prova: tem trilhas curtas, questões das provas antigas com gabarito comentado, simulado e um tutor que explica seus erros.</p>
+  </div>
+ </section>
+ <div class="mods" id="mods"></div>
+ <div class="card" style="margin-top:6px">
+  <h2 style="margin-top:0">Como funciona</h2>
+  <p>Você pode usar sem conta: o progresso fica salvo neste navegador. Se entrar com o Google, o progresso vai junto para qualquer aparelho, e a monitoria consegue ver quais assuntos a turma mais erra para preparar os encontros.</p>
+  <p class="mut sm" id="privlink"></p>
+ </div>
+ <p class="pgfoot">Feito pela monitoria de Do Átomo à Célula a partir das aulas e das provas antigas corrigidas pelo professor.</p>
+</main>
+<script src="core/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../core/nuvem.js"></script>
-<script src="../core/menu.js"></script>
-<script src="perfil.js"></script>
+<script src="core/nuvem.js"></script>
+<script src="core/menu.js"></script>
+<script>
+(function(){
+ const C=window.ATC_CONFIG,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function local(n){try{const s=JSON.parse(localStorage.getItem('atc-m'+n+'-v1')||'null');if(!s)return null;
+   const lic=Object.values(s.lic||{}).filter(x=>x&&x.done).length,q=Object.keys(s.q||{}).length;return (lic||q)?{lic,q}:null;}catch(e){return null}}
+ document.getElementById('mods').innerHTML=C.modulos.map(m=>{const l=m.pronto&&local(m.n);
+  const inner=`<span class="num">${m.n}</span><b style="font-size:19px">Módulo ${m.n} · P${m.n}</b><span style="font-weight:600">${esc(m.nome)}</span><span class="mut sm">${esc(m.resumo)}</span>
+   <span class="tag ${m.pronto?'on':''}">${m.pronto?(l?`${l.lic} trilhas concluídas · ${l.q} questões`:'Disponível'):'Em breve'}</span>`;
+  return m.pronto?`<a class="modc" style="--mc:${m.cor}" href="modulo-${m.n}/">${inner}</a>`:`<div class="modc off" style="--mc:${m.cor}" aria-disabled="true">${inner}</div>`;}).join('');
+ if(window.NUVEM&&NUVEM.ativo){document.getElementById('privlink').innerHTML='<button class="btn sm" id="vpriv">O que acontece com meus dados?</button>';}
+ document.addEventListener('click',e=>{if(e.target&&e.target.id==='vpriv'){document.querySelector('#btnEntrar')?document.querySelector('#btnEntrar').click():document.querySelector('#btnPriv')&&document.querySelector('#btnPriv').click();}});
+})();
+</script>
 </body>
 </html>
