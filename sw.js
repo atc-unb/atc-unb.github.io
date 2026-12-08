@@ -1,10 +1,11 @@
 /* Deixa o site abrir sem internet. Arquivos do site: tenta a rede primeiro (para pegar a versão nova)
    e usa a cópia guardada se a rede falhar ou demorar. Login e banco (Supabase) nunca passam por aqui. */
-const VERSAO='atc-2026-12-08b';
+const VERSAO='atc-2026-12-08c';
 const BASE=[
   './','index.html','privacidade.html','manifest.webmanifest',
   'core/style.css','core/app.js','core/menu.js','core/nuvem.js','core/config.js',
   'perfil/','perfil/perfil.js',
+  'modulo-2/','modulo-2/modulo.js','modulo-2/licoes.js','modulo-2/questoes.js','modulo-2/figuras.js','modulo-2/tutor.js',
   'modulo-4/','modulo-4/modulo.js','modulo-4/licoes.js','modulo-4/questoes.js','modulo-4/figuras.js','modulo-4/tutor.js',
   'icons/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>Promise.all(BASE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()));});
