@@ -9,7 +9,7 @@ const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 
 const N={ativo:false,pronto:false,user:null,admin:false,nome:'',
-  salvar(){},resposta(){},entrar(){},sair(){}};
+  salvar(){},resposta(){},entrar(){},sair(){},async reportar(){return false;}};
 window.NUVEM=N;
 
 const slot=()=>document.getElementById('conta');
@@ -43,7 +43,7 @@ function avisoPrivacidade(paraEntrar){
   d.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="privt">
    <h2 id="privt" style="margin-top:0">Antes de entrar</h2>
    <p>O login serve para salvar seu progresso e para a monitoria saber quais assuntos a turma mais erra.</p>
-   <p><b>O que fica guardado:</b> seu nome e e-mail do Google, as questões que você respondeu (acertou ou errou) e as trilhas que fez.</p>
+   <p><b>O que fica guardado:</b> seu nome e e-mail do Google, as questões que você respondeu (acertou ou errou), as trilhas que fez e os avisos de erro que você mandar.</p>
    <p><b>Quem vê:</b> só o monitor responsável, no painel da monitoria. Nada disso vale nota nem vai para o professor com seu nome.</p>
    <p><b>Quanto tempo:</b> os dados são apagados no fim do semestre ${esc(C.semestre||'')}. Você pode pedir para apagar antes a qualquer momento.</p>
    <p class="mut sm">Não quer entrar? Tudo bem: o site funciona igual sem login, e o progresso fica só neste navegador.</p>
@@ -71,6 +71,10 @@ N.sair=async()=>{const uid=N.user&&N.user.id;await flush();await sb.auth.signOut
   if(window.ATC)ATC.redraw();};
 
 let fila=[],tSalvar=null,ultimoEstado=null,tFila=null;
+const FK='atc-fila';
+function guardarFila(){try{if(fila.length)localStorage.setItem(FK,JSON.stringify(fila.slice(-500)));else localStorage.removeItem(FK);}catch(e){}}
+function recuperarFila(){try{const f=JSON.parse(localStorage.getItem(FK)||'[]');if(Array.isArray(f)&&f.length&&N.user){fila=f.filter(r=>r&&r.user_id===N.user.id).concat(fila);}localStorage.removeItem(FK);}catch(e){}}
+N.reportar=async r=>{try{const {error}=await sb.from('reportes').insert({modulo:MOD?MOD.n:0,item:String(r.item).slice(0,40),tipo:r.tipo||'outro',texto:String(r.texto||'').slice(0,1000),trecho:String(r.trecho||'').slice(0,500)});return !error;}catch(e){return false;}};
 N.resposta=r=>{if(!N.user||!MOD)return;fila.push({user_id:N.user.id,modulo:MOD.n,item:r.item,trilha:r.trilha,ok:r.ok,como:r.como});
   clearTimeout(tFila);tFila=setTimeout(flush,4000);if(fila.length>=20)flush();};
 N.salvar=st=>{if(!N.user||!MOD)return;ultimoEstado=st;clearTimeout(tSalvar);tSalvar=setTimeout(enviarEstado,3000);};
@@ -78,10 +82,11 @@ async function enviarEstado(){if(!N.user||!MOD||!ultimoEstado)return;const st=ul
   const {error}=await sb.from('progresso').upsert({user_id:N.user.id,modulo:MOD.n,estado:st,atualizado_em:new Date().toISOString()});
   if(error){ultimoEstado=ultimoEstado||st;}}
 async function flush(){clearTimeout(tFila);if(fila.length&&N.user){const lote=fila.splice(0,fila.length);
-  const {error}=await sb.from('respostas').insert(lote);if(error)fila=lote.concat(fila);}
+  let error=null;try{({error}=await sb.from('respostas').insert(lote));}catch(e){error=e;}if(error){fila=lote.concat(fila);guardarFila();}else guardarFila();}
   if(ultimoEstado){clearTimeout(tSalvar);await enviarEstado();}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();});
-window.addEventListener('pagehide',()=>{flush();});
+window.addEventListener('pagehide',()=>{guardarFila();flush();});
+window.addEventListener('online',()=>{flush();});
 
 async function aoEntrar(user){
   if(N.user&&N.user.id===user.id)return;
@@ -90,6 +95,7 @@ async function aoEntrar(user){
   desenhar();
   try{await sb.from('perfis').upsert({id:user.id,email:user.email,nome:N.nome,semestre:C.semestre||null,consentiu_em:lsGet(CONSENT),ultimo_acesso:new Date().toISOString()});}catch(e){}
   try{const {data}=await sb.rpc('eh_admin');N.admin=!!data;}catch(e){N.admin=false;}
+  recuperarFila();if(fila.length)flush();
   desenhar();
   if(MOD&&window.ATC)await sincronizar();
   if(window.ATC)ATC.redraw();

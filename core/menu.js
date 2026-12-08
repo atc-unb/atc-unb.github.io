@@ -44,6 +44,25 @@ function resumoLocal(n){try{const s=JSON.parse(localStorage.getItem('atc-m'+n+'-
   const u=window.NUVEM&&NUVEM.user;if(s.uid&&u&&s.uid!==u.id)return null;
   const lic=Object.values(s.lic||{}).filter(x=>x&&x.done).length,q=Object.keys(s.q||{}).length;return (lic||q)?{lic,q}:null;}catch(e){return null}}
 
+/* ---------- App instalável ---------- */
+(function(){const h=document.head;const add=(t,a)=>{const e=document.createElement(t);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));h.appendChild(e);};
+  if(!h.querySelector('link[rel=manifest]'))add('link',{rel:'manifest',href:RAIZ+'manifest.webmanifest'});
+  if(!h.querySelector('meta[name=theme-color]'))add('meta',{name:'theme-color',content:'#4b2373'});
+  if(!h.querySelector('link[rel=apple-touch-icon]'))add('link',{rel:'apple-touch-icon',href:RAIZ+'icons/apple-180.png'});
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register(RAIZ+'sw.js').catch(()=>{}));})();
+let pedidoInstalar=null;
+const instalado=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const ehIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedidoInstalar=e;redesenhar();});
+window.addEventListener('appinstalled',()=>{pedidoInstalar=null;redesenhar();});
+function instalar(){if(pedidoInstalar){const p=pedidoInstalar;pedidoInstalar=null;p.prompt();p.userChoice.finally(()=>redesenhar());return;}
+  let d=document.getElementById('instbox');if(d)d.remove();d=document.createElement('div');d.id='instbox';d.className='modal';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML=`<div class="mbox" style="max-width:460px"><h2 style="margin-top:0">Instalar no celular</h2>${ehIOS()?
+   `<ol class="inst"><li>No Safari, toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima).</li><li>Role e toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. O ícone do ATC aparece junto dos seus apps.</li></ol>`:
+   `<ol class="inst"><li>Abra o menu do navegador (os três pontinhos no canto).</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme. O ícone do ATC aparece junto dos seus apps.</li></ol>`}
+   <p class="sm mut">Depois de instalado, o site abre em tela cheia e funciona mesmo sem internet. O que você responder offline vai para a sua conta quando a conexão voltar.</p><button class="btn pri" id="instok">Entendi</button></div>`;
+  document.body.appendChild(d);const f=()=>d.remove();d.addEventListener('click',e=>{if(e.target===d)f();});d.querySelector('#instok').onclick=f;d.querySelector('#instok').focus();}
+
 /* ---------- Menu ---------- */
 const IC={
  casa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>',
@@ -55,6 +74,7 @@ const IC={
  fonte:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l5-13 5 13M4.8 14.5h6.4"/><circle cx="18" cy="15.5" r="3"/><path d="M21 12v7"/></svg>',
  movimento:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1M3 3l18 18"/></svg>',
  foco:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ inst:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg>',
  mod:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/></svg>'};
 function resumoA11y(){const t={light:'Tema claro',dark:'Tema escuro',auto:'Tema do aparelho'}[escolhaTema()];const n=Object.keys(lerA11y()).length;
   return t+(n?` · ${n} ${n===1?'ajuste ativo':'ajustes ativos'}`:'');}
@@ -70,6 +90,7 @@ function desenharMenu(){const m=document.getElementById('amenu');if(!m)return;
      ${MOD?item('#inicio',IC.mod,`Início do Módulo ${MOD.n}`,false):''}
      ${item(RAIZ+'perfil/',IC.perfil,'Meu perfil e estatísticas',PAG==='perfil')}
      ${N.admin?item(RAIZ+'painel/',IC.painel,'Painel do monitor',PAG==='painel'):''}
+     ${!instalado()?`<button type="button" class="mi macc" data-menu="instalar">${IC.inst}<span class="mtx2"><span>Instalar no celular</span><span class="xs mut">abre como app e funciona sem internet</span></span></button>`:''}
     </div>
     <div class="msec"><span class="mtit">Módulos</span>${mods}</div>
     <div class="msec">
@@ -108,6 +129,7 @@ function montar(){
     if(e.target.closest('[data-menu=limpar]')){e.stopPropagation();limparA11y();const x=m.querySelector('[data-menu=a11y]');x&&x.focus();return;}
     if(e.target.closest('[data-menu=a11y]')){e.stopPropagation();abertoA11y=!abertoA11y;try{localStorage.setItem('atc-a11y-aberto',abertoA11y?'1':'0')}catch(e){}redesenhar();
       const x=m.querySelector('[data-menu=a11y]');x&&x.focus();if(abertoA11y){const bx=document.getElementById('a11ybox');bx&&bx.scrollIntoView({block:'nearest'});}return;}
+    if(e.target.closest('[data-menu=instalar]')){fechar();instalar();return;}
     if(e.target.closest('[data-menu=entrar]')){fechar();const en=document.getElementById('btnEntrar');en&&en.click();return;}
     if(e.target.closest('a'))fechar();});
   document.addEventListener('click',e=>{if(!wrap.contains(e.target))fechar();});
@@ -115,5 +137,5 @@ function montar(){
   try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',desenharBotaoTema);}catch(e){}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',montar);else montar();
-window.ATCMENU={aplicarTema,temaAtual,trocarA11y,limparA11y};
+window.ATCMENU={aplicarTema,temaAtual,trocarA11y,limparA11y,instalar};
 })();

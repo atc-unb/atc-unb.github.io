@@ -1,7 +1,17 @@
 {
 /* ================= Menu do módulo ================= */
-(function(){const L={inicio:'Início',trilhas:'Trilhas',treino:'Treinar',provas:'Provas antigas',simulado:'Simulado',lab:'Laboratório',montar:'Montagens',cartoes:'Flashcards',erro:'Caça ao erro',lacunas:'Lacunas',dissertativas:'Dissertativas',caderno:'Caderno de erros',vespera:'Resumo'};
-  const nav=document.getElementById('nav');if(nav)nav.innerHTML=['inicio'].concat(window.MOD.recursos).map(k=>`<a href="#${k}">${L[k]||k}</a>`).join('');
+const NOMES={inicio:'Início',trilhas:'Trilhas',treino:'Treino rápido',provas:'Provas antigas',simulado:'Simulado',lab:'Laboratório',montar:'Montagens',cartoes:'Flashcards',erro:'Caça ao erro',lacunas:'Lacunas',dissertativas:'Dissertativas',caderno:'Caderno de erros',vespera:'Resumo da véspera',praticar:'Praticar',revisar:'Revisar'};
+const GRUPOS=[
+ {k:'inicio',nome:'Início',href:'#inicio',rotas:['inicio'],ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>'},
+ {k:'estudar',nome:'Estudar',href:'#trilhas',rotas:['trilhas'],ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 012-2h12v16H6a2 2 0 00-2 2zm0 0a2 2 0 002 2h12"/></svg>'},
+ {k:'praticar',nome:'Praticar',href:'#praticar',rotas:['praticar','treino','provas','simulado','erro','lacunas','dissertativas','montar','lab'],ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>'},
+ {k:'revisar',nome:'Revisar',href:'#revisar',rotas:['revisar','cartoes','caderno','vespera'],ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>'}];
+const grupoDe=h=>h.startsWith('licao-')?'estudar':(GRUPOS.find(g=>g.rotas.includes(h))||GRUPOS[0]).k;
+(function(){
+  const links=GRUPOS.map(g=>`<a href="${g.href}" data-g="${g.k}">${g.ic}<span>${g.nome}</span></a>`).join('');
+  const nav=document.getElementById('nav');if(nav){nav.innerHTML=links;nav.setAttribute('aria-label','Seções do módulo');}
+  const bn=document.createElement('nav');bn.id='bnav';bn.className='bnav';bn.setAttribute('aria-label','Seções do módulo');bn.innerHTML=links;document.body.appendChild(bn);
+  document.body.classList.add('combnav');
   const b=document.getElementById('brand');if(b)b.innerHTML=`<i>${window.MOD.n}</i>Módulo ${window.MOD.n}`;
   document.documentElement.style.setProperty('--mod',window.MOD.cor||'#5b2a86');})();
 /* ================= Utilidades ================= */
@@ -22,10 +32,12 @@ const srcchip=s=>s?`<span class="chip src">${esc(s)}</span>`:'';
 /* ================= Estado salvo ================= */
 const MOD=window.MOD;
 const KEY='atc-m'+MOD.n+'-v1';
-let ST={q:{},lic:{},fc:{},xp:0,days:0,last:'',combo:0,best:0,sims:[]};
+let ST={q:{},lic:{},fc:{},xp:0,days:0,last:'',combo:0,best:0,sims:[],hoje:{d:'',n:0},meta:20};
 function limpo(v){const b={q:{},lic:{},fc:{},xp:0,days:0,last:'',combo:0,best:0,sims:[]};if(!v||typeof v!=='object')return b;const o=Object.assign(b,v);
   ['q','lic','fc'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={};});if(!Array.isArray(o.sims))o.sims=[];
-  ['xp','days','combo','best'].forEach(k=>{if(typeof o[k]!=='number'||!isFinite(o[k]))o[k]=0;});if(typeof o.last!=='string')o.last='';return o;}
+  ['xp','days','combo','best'].forEach(k=>{if(typeof o[k]!=='number'||!isFinite(o[k]))o[k]=0;});if(typeof o.last!=='string')o.last='';
+  if(!o.hoje||typeof o.hoje!=='object'||typeof o.hoje.d!=='string'||typeof o.hoje.n!=='number')o.hoje={d:'',n:0};
+  if(typeof o.meta!=='number'||!(o.meta>=5&&o.meta<=200))o.meta=20;return o;}
 try{const raw=localStorage.getItem(KEY);if(raw)ST=limpo(JSON.parse(raw));}catch(e){}
 const save=()=>{ST.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}if(window.NUVEM)NUVEM.salvar(ST);};
 window.ATC={get ST(){return ST},set ST(v){ST=limpo(v);try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}},KEY,redraw:()=>go()};
@@ -64,13 +76,16 @@ const W=[0,.25,.5,.75,.9,1];
 const qs=id=>ST.q[id]||{s:0,c:0,b:0,d:0,w:0};
 function touchDay(){const t=dayKey();if(ST.last!==t){const y=new Date();y.setDate(y.getDate()-1);ST.days=(ST.last===dayKey(y))?ST.days+1:1;ST.last=t;}}
 let REPLAY=false;
+const hojeN=()=>ST.hoje&&ST.hoje.d===dayKey()?ST.hoje.n:0;
+function contaHoje(){const d=dayKey();if(!ST.hoje||ST.hoje.d!==d)ST.hoje={d,n:0};ST.hoje.n++;
+  if(ST.hoje.n===ST.meta)setTimeout(()=>toast('Meta de hoje cumprida. Bom trabalho!'),400);}
 function rec(id,ok,how){if(REPLAY)return; // how: 'chute' | 'parcial'
   const s=Object.assign({},qs(id));s.s++;
   if(ok&&how!=='chute'&&how!=='parcial'){s.c++;s.b=Math.min(5,s.b+1);}
   else if(ok){s.c+=how==='parcial'?.5:1;s.b=Math.max(1,Math.min(s.b,1));}
   else{s.w++;s.b=1;s.lw=NOW();}
   s.d=NOW()+(ok&&!how?GAP[s.b]:2*60e3);
-  ST.q[id]=s;touchDay();
+  ST.q[id]=s;touchDay();contaHoje();
   if(ok){ST.xp+=how?5:10;ST.combo++;ST.best=Math.max(ST.best,ST.combo);if(ST.combo&&ST.combo%5===0)toast(`Sequência de ${ST.combo} acertos!`);}
   else{ST.xp+=2;ST.combo=0;}
   save();hud();
@@ -103,13 +118,57 @@ const ICON={
  resumo:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>'};
 
 /* ================= Rotas ================= */
-const ROUTES={inicio:vHome,trilhas:vTrilhas,treino:vTreino,provas:vProvas,simulado:vSimulado,lab:vLab,montar:vMontar,cartoes:vCartoes,erro:vErro,lacunas:vLacunas,dissertativas:vDiss,caderno:vCaderno,vespera:vVespera};
+const ROUTES={praticar:vPraticar,revisar:vRevisar,inicio:vHome,trilhas:vTrilhas,treino:vTreino,provas:vProvas,simulado:vSimulado,lab:vLab,montar:vMontar,cartoes:vCartoes,erro:vErro,lacunas:vLacunas,dissertativas:vDiss,caderno:vCaderno,vespera:vVespera};
 let S=null; // sessão de questões ativa
-function go(){S=null;LS=null;FC=null;let h=(location.hash||'#inicio').slice(1);if(ROUTES[h]&&h!=='inicio'&&!MOD.recursos.includes(h))h='inicio';
-  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h||(h.startsWith('licao-')&&a.getAttribute('href')==='#trilhas')));
+const HUBS=['praticar','revisar'];
+function go(){S=null;LS=null;FC=null;let h=(location.hash||'#inicio').slice(1);if(ROUTES[h]&&h!=='inicio'&&!HUBS.includes(h)&&!MOD.recursos.includes(h))h='inicio';
+  if(!ROUTES[h]&&!(h.startsWith('licao-')&&TR[h.slice(6)]))h='inicio';
+  const g=grupoDe(h);
+  document.querySelectorAll('#nav a,#bnav a').forEach(a=>{const on=a.dataset.g===g;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   if(h.startsWith('licao-')&&TR[h.slice(6)])vLicao(h.slice(6));else (ROUTES[h]||vHome)();
+  if((g==='praticar'||g==='revisar')&&!HUBS.includes(h))main.insertAdjacentHTML('afterbegin',subnav(g,h));
+  if(h!=='inicio')marcarLugar(h);
   window.scrollTo(0,0);hud();}
+function subnav(g,h){const G=GRUPOS.find(x=>x.k===g);const rs=G.rotas.filter(r=>!HUBS.includes(r)&&MOD.recursos.includes(r));
+  return `<nav class="subnav" aria-label="${G.nome}"><a class="subvolta" href="${G.href}">← ${G.nome}</a>${rs.map(r=>`<a href="#${r}" class="${r===h?'on':''}"${r===h?' aria-current="page"':''}>${NOMES[r]}</a>`).join('')}</nav>`;}
+/* guarda onde o aluno parou, para o "Continuar de onde parei" */
+function marcarLugar(h){let txt=NOMES[h]||h;if(h.startsWith('licao-')){const t=TR[h.slice(6)];txt=`Trilha ${t.id.slice(1)}: ${t.titulo}`;}
+  try{localStorage.setItem('atc-onde',JSON.stringify({m:MOD.n,h,txt,ts:Date.now()}))}catch(e){}}
 window.addEventListener('hashchange',go);
+
+/* ================= Catálogo dos modos ================= */
+const MODOS={
+ trilhas:['trilha','Trilhas passo a passo',()=>TRILHAS.length+' lições curtas com checagem a cada passo','~10 min cada'],
+ treino:['raio','Treino rápido',()=>'questões misturadas, primeiro o que você erra','~8 min'],
+ provas:['prova','Provas antigas',()=>'as afirmações reais das provas, com o gabarito','~15 min por prova'],
+ simulado:['relo','Simulado '+MOD.prova,()=>'30 questões no formato da prova, nota de 0 a 10','~40 min'],
+ erro:['lupa','Caça ao erro',()=>'ache a palavra que o professor trocou','~8 min'],
+ lacunas:['texto','Lacunas',()=>'escolha a palavra certa no texto','~5 min'],
+ dissertativas:['caneta','Dissertativas',()=>'escreva e compare com o gabarito','~15 min'],
+ montar:['puzzle','Montagens',()=>'forquilha, rotas das proteínas e moléculas','~5 min'],
+ lab:['lab','Laboratório',()=>'fita complementar, transcrição e tradução','~5 min'],
+ cartoes:['card','Flashcards',()=>CARDS.length+' cartões com repetição espaçada','~5 min'],
+ caderno:['erro','Caderno de erros',()=>'tudo o que você errou, para refazer','~5 min'],
+ vespera:['resumo','Resumo da véspera',()=>'o módulo inteiro em tabelas curtas','~20 min de leitura']};
+function modeCard(r,badge){const m=MODOS[r];if(!m)return '';return `<a class="mode" href="#${r}">${ICON[m[0]]}<b>${m[1]}</b><span>${m[2]()}</span><em class="tempo">${m[3]}</em>${badge?`<strong class="mbadge">${badge}</strong>`:''}</a>`;}
+const rotasDo=g=>GRUPOS.find(x=>x.k===g).rotas.filter(r=>!HUBS.includes(r)&&MOD.recursos.includes(r));
+function vencidas(){const now=NOW();return ITEMS.filter(i=>{const s=qs(i.id);return s.s&&s.d<=now&&s.b<5});}
+function fcVencidos(){const now=NOW();return CARDS.filter((c,i)=>{const s=ST.fc['c'+i];return s&&s.b&&s.d<=now;}).length;}
+function metaHTML(){const n=hojeN(),m=ST.meta,feito=n>=m;
+  return `<div class="meta"><div class="metatop"><span>Meta de hoje</span><b>${n} de ${m} respostas${feito?' ✓':''}</b></div><div class="bar"><i style="width:${Math.min(100,pct(n/m))}%;background:${feito?'var(--ok)':'var(--p1)'}"></i></div>
+   <div class="metach"><span class="xs mut">Mudar a meta:</span>${[10,20,40].map(x=>`<button class="chipb${x===m?' on':''}" data-act="meta" data-n="${x}" aria-pressed="${x===m}">${x}</button>`).join('')}</div></div>`;}
+
+/* ================= Praticar e Revisar ================= */
+function vPraticar(){
+  main.innerHTML=`<h1>Praticar</h1><p class="lead mut">Escolha um jeito de treinar. Na dúvida, comece pelo treino rápido: ele mistura os assuntos e traz primeiro o que você errou.</p>
+  <div class="row" style="margin:6px 0 18px"><button class="btn pri big" data-act="quinze">Estudar 15 minutos</button><span class="sm mut">o site escolhe as questões por você</span></div>
+  <div class="modes">${rotasDo('praticar').map(r=>modeCard(r)).join('')}</div>`;}
+function vRevisar(){const v=vencidas().length,f=fcVencidos(),e=ITEMS.filter(i=>qs(i.id).w>0&&qs(i.id).b<3).length;
+  main.innerHTML=`<h1>Revisar</h1><p class="lead mut">Revisar no momento certo é o que faz a matéria ficar. O site avisa quando uma questão ou um cartão está na hora de voltar.</p>
+  <div class="card revhoje">${v||f?`<p style="margin-top:0"><b>Para revisar agora:</b> ${v} ${v===1?'questão':'questões'} e ${f} ${f===1?'flashcard':'flashcards'}.</p>
+    <div class="row">${v?`<button class="btn g big" data-act="revisar">Revisar ${Math.min(v,20)} ${v===1?'questão':'questões'}</button>`:''}${f?`<button class="btn big" data-act="fcgo">Revisar flashcards</button>`:''}</div>`
+   :`<p style="margin:0">Nada vencido agora. Quando você responder questões e cartões, eles voltam aqui no dia certo.</p>`}</div>
+  <div class="modes" style="margin-top:16px">${rotasDo('revisar').map(r=>modeCard(r,r==='cartoes'&&f?f+' vencidos':r==='caderno'&&e?e+' para refazer':'')).join('')}</div>`;}
 
 /* ================= Início ================= */
 function examInfo(){if(!MOD.dataProva)return `Prepare-se para a ${MOD.prova}`;const n=new Date();const ex=new Date(MOD.dataProva+'T08:00:00');const d=Math.ceil((new Date(ex.getFullYear(),ex.getMonth(),ex.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
@@ -134,20 +193,21 @@ function vHome(){
   const o=overall(),nx=nextStep(),done=TRILHAS.filter(t=>ST.lic[t.id]&&ST.lic[t.id].done).length;
   const seen=Object.keys(ST.q).length,due=ITEMS.filter(i=>{const s=qs(i.id);return s.s&&s.d<=NOW()&&s.b<5}).length;
   const today=dayKey();const plan=MOD.plano||[];
+  const comecou=done>0||seen>=10;
+  const bNx=c=>nx.href?`<a class="btn ${c} big" href="${nx.href}">${esc(nx.txt)} →</a>`:`<button class="btn ${c} big" data-act="${nx.act}" data-t="${nx.t}">${esc(nx.txt)} →</button>`;
+  const b15=c=>`<button class="btn ${c} big" data-act="quinze">Estudar 15 minutos</button>`;
   main.innerHTML=`${helix()}<section class="hero"><div><span class="chip c1">Do Átomo à Célula · Módulo ${MOD.n} · ${MOD.prova}</span>
    <h1>${esc(MOD.titulo)}</h1>
    <p class="lead">${examInfo()}. Aprenda passo a passo e treine com as afirmações reais das provas antigas.</p>
-   <div class="row">${nx.href?`<a class="btn pri big" href="${nx.href}">${esc(nx.txt)} →</a>`:`<button class="btn pri big" data-act="${nx.act}" data-t="${nx.t}">${esc(nx.txt)} →</button>`}</div></div>
+   <div class="row">${comecou?b15('pri')+bNx(''):bNx('pri')+b15('')}</div>${metaHTML()}</div>
    <div class="ringbox">${ring(o)}</div></section>
   <div class="stats"><div class="stat"><b>${done}/${TRILHAS.length}</b><span>trilhas concluídas</span></div><div class="stat"><b>${seen}</b><span>questões já respondidas</span></div><div class="stat"><b>${due}</b><span>para revisar agora</span></div><div class="stat"><b>${ST.days||0} ${ST.days===1?'dia':'dias'}</b><span>seguidos · recorde ${ST.best} acertos</span></div></div>
   <h2>Mapa de progresso</h2><p class="mut sm">O domínio sobe quando você acerta a mesma ideia em dias e momentos diferentes. Errou, ela volta mais cedo. “Revisar” mostra quantas questões venceram agora.</p>
   ${progTable()}
   ${due?`<p><button class="btn g" data-act="revisar">Revisar as ${due} questões vencidas</button></p>`:''}
   ${plan.length?`<h2>Plano de estudo</h2><div class="plan">${plan.map(p=>`<div class="${p[0]===today?'now':''}"><b>${p[1]}</b>${p[2]}</div>`).join('')}</div>`:''}
-  <h2>Modos de estudo</h2>
-  <div class="modes">
-   ${[['#trilhas','trilha','Trilhas passo a passo',TRILHAS.length+' lições curtas com checagem a cada passo'],['#treino','raio','Treino rápido','questões misturadas, priorizando o que você erra'],['#provas','prova','Provas antigas','afirmações reais das provas antigas, com o gabarito'],['#simulado','relo','Simulado '+MOD.prova,'30 questões, nota de 0 a 10'],['#lab','lab','Laboratório','fita complementar, transcrição e tradução'],['#montar','puzzle','Montagens','forquilha, rotas das proteínas e moléculas'],['#cartoes','card','Flashcards',CARDS.length+' cartões com repetição espaçada'],['#erro','lupa','Caça ao erro','ache a palavra que o professor trocou'],['#lacunas','texto','Lacunas','escolha a palavra certa no texto (estilo 2025.2)'],['#dissertativas','caneta','Dissertativas','escreva e compare com a resposta do gabarito'],['#caderno','erro','Caderno de erros','tudo o que você errou, para refazer'],['#vespera','resumo','Resumo da véspera','o módulo inteiro em tabelas curtas']].filter(m=>MOD.recursos.includes(m[0].slice(1))).map(m=>`<a class="mode" href="${m[0]}">${ICON[m[1]]}<b>${m[2]}</b><span>${m[3]}</span></a>`).join('')}
-  </div>
+  <h2>Tudo o que dá para fazer</h2>
+  ${['estudar','praticar','revisar'].map(g=>`<h3 class="gtit">${GRUPOS.find(x=>x.k===g).nome}</h3><div class="modes">${rotasDo(g).map(r=>modeCard(r)).join('')}</div>`).join('')}
   <p><a class="btn" href="../">← Ver todos os módulos</a></p>
   <p class="pgfoot">${window.NUVEM&&NUVEM.user?'Seu progresso fica salvo na sua conta e neste navegador.':'Seu progresso fica salvo neste navegador. Entre com o Google para guardar na sua conta e continuar em outro aparelho.'} Feito a partir de anotações de aula e dos gabaritos das provas ${Object.keys(MOD.provas).join(', ')}.</p>`;}
 
@@ -233,7 +293,7 @@ function renderQ(it,el,cb,opt={}){
        <div class="keyl">${ks.map(k=>`<div class="${k[1]?'y':'n'}"><span>${k[1]?'✓':'✗'} ${esc(k[0])}</span>${k[2]?`<small>${esc(k[2])}</small>`:''}</div>`).join('')}</div>
        <p class="xs mut">A marcação procura palavras exatas. Se você disse o mesmo com outras palavras, conta como certo.</p>
        ${SAMPLE?`<div class="row"><button class="btn sm ai" data-a="cia">Corrigir meu texto com o tutor (IA)</button></div><div class="iaout2 iaout"></div>`:''}
-       <p class="sm">Como foi?</p><div class="row"><button class="btn" data-g="2">Acertei</button><button class="btn" data-g="1">Parcial</button><button class="btn" data-g="0">Errei</button></div></div>${tutorHTML(it,true)}`;
+       <p class="sm">Como foi?</p><div class="row"><button class="btn" data-g="2">Acertei</button><button class="btn" data-g="1">Parcial</button><button class="btn" data-g="0">Errei</button>${repBtn(it.id)}</div></div>${tutorHTML(it,true)}`;
       const cia=el.querySelector('[data-a=cia]');if(cia)cia.onclick=()=>corrigirIA(cia,it,raw);
       el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(el.dataset.done)return;el.dataset.done=1;const g=+b.dataset.g;rec(it.id,g>0,g===1?'parcial':undefined);
         const tt=el.querySelector('.tutor');if(tt)tt.hidden=false;
@@ -263,7 +323,7 @@ function molWhy(m){const o=m.o;const ring=(o.base==='A'||o.base==='G')?'dois an�
   const s=o.acucar==='ribose'?'ribose (OH no C2′)':'desoxirribose (H no C2′)';
   return o.fosf?`Base de ${ring} + ${s} + ${o.fosf} fosfato${o.fosf>1?'s':''}.`:`Base de ${ring} + ${s}, sem fosfato.`;}
 function fb(el,ok,html,it,ans){const box=el.querySelector('.fbx');el.dataset.ans=ans||'';
-  box.innerHTML=`<div class="fb ${ok?'ok':'no'}" role="status"><b class="v">${ok?'Certo!':'Ainda não.'}</b> ${html}<div class="row" style="margin-top:8px">${ok&&it&&!it.les?`<button class="btn sm" data-a="ch">Foi chute</button>`:''}${ok?`<button class="btn sm" data-a="mais">Mais contexto</button>`:''}</div></div>${it?tutorHTML(it,ok):''}`;
+  box.innerHTML=`<div class="fb ${ok?'ok':'no'}" role="status"><b class="v">${ok?'Certo!':'Ainda não.'}</b> ${html}<div class="row" style="margin-top:8px">${ok&&it&&!it.les?`<button class="btn sm" data-a="ch">Foi chute</button>`:''}${ok?`<button class="btn sm" data-a="mais">Mais contexto</button>`:''}${it?repBtn(it.id):''}</div></div>${it?tutorHTML(it,ok):''}`;
   const ch=box.querySelector('[data-a=ch]');if(ch)ch.onclick=()=>{chute(it.id);ch.disabled=true;ch.textContent='Anotado';const t=box.querySelector('.tutor');if(t)t.hidden=false;};
   const mais=box.querySelector('[data-a=mais]');if(mais)mais.onclick=()=>{const t=box.querySelector('.tutor');if(t){t.hidden=!t.hidden;mais.textContent=t.hidden?'Mais contexto':'Fechar contexto';}};
   $('#live').textContent=ok?'Certo':'Errado';}
@@ -282,6 +342,32 @@ async function corrigirIA(btn,it,txt){const out=btn.parentElement.parentElement.
   try{const r=await SAMPLE(prompt,{modelTier:'default',onText:({text})=>{out.textContent=text;}});out.textContent=r.text;}
   catch(e){out.textContent=e&&e.code==='rate_limited'?'Muitas correções seguidas. Espere um pouco.':'Não consegui corrigir agora.';}
   btn.disabled=false;}
+/* ================= Achei um erro ================= */
+const repBtn=id=>`<button class="btn sm rep" data-rep="${esc(id)}" title="Avisar a monitoria">⚑ Achei um erro</button>`;
+function trechoDe(id){if(/^c\d+$/.test(id)){const c=CARDS[+id.slice(1)];return c?c[1]+' → '+c[2]:'';}const it=BYID[id];if(!it)return '';
+  return it.k==='vf'?it.s:it.k==='fix'?it.s:it.k==='mol'?'Molécula: '+it.m.n:(it.q||'');}
+function abrirReporte(id){document.querySelectorAll('.modal.repm').forEach(x=>x.remove());const tr=trechoDe(id);
+  const d=document.createElement('div');d.className='modal repm';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','rept');
+  d.innerHTML=`<div class="mbox" style="max-width:520px"><h2 id="rept" style="margin-top:0">Achei um erro nesta questão</h2>
+   <p class="sm mut" style="margin-top:-4px">${esc(tr.length>220?tr.slice(0,220)+'…':tr)}</p>
+   <p class="sm" style="margin-bottom:6px"><b>O que está errado?</b></p>
+   <div class="row repopts" role="radiogroup">${[['gabarito','O gabarito está errado'],['confuso','O texto está confuso'],['digitacao','Erro de digitação'],['outro','Outra coisa']].map(([v,t],i)=>`<label class="chipr"><input type="radio" name="reptipo" value="${v}" ${i===0?'checked':''}>${t}</label>`).join('')}</div>
+   <textarea id="reptxt" rows="3" maxlength="1000" placeholder="Se quiser, explique (por exemplo: no slide da aula estava diferente)." style="margin-top:10px"></textarea>
+   <div class="row" style="margin-top:12px"><button class="btn pri" id="repok">Enviar para a monitoria</button><button class="btn" id="repno">Cancelar</button></div>
+   <p class="xs mut" style="margin-bottom:0">O aviso vai para o painel do monitor. ${window.NUVEM&&NUVEM.user?'Ele aparece com o seu nome.':'Sem login, ele chega sem o seu nome.'}</p></div>`;
+  document.body.appendChild(d);const fechar=()=>d.remove();
+  d.addEventListener('click',e=>{if(e.target===d)fechar();});d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();fechar();}});
+  d.querySelector('#repno').onclick=fechar;
+  d.querySelector('#repok').onclick=async()=>{const b=d.querySelector('#repok');b.disabled=true;b.textContent='Enviando…';
+    const tipo=(d.querySelector('[name=reptipo]:checked')||{}).value||'outro',texto=d.querySelector('#reptxt').value.trim();
+    const ok=window.NUVEM&&NUVEM.ativo?await NUVEM.reportar({item:id,tipo,texto,trecho:tr}):false;
+    if(ok){fechar();toast('Obrigado! A monitoria vai conferir essa questão.');const rb=document.querySelector(`[data-rep="${CSS.escape(id)}"]`);if(rb){rb.disabled=true;rb.textContent='✓ Aviso enviado';}return;}
+    const corpo=encodeURIComponent(`Módulo ${MOD.n}, questão ${id}\n${tr}\n\nProblema: ${tipo}\n${texto}`);
+    d.querySelector('.mbox').insertAdjacentHTML('beforeend',`<p class="sm" style="color:var(--bad)">Não consegui enviar agora (sem internet?). <a href="mailto:gabrielgoulart12238@gmail.com?subject=${encodeURIComponent('Erro em questão do site ATC')}&body=${corpo}">Mandar por e-mail</a></p>`);
+    b.disabled=false;b.textContent='Tentar de novo';};
+  d.querySelector('[name=reptipo]').focus();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rep]');if(!b||b.disabled)return;e.stopPropagation();abrirReporte(b.dataset.rep);},true);
+
 /* Revisão de um passo da trilha sem sair da sessão */
 let MODAL=null;
 function openCard(t,s){MODAL={t,s};drawModal();}
@@ -325,6 +411,8 @@ function endSession(){
   main.innerHTML=`<div class="qwrap"><span class="chip">${esc(title)}</span><div class="row" style="align-items:flex-end;gap:16px;margin:12px 0"><div class="endbig" style="color:${nota>=7?'var(--ok)':nota>=5?'var(--warn)':'var(--bad)'}">${nota.toFixed(1).replace('.',',')}</div><div class="mut">nota de 0 a 10<br>${pts.toString().replace('.',',')} de ${n} · ${Math.round((NOW()-S.t0)/60000)} min</div></div>
    ${tableHTML(['Trilha','Acertos'],Object.entries(byT).map(([t,v])=>[esc(TR[t].titulo),`${String(v[0]).replace('.',',')}/${v[1]}`]))}
    ${wrong.length?`<h2>Revise o que errou</h2><div class="list">${wrong.map(itemSummary).join('')}</div>`:'<p>Gabaritou. Bora para a próxima.</p>'}
+   ${S.opt.quinze?`<div class="card" style="margin-top:16px"><p style="margin-top:0"><b>Para fechar:</b> 5 flashcards rápidos, menos de 2 minutos.</p><button class="btn pri" data-act="fc5">Fazer 5 flashcards</button></div>`:''}
+   ${metaHTML()}
    <div class="row" style="margin-top:18px">${wrong.length?'<button class="btn pri" data-act="redoWrong">Refazer só os erros</button>':''}<button class="btn" data-act="again">Outra rodada</button><a class="btn" href="#inicio">Ver progresso</a></div></div>`;
   LAST={wrong,again};S=null;}
 let LAST=null;
@@ -381,7 +469,7 @@ function vCaderno(){
   const open=errs.filter(i=>qs(i.id).b<3);
   main.innerHTML=`<h1>Caderno de erros</h1><p class="mut">Tudo o que você já errou. Uma questão sai daqui quando você acerta ela de novo em momentos diferentes (nível 3 ou mais).</p>
   ${open.length?`<p><button class="btn pri big" data-act="cadgo">Refazer ${Math.min(open.length,20)} erros</button></p>`:''}
-  ${errs.length?TRILHAS.filter(t=>errs.some(i=>i.t===t.id)).map(t=>`<h2 style="color:${tcol(t.id)}">${esc(t.titulo)}</h2><div class="list">${errs.filter(i=>i.t===t.id).map(i=>`<div style="opacity:${qs(i.id).b>=3?.55:1}">${itemSummary(i)}</div>`).join('')}</div>`).join(''):'<div class="card"><p>Nenhum erro ainda. Comece pelas trilhas ou por um treino rápido.</p></div>'}`;}
+  ${errs.length?TRILHAS.filter(t=>errs.some(i=>i.t===t.id)).map(t=>`<h2 style="color:${tcol(t.id)}">${esc(t.titulo)}</h2><div class="list">${errs.filter(i=>i.t===t.id).map(i=>`<div style="opacity:${qs(i.id).b>=3?.55:1}">${itemSummary(i)}</div>`).join('')}</div>`).join(''):'<div class="card"><p style="margin-top:0">Nenhum erro guardado ainda. Quando você errar uma questão, ela aparece aqui para você refazer.</p><div class="row"><button class="btn pri" data-act="quinze">Estudar 15 minutos</button><a class="btn" href="#treino">Treino rápido</a></div></div>'}`;}
 
 /* ================= Laboratório de sequências ================= */
 const COD={};(()=>{const b='UCAG',aa='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';let k=0;for(const x of b)for(const y of b)for(const z of b)COD[x+y+z]=aa[k++];})();
@@ -466,17 +554,17 @@ function vCartoes(){
   <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><b>${CARDS.length}</b><span>cartões</span></div><div class="stat"><b>${due}</b><span>vencidos</span></div><div class="stat"><b>${nw}</b><span>novos</span></div></div>
   <div class="card"><h3 style="margin-top:0">Assunto</h3><select id="fct"><option value="">Todos</option>${TRILHAS.map(t=>`<option value="${t.id}">${esc(t.titulo)}</option>`).join('')}</select>
   <p style="margin-top:14px"><button class="btn pri big" data-act="fcgo">Começar (20 cartões)</button></p></div>`;}
-function fcStart(t){const now=NOW();const st=i=>ST.fc['c'+i]||{b:0,d:0};let idx=CARDS.map((c,i)=>i).filter(i=>!t||CARDS[i][0]===t);
+function fcStart(t,n){const now=NOW();const st=i=>ST.fc['c'+i]||{b:0,d:0};let idx=CARDS.map((c,i)=>i).filter(i=>!t||CARDS[i][0]===t);
   const due=idx.filter(i=>st(i).b&&st(i).d<=now).sort((a,b)=>st(a).b-st(b).b),nw=shuf(idx.filter(i=>!st(i).b)),rest=idx.filter(i=>st(i).b&&st(i).d>now).sort((a,b)=>st(a).d-st(b).d);
-  FC={q:[...due,...nw,...rest].slice(0,20),i:0,flip:false};fcDraw();}
+  FC={q:[...due,...nw,...rest].slice(0,n||20),i:0,flip:false};fcDraw();}
 function fcDraw(){if(!FC||FC.i>=FC.q.length){main.innerHTML=`<div class="qwrap" style="text-align:center"><div class="endbig" style="color:var(--p3)">✓</div><h1>Rodada concluída</h1><div class="row" style="justify-content:center"><button class="btn pri" data-act="fcgo2">Mais 20</button><a class="btn" href="#inicio">Início</a></div></div>`;return;}
   const c=CARDS[FC.q[FC.i]];
   main.innerHTML=`<div class="qwrap"><div class="qtop"><span>Flashcards</span><span>${FC.i+1} de ${FC.q.length}</span></div><div class="pbar"><i style="width:${pct(FC.i/FC.q.length)}%;background:var(--p3)"></i></div>
    <div class="qcard flash" data-act="fcflip"><div>${tchip(c[0])}</div><div class="fr" style="margin-top:12px">${esc(c[1])}</div>${FC.flip?`<div class="bk">${esc(c[2])}</div>`:'<p class="mut sm" style="margin-top:16px">toque para virar (espaço)</p>'}</div>
-   ${FC.flip?`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn wrong" data-act="fcg" data-g="0">Errei</button><button class="btn" data-act="fcg" data-g="1">Difícil</button><button class="btn right" data-act="fcg" data-g="2">Fácil</button></div>`:''}</div>`;}
+   ${FC.flip?`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn wrong" data-act="fcg" data-g="0">Errei</button><button class="btn" data-act="fcg" data-g="1">Difícil</button><button class="btn right" data-act="fcg" data-g="2">Fácil</button></div><p style="text-align:center;margin-top:10px">${repBtn('c'+FC.q[FC.i])}</p>`:''}</div>`;}
 function fcGrade(g){const id='c'+FC.q[FC.i];const s=ST.fc[id]||{b:0,d:0};
   if(g===0){s.b=1;s.d=NOW()+60e3;}else if(g===1){s.b=Math.max(1,s.b);s.d=NOW()+GAP[Math.max(1,s.b)]/2;}else{s.b=Math.min(5,s.b+1);s.d=NOW()+GAP[s.b];}
-  ST.fc[id]=s;ST.xp+=g?4:1;touchDay();save();hud();if(g===0)FC.q.push(FC.q[FC.i]);FC.i++;FC.flip=false;fcDraw();}
+  ST.fc[id]=s;ST.xp+=g?4:1;touchDay();contaHoje();save();hud();if(g===0)FC.q.push(FC.q[FC.i]);FC.i++;FC.flip=false;fcDraw();}
 
 /* ================= Lacunas ================= */
 let LC={i:0};
@@ -494,6 +582,14 @@ const ACT={
  lprev(){if(LS.step>0){LS.step--;drawLicao();}},
  lnext(){const n=TR[LS.id].cards.length;if(LS.step<n-1){LS.step++;drawLicao();window.scrollTo(0,0);}else lessonDone();},
  treinoT(b){const t=b.dataset.t;startSession(pick([t],['vf','fix','mc','mol','open'],10),{title:'Treino: '+TR[t].titulo,again:()=>ACT.treinoT(b)});},
+ quinze(){const now=NOW();const ok=i=>!i.les&&i.k!=='open';
+   const due=ITEMS.filter(i=>ok(i)&&qs(i.id).s&&qs(i.id).d<=now&&qs(i.id).b<5).sort((a,b)=>qs(a.id).b-qs(b.id).b).slice(0,6);
+   let base=TRILHAS.filter(t=>ST.lic[t.id]&&(ST.lic[t.id].done||ST.lic[t.id].step)).map(t=>t.id);if(!base.length)base=[TRILHAS[0].id];
+   const fracas=base.sort((a,b)=>mastery(a)-mastery(b)).slice(0,2);
+   const resto=pick(fracas,['vf','fix','mc','mol'],12).filter(i=>!due.includes(i));
+   startSession(shuf([...due,...resto].slice(0,12)),{title:'Sessão de 15 minutos',quinze:true,again:()=>ACT.quinze()});},
+ meta(b){ST.meta=+b.dataset.n;save();const el=document.querySelector('.meta');if(el)el.outerHTML=metaHTML();},
+ fc5(){FC_T='';fcStart('',5);},
  revisar(){const now=NOW();const its=ITEMS.filter(i=>qs(i.id).s&&qs(i.id).d<=now&&qs(i.id).b<5).sort((a,b)=>qs(a.id).b-qs(b.id).b).slice(0,20);startSession(shuf(its),{title:'Revisão das vencidas',again:()=>ACT.revisar()});},
  tall(){document.querySelectorAll('[name=tt]').forEach(x=>x.checked=true)},tnone(){document.querySelectorAll('[name=tt]').forEach(x=>x.checked=false)},
  tgo(){readTSel();if(!TSEL.t.length||!TSEL.k.length){toast('Escolha ao menos um assunto e um tipo.');return;}startSession(pick(TSEL.t,TSEL.k,TSEL.n),{title:'Treino rápido',again:()=>ACT.tgo2()});},
