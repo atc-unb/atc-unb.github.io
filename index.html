@@ -23,6 +23,7 @@
    <p class="lead">A disciplina tem 4 módulos e cada um fecha com uma prova. Escolha o módulo da sua próxima prova: tem trilhas curtas, questões das provas antigas com gabarito comentado, simulado e um tutor que explica seus erros.</p>
   </div>
  </section>
+ <div id="continuar"></div>
  <div class="mods" id="mods"></div>
  <div class="card" style="margin-top:6px">
   <h2 style="margin-top:0">Como funciona</h2>
@@ -40,6 +41,14 @@
  const C=window.ATC_CONFIG,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function local(n){try{const s=JSON.parse(localStorage.getItem('atc-m'+n+'-v1')||'null');if(!s)return null;
    const lic=Object.values(s.lic||{}).filter(x=>x&&x.done).length,q=Object.keys(s.q||{}).length;return (lic||q)?{lic,q}:null;}catch(e){return null}}
+ (function(){const box=document.getElementById('continuar');let o=null;try{o=JSON.parse(localStorage.getItem('atc-onde')||'null')}catch(e){}
+  const m=o&&C.modulos.find(x=>x.n===o.m&&x.pronto);
+  if(!m){if(!C.modulos.some(x=>x.pronto&&local(x.n)))box.innerHTML='<div class="card novo"><b>Primeira vez aqui?</b> Escolha abaixo o módulo da sua próxima prova. Cada módulo começa pela trilha 1 e o próprio site indica o próximo passo.</div>';return;}
+  let st=null;try{st=JSON.parse(localStorage.getItem('atc-m'+m.n+'-v1')||'null')}catch(e){}
+  let det='';const t=/^licao-(t\d+)$/.exec(o.h);if(t&&st&&st.lic&&st.lic[t[1]]&&st.lic[t[1]].step)det=' · passo '+(st.lic[t[1]].step+1);
+  const hoje=new Date(),dk=hoje.getFullYear()+'-'+String(hoje.getMonth()+1).padStart(2,'0')+'-'+String(hoje.getDate()).padStart(2,'0');
+  const n=st&&st.hoje&&st.hoje.d===dk?st.hoje.n:0,meta=(st&&st.meta)||20;
+  box.innerHTML=`<a class="cont" href="modulo-${m.n}/#${esc(o.h)}" style="--mc:${m.cor}"><span class="num">${m.n}</span><span class="ctx"><span class="xs mut">Continuar de onde parei</span><b>${esc(o.txt)}${det}</b><span class="sm mut">Módulo ${m.n} · ${esc(m.nome)} · hoje: ${n} de ${meta} respostas</span></span><span class="cseta" aria-hidden="true">→</span></a>`;})();
  document.getElementById('mods').innerHTML=C.modulos.map(m=>{const l=m.pronto&&local(m.n);
   const inner=`<span class="num">${m.n}</span><b style="font-size:19px">Módulo ${m.n} · P${m.n}</b><span style="font-weight:600">${esc(m.nome)}</span><span class="mut sm">${esc(m.resumo)}</span>
    <span class="tag ${m.pronto?'on':''}">${m.pronto?(l?`${l.lic} trilhas concluídas · ${l.q} questões`:'Disponível'):'Em breve'}</span>`;
