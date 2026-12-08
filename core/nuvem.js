@@ -8,7 +8,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 
-const N={ativo:false,user:null,admin:false,nome:'',
+const N={ativo:false,pronto:false,user:null,admin:false,nome:'',
   salvar(){},resposta(){},entrar(){},sair(){}};
 window.NUVEM=N;
 
@@ -26,14 +26,16 @@ function desenhar(){const el=slot();if(!el)return;
   el.innerHTML=`<div class="conta"><button class="avatar" id="btnConta" aria-haspopup="true" title="${esc(N.user.email)}">${esc(ini)}</button>
    <div class="cmenu" id="cmenu" hidden><b>${esc(N.nome||'Aluno')}</b><span class="xs mut">${esc(N.user.email)}</span>
    <span class="xs mut">Progresso salvo na sua conta</span>
+   <a class="btn sm" href="${raiz()}perfil/">Meu perfil e estatísticas</a>
    ${N.admin?`<a class="btn sm" href="${raiz()}painel/">Painel do monitor</a>`:''}
    <button class="btn sm" id="btnPriv">Privacidade</button><button class="btn sm" id="btnSair">Sair</button></div></div>`;
   const m=el.querySelector('#cmenu');
-  el.querySelector('#btnConta').onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;};
-  document.addEventListener('click',e=>{if(!el.contains(e.target))m.hidden=true;});
+  el.querySelector('#btnConta').onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;const am=document.getElementById('amenu');if(am&&!am.hidden){am.hidden=true;const b=document.getElementById('brand');b&&b.setAttribute('aria-expanded','false');}};
+  if(!N._fecha){N._fecha=1;document.addEventListener('click',e=>{const c=slot(),mm=document.getElementById('cmenu');if(mm&&c&&!c.contains(e.target))mm.hidden=true;});
+    document.addEventListener('keydown',e=>{const mm=document.getElementById('cmenu');if(e.key==='Escape'&&mm&&!mm.hidden){mm.hidden=true;const bt=document.getElementById('btnConta');bt&&bt.focus();}});}
   el.querySelector('#btnSair').onclick=()=>N.sair();
   el.querySelector('#btnPriv').onclick=()=>avisoPrivacidade(false);}
-function raiz(){return /\/(modulo-\d|painel)\//.test(location.pathname)?'../':'./';}
+function raiz(){return /\/(modulo-\d|painel|perfil)\//.test(location.pathname)?'../':'./';}
 
 function avisoPrivacidade(paraEntrar){
   let d=document.getElementById('privbox');if(d)d.remove();
@@ -55,7 +57,7 @@ function avisoPrivacidade(paraEntrar){
 
 /* ---------- Supabase ---------- */
 if(!(C.supabaseUrl&&C.supabaseKey&&window.supabase&&window.supabase.createClient)){
-  document.addEventListener('DOMContentLoaded',desenhar);return;}
+  N.pronto=true;document.addEventListener('DOMContentLoaded',desenhar);return;}
 const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
 N.ativo=true;N.sb=sb;
 
@@ -112,5 +114,6 @@ sb.auth.onAuthStateChange((ev,session)=>{
   if(session&&session.user)aoEntrar(session.user);
   else if(ev==='SIGNED_OUT'){N.user=null;N.admin=false;desenhar();}});
 document.addEventListener('DOMContentLoaded',async()=>{desenhar();
-  const {data}=await sb.auth.getSession();if(data&&data.session)aoEntrar(data.session.user);});
+  try{const {data}=await sb.auth.getSession();if(data&&data.session)await aoEntrar(data.session.user);}catch(e){}
+  N.pronto=true;});
 })();
