@@ -13,6 +13,7 @@ const prontos=C.modulos.filter(m=>m.pronto);
 function carregarScript(src){return new Promise((ok,erro)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>erro(new Error(src));document.head.appendChild(s);});}
 const CACHE={};
 async function conteudo(n){if(CACHE[n])return CACHE[n];
+  ['VF','FIX','MC','OPEN','MOLS','TRILHAS','PARTES','CARDS','MOD'].forEach(k=>{window[k]=undefined;});
   for(const f of ['modulo.js','licoes.js','questoes.js','figuras.js'])await carregarScript(`../modulo-${n}/${f}`);
   const T={};const add=(id,t)=>{T[id]=t;};
   (window.VF||[]).forEach((v,i)=>add('v'+i,v[0]));(window.FIX||[]).forEach((f,i)=>add('x'+i,f[0]));
