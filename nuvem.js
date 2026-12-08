@@ -1,0 +1,119 @@
+/* Login com Google e salvamento na nuvem (Supabase).
+   Se o Supabase não estiver configurado ou não carregar, o site funciona normalmente sem login. */
+(function(){
+const C=window.ATC_CONFIG||{};
+const MOD=window.MOD||null;
+const CONSENT='atc-consent-v1';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+const N={ativo:false,pronto:false,user:null,admin:false,nome:'',
+  salvar(){},resposta(){},entrar(){},sair(){}};
+window.NUVEM=N;
+
+const slot=()=>document.getElementById('conta');
+function toastN(t){if(typeof window.toast==='function'){window.toast(t);return;}
+  let el=document.getElementById('ntoast');if(!el){el=document.createElement('div');el.id='ntoast';el.className='ntoast';document.body.appendChild(el);}
+  el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),3200);}
+
+/* ---------- Interface: botão de conta e aviso de privacidade ---------- */
+function desenhar(){const el=slot();if(!el)return;
+  if(!N.ativo){el.innerHTML='';return;}
+  if(!N.user){el.innerHTML=`<button class="btn sm pri" id="btnEntrar">Entrar</button>`;
+    el.querySelector('#btnEntrar').onclick=()=>avisoPrivacidade(true);return;}
+  const ini=(N.nome||N.user.email||'?').trim().charAt(0).toUpperCase();
+  el.innerHTML=`<div class="conta"><button class="avatar" id="btnConta" aria-haspopup="true" title="${esc(N.user.email)}">${esc(ini)}</button>
+   <div class="cmenu" id="cmenu" hidden><b>${esc(N.nome||'Aluno')}</b><span class="xs mut">${esc(N.user.email)}</span>
+   <span class="xs mut">Progresso salvo na sua conta</span>
+   <a class="btn sm" href="${raiz()}perfil/">Meu perfil e estatísticas</a>
+   ${N.admin?`<a class="btn sm" href="${raiz()}painel/">Painel do monitor</a>`:''}
+   <button class="btn sm" id="btnPriv">Privacidade</button><button class="btn sm" id="btnSair">Sair</button></div></div>`;
+  const m=el.querySelector('#cmenu');
+  el.querySelector('#btnConta').onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;const am=document.getElementById('amenu');if(am&&!am.hidden){am.hidden=true;const b=document.getElementById('brand');b&&b.setAttribute('aria-expanded','false');}};
+  if(!N._fecha){N._fecha=1;document.addEventListener('click',e=>{const c=slot(),mm=document.getElementById('cmenu');if(mm&&c&&!c.contains(e.target))mm.hidden=true;});
+    document.addEventListener('keydown',e=>{const mm=document.getElementById('cmenu');if(e.key==='Escape'&&mm&&!mm.hidden){mm.hidden=true;const bt=document.getElementById('btnConta');bt&&bt.focus();}});}
+  el.querySelector('#btnSair').onclick=()=>N.sair();
+  el.querySelector('#btnPriv').onclick=()=>avisoPrivacidade(false);}
+function raiz(){return /\/(modulo-\d|painel|perfil)\//.test(location.pathname)?'../':'./';}
+
+function avisoPrivacidade(paraEntrar){
+  let d=document.getElementById('privbox');if(d)d.remove();
+  d=document.createElement('div');d.id='privbox';d.className='modal';
+  d.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="privt">
+   <h2 id="privt" style="margin-top:0">Antes de entrar</h2>
+   <p>O login serve para salvar seu progresso e para a monitoria saber quais assuntos a turma mais erra.</p>
+   <p><b>O que fica guardado:</b> seu nome e e-mail do Google, as questões que você respondeu (acertou ou errou) e as trilhas que fez.</p>
+   <p><b>Quem vê:</b> só o monitor responsável, no painel da monitoria. Nada disso vale nota nem vai para o professor com seu nome.</p>
+   <p><b>Quanto tempo:</b> os dados são apagados no fim do semestre ${esc(C.semestre||'')}. Você pode pedir para apagar antes a qualquer momento.</p>
+   <p class="mut sm">Não quer entrar? Tudo bem: o site funciona igual sem login, e o progresso fica só neste navegador.</p>
+   <div class="row" style="margin-top:12px">${paraEntrar?`<button class="btn pri" id="privOk">Concordo, entrar com Google</button><button class="btn" id="privNo">Agora não</button>`:`<button class="btn pri" id="privNo">Fechar</button>`}</div></div>`;
+  document.body.appendChild(d);
+  d.addEventListener('click',e=>{if(e.target===d)d.remove();});
+  d.querySelector('#privNo').onclick=()=>d.remove();
+  const ok=d.querySelector('#privOk');if(ok)ok.onclick=()=>{lsSet(CONSENT,new Date().toISOString());d.remove();N.entrar();};
+  d.addEventListener('keydown',e=>{if(e.key==='Escape'){const n=d.querySelector('#privNo');n&&n.click();}});
+  (ok||d.querySelector('#privNo')).focus();}
+
+/* ---------- Supabase ---------- */
+if(!(C.supabaseUrl&&C.supabaseKey&&window.supabase&&window.supabase.createClient)){
+  N.pronto=true;document.addEventListener('DOMContentLoaded',desenhar);return;}
+const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
+N.ativo=true;N.sb=sb;
+
+N.entrar=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]+location.hash}});
+  if(error)toastN('Não foi possível abrir o login do Google. Tente de novo.');};
+N.sair=async()=>{const uid=N.user&&N.user.id;await flush();await sb.auth.signOut();N.user=null;N.admin=false;
+  /* o progresso já está na conta: tira deste navegador para a próxima pessoa não herdar */
+  for(let n=1;n<=4;n++){const k='atc-m'+n+'-v1';try{const v=JSON.parse(localStorage.getItem(k)||'null');if(v&&v.uid&&v.uid===uid)localStorage.removeItem(k);}catch(e){}}
+  if(window.ATC&&ATC.ST&&ATC.ST.uid===uid)ATC.ST={};
+  desenhar();toastN('Você saiu. Seu progresso continua salvo na sua conta.');
+  if(window.ATC)ATC.redraw();};
+
+let fila=[],tSalvar=null,ultimoEstado=null,tFila=null;
+N.resposta=r=>{if(!N.user||!MOD)return;fila.push({user_id:N.user.id,modulo:MOD.n,item:r.item,trilha:r.trilha,ok:r.ok,como:r.como});
+  clearTimeout(tFila);tFila=setTimeout(flush,4000);if(fila.length>=20)flush();};
+N.salvar=st=>{if(!N.user||!MOD)return;ultimoEstado=st;clearTimeout(tSalvar);tSalvar=setTimeout(enviarEstado,3000);};
+async function enviarEstado(){if(!N.user||!MOD||!ultimoEstado)return;const st=ultimoEstado;ultimoEstado=null;
+  const {error}=await sb.from('progresso').upsert({user_id:N.user.id,modulo:MOD.n,estado:st,atualizado_em:new Date().toISOString()});
+  if(error){ultimoEstado=ultimoEstado||st;}}
+async function flush(){clearTimeout(tFila);if(fila.length&&N.user){const lote=fila.splice(0,fila.length);
+  const {error}=await sb.from('respostas').insert(lote);if(error)fila=lote.concat(fila);}
+  if(ultimoEstado){clearTimeout(tSalvar);await enviarEstado();}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();});
+window.addEventListener('pagehide',()=>{flush();});
+
+async function aoEntrar(user){
+  if(N.user&&N.user.id===user.id)return;
+  if(!lsGet(CONSENT)){N.user=null;desenhar();avisoConsentimentoPendente();return;}
+  N.user=user;const md=user.user_metadata||{};N.nome=md.full_name||md.name||'';
+  desenhar();
+  try{await sb.from('perfis').upsert({id:user.id,email:user.email,nome:N.nome,semestre:C.semestre||null,consentiu_em:lsGet(CONSENT),ultimo_acesso:new Date().toISOString()});}catch(e){}
+  try{const {data}=await sb.rpc('eh_admin');N.admin=!!data;}catch(e){N.admin=false;}
+  desenhar();
+  if(MOD&&window.ATC)await sincronizar();
+  if(window.ATC)ATC.redraw();
+}
+function avisoConsentimentoPendente(){avisoPrivacidade(true);
+  const no=document.querySelector('#privNo');if(no)no.onclick=async()=>{document.getElementById('privbox').remove();await sb.auth.signOut();desenhar();};
+  const ok=document.querySelector('#privOk');if(ok){ok.textContent='Concordo';ok.onclick=async()=>{lsSet(CONSENT,new Date().toISOString());document.getElementById('privbox').remove();
+    const {data}=await sb.auth.getSession();if(data&&data.session)aoEntrar(data.session.user);};}}
+
+async function sincronizar(){
+  const {data,error}=await sb.from('progresso').select('estado,atualizado_em').eq('user_id',N.user.id).eq('modulo',MOD.n).maybeSingle();
+  if(error)return;
+  const local=ATC.ST;const nuvem=data&&data.estado;
+  const deOutro=local&&local.uid&&local.uid!==N.user.id;          /* progresso de outra pessoa neste navegador */
+  const temLocal=!deOutro&&local&&(Object.keys(local.q||{}).length||Object.keys(local.lic||{}).length);
+  if(nuvem&&(!temLocal||(nuvem.ts||0)>(local.ts||0))){ATC.ST=Object.assign({},nuvem,{uid:N.user.id});toastN('Progresso da sua conta carregado.');}
+  else if(temLocal){ATC.ST=Object.assign({},local,{uid:N.user.id});ultimoEstado=ATC.ST;await enviarEstado();}
+  else ATC.ST={uid:N.user.id};
+}
+
+sb.auth.onAuthStateChange((ev,session)=>{
+  if(session&&session.user)aoEntrar(session.user);
+  else if(ev==='SIGNED_OUT'){N.user=null;N.admin=false;desenhar();}});
+document.addEventListener('DOMContentLoaded',async()=>{desenhar();
+  try{const {data}=await sb.auth.getSession();if(data&&data.session)await aoEntrar(data.session.user);}catch(e){}
+  N.pronto=true;});
+})();

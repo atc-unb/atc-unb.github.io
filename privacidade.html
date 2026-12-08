@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('atc-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Privacidade · Monitoria Do Átomo à Célula</title>
 <style>
-body{font-family:Lexend,system-ui,sans-serif;margin:0;background:light-dark(#fff,#0d1322);color:light-dark(#141c33,#e9edf7);color-scheme:light dark;line-height:1.6}
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{font-family:Lexend,system-ui,sans-serif;margin:0;background:light-dark(#fff,#0d1322);color:light-dark(#141c33,#e9edf7);line-height:1.6}
 main{max-width:680px;margin:0 auto;padding:32px 20px 48px}
 h1{font-size:28px;margin:0 0 6px}h2{font-size:18px;margin:28px 0 6px}
 p,li{color:light-dark(#3a4560,#c3cbe0)}.mut{color:light-dark(#57627c,#a3aec8);font-size:14px}
