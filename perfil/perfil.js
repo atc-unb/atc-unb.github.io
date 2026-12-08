@@ -98,7 +98,7 @@ function desenhar(u,perfil,resp,mods,erroNuvem){
   /* pontos fortes e fracos, por módulo pronto */
   mods.filter(x=>x.K&&x.c).forEach(x=>{const tr=x.c.trilhas,vistas=tr.filter(t=>t.seen);
     const fortes=vistas.slice().sort((a,b)=>b.dom-a.dom).filter(t=>t.dom>0).slice(0,3);
-    const fracas=tr.slice().sort((a,b)=>(a.seen?0:1)-(b.seen?0:1)||a.dom-b.dom).slice(0,3);
+    const fracas=tr.filter(t=>!fortes.includes(t)).sort((a,b)=>(a.seen?0:1)-(b.seen?0:1)||a.dom-b.dom).slice(0,3);
     const linha=t=>`<a class="trow tl" href="../modulo-${x.m.n}/#licao-${t.id}"><span>${esc(t.titulo)}</span>${barra(t.dom,LV(t.dom)[1])}<span class="sm" style="text-align:right;font-weight:700;color:${LV(t.dom)[1]}">${pct(t.dom)}%</span></a>`;
     h+=`<h2>Módulo ${x.m.n}: onde você está</h2>
     <div class="cols2"><div class="card"><h3 style="margin-top:0">Mais firme</h3>${fortes.length?`<div class="tlist">${fortes.map(linha).join('')}</div>`:'<p class="mut sm">Responda algumas questões para aparecer aqui.</p>'}</div>
