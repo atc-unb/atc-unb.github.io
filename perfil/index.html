@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meu perfil · Do Átomo à Célula</title>
-<script>try{var t=localStorage.getItem('atc-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var r=document.documentElement,t=localStorage.getItem('atc-tema');if(t==='light'||t==='dark')r.dataset.theme=t;var a=JSON.parse(localStorage.getItem('atc-a11y')||'{}');for(var k in a)if(a[k])r.classList.add('a11y-'+k)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../core/style.css">
