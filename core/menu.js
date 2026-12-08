@@ -11,10 +11,30 @@ const PAG=/\/perfil\//.test(location.pathname)?'perfil':/\/painel\//.test(locati
 /* ---------- Tema ---------- */
 const escuroSistema=()=>{try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}};
 const temaAtual=()=>document.documentElement.dataset.theme||(escuroSistema()?'dark':'light');
-function aplicarTema(t){document.documentElement.dataset.theme=t;try{localStorage.setItem(TK,t)}catch(e){}desenharBotaoTema();
-  const m=document.getElementById('amenu');if(m&&!m.hidden)desenharMenu();}
+function aplicarTema(t){const r=document.documentElement;
+  if(t==='light'||t==='dark'){r.dataset.theme=t;try{localStorage.setItem(TK,t)}catch(e){}}
+  else{delete r.dataset.theme;try{localStorage.removeItem(TK)}catch(e){}}
+  desenharBotaoTema();redesenhar();}
+const escolhaTema=()=>{const t=document.documentElement.dataset.theme;return t==='light'||t==='dark'?t:'auto';};
+
+/* ---------- Acessibilidade ---------- */
+const AK='atc-a11y';
+const AJ=[['contraste','Alto contraste','Cores mais fortes e bordas bem marcadas'],['texto','Texto ampliado','Aumenta letras e botões em 15%'],
+  ['fonte','Fonte de leitura facilitada','Letra mais aberta e espaçada'],['movimento','Reduzir movimento','Desliga animações e transições'],
+  ['foco','Foco reforçado','Contorno forte em volta do que está selecionado, para quem navega pelo teclado']];
+function lerA11y(){try{const a=JSON.parse(localStorage.getItem(AK)||'{}');return a&&typeof a==='object'?a:{};}catch(e){return {}}}
+function aplicarA11y(a){const r=document.documentElement;AJ.forEach(([k])=>r.classList.toggle('a11y-'+k,!!a[k]));
+  if(a.fonte&&!document.getElementById('fonteFacil')){const l=document.createElement('link');l.id='fonteFacil';l.rel='stylesheet';
+    l.href='https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap';document.head.appendChild(l);}}
+function trocarA11y(k){const a=lerA11y();a[k]=!a[k];if(!a[k])delete a[k];try{localStorage.setItem(AK,JSON.stringify(a))}catch(e){}aplicarA11y(a);redesenhar();}
+function limparA11y(){try{localStorage.removeItem(AK)}catch(e){}aplicarA11y({});redesenhar();}
+aplicarA11y(lerA11y());
+let abertoA11y=false;try{abertoA11y=localStorage.getItem('atc-a11y-aberto')==='1';}catch(e){}
+function redesenhar(){const m=document.getElementById('amenu');if(m&&!m.hidden){const f=document.activeElement&&document.activeElement.dataset;const chave=f&&(f.tema||f.a11y||f.menu);
+  desenharMenu();if(chave){const el=m.querySelector(`[data-tema="${chave}"],[data-a11y="${chave}"],[data-menu="${chave}"]`);el&&el.focus();}}}
 try{const t=localStorage.getItem(TK);if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}
 const SOL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const TELA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>';
 const LUA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>';
 function desenharBotaoTema(){const b=document.getElementById('btnTema');if(!b)return;const esc_=temaAtual()==='dark';
   b.innerHTML=esc_?SOL:LUA;b.setAttribute('aria-label',esc_?'Mudar para o tema claro':'Mudar para o tema escuro');b.title=b.getAttribute('aria-label');}
@@ -29,10 +49,18 @@ const IC={
  casa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>',
  perfil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
  painel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ a11y:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 1.5 8-1.5M12 10v4.5M12 14.5l-3.5 6.5M12 14.5l3.5 6.5"/></svg>',
+ contraste:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg>',
+ texto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l5-13 5 13M4.8 14.5h6.4M14 19l3.5-9 3.5 9M15.2 16h4.6"/></svg>',
+ fonte:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l5-13 5 13M4.8 14.5h6.4"/><circle cx="18" cy="15.5" r="3"/><path d="M21 12v7"/></svg>',
+ movimento:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1M3 3l18 18"/></svg>',
+ foco:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
  mod:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/></svg>'};
+function resumoA11y(){const t={light:'Tema claro',dark:'Tema escuro',auto:'Tema do aparelho'}[escolhaTema()];const n=Object.keys(lerA11y()).length;
+  return t+(n?` · ${n} ${n===1?'ajuste ativo':'ajustes ativos'}`:'');}
 function item(href,icone,txt,atual){return `<a class="mi${atual?' atual':''}" href="${href}"${atual?' aria-current="page"':''}>${icone}<span>${txt}</span></a>`;}
 function desenharMenu(){const m=document.getElementById('amenu');if(!m)return;
-  const N=window.NUVEM||{};const escuro=temaAtual()==='dark';
+  const N=window.NUVEM||{};
   const mods=(C.modulos||[]).map(x=>{const aqui=MOD&&MOD.n===x.n;const l=x.pronto&&resumoLocal(x.n);
     const info=aqui?'Você está aqui':x.pronto?(l?`${l.lic} trilhas · ${l.q} questões`:'Disponível'):'Em breve';
     const corpo=`<span class="mnum" style="--mc:${esc(x.cor)}">${x.n}</span><span class="mtx"><b>Módulo ${x.n} · P${x.n}</b><span>${esc(x.nome)}</span></span><span class="mst">${info}</span>`;
@@ -44,10 +72,14 @@ function desenharMenu(){const m=document.getElementById('amenu');if(!m)return;
      ${N.admin?item(RAIZ+'painel/',IC.painel,'Painel do monitor',PAG==='painel'):''}
     </div>
     <div class="msec"><span class="mtit">Módulos</span>${mods}</div>
-    <div class="msec"><span class="mtit">Aparência</span>
-     <div class="seg" role="radiogroup" aria-label="Tema">
-      <button role="radio" aria-checked="${!escuro}" data-tema="light">${SOL}Claro</button>
-      <button role="radio" aria-checked="${escuro}" data-tema="dark">${LUA}Escuro</button>
+    <div class="msec">
+     <button type="button" class="mi macc" data-menu="a11y" aria-expanded="${abertoA11y}" aria-controls="a11ybox">${IC.a11y}<span class="mtx2"><span>Aparência e acessibilidade</span><span class="xs mut">${resumoA11y()}</span></span><span class="chev2" aria-hidden="true"></span></button>
+     <div id="a11ybox" ${abertoA11y?'':'hidden'}>
+      <div class="seg seg3" role="radiogroup" aria-label="Tema">
+       ${[['light',SOL,'Claro'],['dark',LUA,'Escuro'],['auto',TELA,'Sistema']].map(([v,i,t])=>`<button type="button" role="radio" aria-checked="${escolhaTema()===v}" data-tema="${v}">${i}${t}</button>`).join('')}
+      </div>
+      <div class="arow"><span class="mtit" style="padding:0">Acessibilidade</span>${Object.keys(lerA11y()).length?'<button type="button" class="alink" data-menu="limpar">Voltar ao padrão</button>':''}</div>
+      <div class="alist">${AJ.map(([k,t,d])=>{const on=!!lerA11y()[k];return `<button type="button" class="aopt" role="switch" aria-checked="${on}" data-a11y="${k}">${IC[k]}<span class="atx"><b>${t}</b><span>${d}</span></span><span class="sw" aria-hidden="true"></span></button>`;}).join('')}</div>
      </div></div>
     ${N.ativo&&!N.user?`<div class="msec"><button class="btn pri sm" data-menu="entrar" style="width:100%">Entrar com Google</button><span class="xs mut">Para salvar o progresso na sua conta.</span></div>`:''}`;}
 function abrir(){const m=document.getElementById('amenu'),b=document.getElementById('brand');desenharMenu();m.hidden=false;b.setAttribute('aria-expanded','true');
@@ -72,6 +104,10 @@ function montar(){
   t.onclick=()=>aplicarTema(temaAtual()==='dark'?'light':'dark');
   b.onclick=e=>{e.stopPropagation();m.hidden?abrir():fechar();};
   m.addEventListener('click',e=>{const tb=e.target.closest('[data-tema]');if(tb){e.stopPropagation();aplicarTema(tb.dataset.tema);return;}
+    const ab=e.target.closest('[data-a11y]');if(ab){e.stopPropagation();trocarA11y(ab.dataset.a11y);return;}
+    if(e.target.closest('[data-menu=limpar]')){e.stopPropagation();limparA11y();const x=m.querySelector('[data-menu=a11y]');x&&x.focus();return;}
+    if(e.target.closest('[data-menu=a11y]')){e.stopPropagation();abertoA11y=!abertoA11y;try{localStorage.setItem('atc-a11y-aberto',abertoA11y?'1':'0')}catch(e){}redesenhar();
+      const x=m.querySelector('[data-menu=a11y]');x&&x.focus();if(abertoA11y){const bx=document.getElementById('a11ybox');bx&&bx.scrollIntoView({block:'nearest'});}return;}
     if(e.target.closest('[data-menu=entrar]')){fechar();const en=document.getElementById('btnEntrar');en&&en.click();return;}
     if(e.target.closest('a'))fechar();});
   document.addEventListener('click',e=>{if(!wrap.contains(e.target))fechar();});
@@ -79,5 +115,5 @@ function montar(){
   try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',desenharBotaoTema);}catch(e){}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',montar);else montar();
-window.ATCMENU={aplicarTema,temaAtual};
+window.ATCMENU={aplicarTema,temaAtual,trocarA11y,limparA11y};
 })();

@@ -345,3 +345,45 @@ button.brand:hover .chev{border-color:var(--ink)}
 .bchip{display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--line);border-radius:99px;padding:4px 12px 4px 4px;font-size:13px;color:var(--mut)}
 .bchip i{width:24px;height:24px;border-radius:50%;background:var(--mc);opacity:.55;color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;font-size:12px}
 .heat,.heatlbl{max-width:280px}
+/* ---------- Aparência e acessibilidade (menu) ---------- */
+.macc{width:100%;background:none;border:0;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.mtx2{display:flex;flex-direction:column;flex:1;line-height:1.3}.mtx2 .xs{font-weight:400}
+.chev2{width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px;transition:transform .15s;flex:none}
+.macc[aria-expanded=true] .chev2{transform:rotate(-135deg);margin-bottom:-4px}
+#a11ybox{padding:4px 4px 6px;display:flex;flex-direction:column;gap:8px}
+#a11ybox[hidden]{display:none}
+.seg3{grid-template-columns:repeat(3,1fr);margin:0}
+.seg3 button{font-size:14px;gap:6px}
+.arow{display:flex;justify-content:space-between;align-items:center;padding:6px 4px 0}
+.alink{background:none;border:0;color:var(--p1);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline;padding:6px 4px;min-height:32px}
+.alist{display:flex;flex-direction:column;gap:6px}
+.aopt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:var(--ink);min-height:52px}
+.aopt:hover{border-color:var(--mut)}
+.aopt>svg{width:22px;height:22px;flex:none;color:var(--p1)}
+.atx{display:flex;flex-direction:column;flex:1;line-height:1.3}.atx b{font-size:14.5px;font-weight:600}.atx span{font-size:12px;color:var(--mut)}
+.sw{width:42px;height:24px;border-radius:99px;background:var(--bg3);border:1.5px solid var(--line);position:relative;flex:none;transition:background .15s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:var(--mut);transition:transform .15s,background .15s}
+.aopt[aria-checked=true]{border-color:var(--p1)}
+.aopt[aria-checked=true] .sw{background:var(--p1);border-color:var(--p1)}
+.aopt[aria-checked=true] .sw::after{transform:translateX(18px);background:var(--onp)}
+/* Alto contraste */
+html.a11y-contraste{--bg:light-dark(#ffffff,#000000);--bg2:light-dark(#ffffff,#000000);--bg3:light-dark(#e4e4e4,#262626);
+ --ink:light-dark(#000000,#ffffff);--mut:light-dark(#1f1f1f,#e8e8e8);--line:light-dark(#000000,#ffffff);
+ --p1:light-dark(#0030b8,#a9c0ff);--p1s:light-dark(#dfe7ff,#0d1a4d);--p2:light-dark(#00593b,#5df0b5);--p2s:light-dark(#d8f5ea,#062a1c);
+ --p3:light-dark(#9a0042,#ff9cc3);--p3s:light-dark(#ffe0ec,#3d0a20);--ok:light-dark(#005c27,#6cf5a6);--bad:light-dark(#a30000,#ff9a9a);--warn:light-dark(#6b3c00,#ffd27a)}
+html.a11y-contraste .card,html.a11y-contraste .stat,html.a11y-contraste .kpi,html.a11y-contraste .btn,html.a11y-contraste .chip,html.a11y-contraste .pmod,html.a11y-contraste .modc,html.a11y-contraste .aopt,html.a11y-contraste .amenu{border-width:2px}
+html.a11y-contraste a{text-decoration:underline}
+html.a11y-contraste .btn,html.a11y-contraste .mi,html.a11y-contraste .mmod,html.a11y-contraste .nav a,html.a11y-contraste .brand,html.a11y-contraste .modc,html.a11y-contraste .mode,html.a11y-contraste .tcard{text-decoration:none}
+html.a11y-contraste .top{background:var(--bg);backdrop-filter:none}
+/* Texto ampliado */
+html.a11y-texto body{zoom:1.15}
+/* Fonte de leitura facilitada */
+html.a11y-fonte body,html.a11y-fonte button,html.a11y-fonte input,html.a11y-fonte select,html.a11y-fonte textarea{font-family:"Atkinson Hyperlegible",Verdana,Tahoma,sans-serif}
+html.a11y-fonte body{letter-spacing:.02em;word-spacing:.08em;line-height:1.75}
+html.a11y-fonte p,html.a11y-fonte li{max-width:68ch}
+/* Reduzir movimento */
+html.a11y-movimento *,html.a11y-movimento *::before,html.a11y-movimento *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+/* Foco reforçado */
+html.a11y-foco :focus-visible{outline:4px solid #ffbf00!important;outline-offset:2px!important;box-shadow:0 0 0 7px #000!important;border-radius:8px}
+html.a11y-foco a:hover,html.a11y-foco button:hover{outline:2px dashed var(--p1);outline-offset:2px}
+html.a11y-texto .amenu{width:min(330px,calc(100vw / 1.15 - 30px));max-height:calc(100dvh / 1.15 - 70px)}
