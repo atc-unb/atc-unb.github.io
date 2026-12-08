@@ -1,0 +1,237 @@
+/* Figuras em SVG do Módulo 2. Cores vêm das variáveis CSS, então funcionam no tema claro e no escuro. */
+(function(){
+const T=(x,y,s,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+const L=(x1,y1,x2,y2,c='ln',m='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}" ${m?`marker-end="url(#${m})"`:''}/>`;
+const R=(x,y,w,h,c,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
+const C=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
+const P=(d,c,m='')=>`<path d="${d}" class="${c}" ${m?`marker-end="url(#${m})"`:''}/>`;
+const svg=(vb,body,label)=>`<svg viewBox="${vb}" role="img" aria-label="${label||''}" class="fg">${body}</svg>`;
+
+/* Gráfico: f(x) devolve y entre 0 e 1 (x no domínio [x0,x1]). */
+function curva(f,x0,x1,ox,oy,w,h,cls,n=80){let d='';for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);d+=(i?'L':'M')+(ox+w*i/n).toFixed(1)+' '+(oy-h*Math.min(Math.max(y,0),1.05)).toFixed(1);}return P(d,'cv '+cls);}
+function eixos(ox,oy,w,h,xl,yl){return L(ox,oy,ox+w+8,oy,'ax','ak')+L(ox,oy,ox,oy-h-10,'ax','ak')+T(ox+w/2,oy+34,xl,'sm')+`<text x="16" y="${oy-h/2}" text-anchor="middle" class="sm" transform="rotate(-90 16 ${oy-h/2})">${yl}</text>`;}
+
+const F={};
+
+/* ---------- Aminoácidos ---------- */
+F.aa=()=>svg('0 0 420 250',
+ `${R(192,100,36,36,'hlz',8)}
+  ${T(210,125,'C','h')}${T(210,166,'H','h')}${L(210,131,210,150,'bd')}
+  ${L(196,120,142,120,'bd')}${T(108,125,'H₃N⁺','h b1t')}
+  ${L(224,120,278,120,'bd')}${T(310,125,'COO⁻','h b3t')}
+  ${L(210,108,210,70,'bd')}${C(210,52,20,'blob2')}${T(210,58,'R','h b2t')}
+  ${T(100,148,'grupo α-amino','xs')}${T(316,148,'grupo α-carboxil','xs')}${T(270,48,'cadeia lateral','sm b','start')}${T(270,64,'muda em cada um','xs','start')}
+  ${T(214,216,'carbono α (quiral, exceto na glicina)','sm b')}${T(214,236,'em pH 7,4 o aminoácido livre é um zwitterion (+ e − ao mesmo tempo)','xs')}`,
+ 'Estrutura geral de um aminoácido');
+
+F.grupos=()=>{const G=[['Alifáticos apolares','Gly · Ala · Val* · Pro · Leu* · Ile* · Met*','blob2','b2t'],['Aromáticos','Phe* · Tyr · Trp*','blob4','wt'],['Polares não carregados','Ser · Thr* · Cys · Asn · Gln','blob1','b1t'],['Carregados positivamente','Lys* · Arg · His*','blob1','b1t'],['Carregados negativamente','Asp · Glu','blob3','b3t']];
+ let s='';G.forEach((g,i)=>{const y=10+i*52;s+=R(10,y,400,44,g[2],10)+T(24,y+19,g[0],'sm b '+g[3],'start')+T(24,y+36,g[1],'sm','start');});
+ s+=T(210,282,'* essenciais: a dieta precisa trazer (9 ao todo)','xs');
+ return svg('0 0 420 292',s,'Os cinco grupos de aminoácidos');};
+
+F.peptidica=()=>svg('0 0 440 250',
+ `${R(150,80,84,56,'hlz',10)}
+  ${T(30,124,'H₃N⁺','sm b b1t')}${L(56,114,82,96,'bd')}
+  ${T(96,96,'C','b')}${L(96,82,96,56,'bd')}${T(96,48,'R₁','b b2t')}${T(118,100,'H','xs')}
+  ${L(106,96,150,114,'bd')}${T(162,124,'C','b')}${L(160,130,160,162,'bd')}${L(166,130,166,162,'bd')}${T(163,180,'O','b')}
+  ${L(172,118,212,96,'bd')}${T(222,96,'N','b')}${L(222,82,222,62,'bd')}${T(222,56,'H','b')}
+  ${L(232,96,272,114,'bd')}${T(284,124,'C','b')}${L(284,130,284,160,'bd')}${T(284,178,'R₂','b b2t')}${T(304,128,'H','xs')}
+  ${L(294,114,330,96,'bd')}${T(356,100,'COO⁻','sm b b3t')}
+  ${T(194,24,'ligação peptídica','sm b','middle')}${T(194,40,'(amida)','xs')}
+  ${T(40,206,'N-terminal','sm b b1t')}${T(356,206,'C-terminal','sm b b3t')}
+  ${T(220,238,'condensação: α-carboxil de um + α-amino do outro, sai uma H₂O','xs')}`,
+ 'Ligação peptídica num dipeptídeo');
+
+/* ---------- Estrutura ---------- */
+F.niveis=()=>{let s='';
+ s+=R(4,4,204,150,'b0 bx',12)+T(106,24,'Primária','sm b')+T(106,40,'a sequência','xs');
+ ['M','D','V','F','M','K'].forEach((a,i)=>{const x=28+i*31;s+=(i?L(x-17,96,x-14,96,'bd'):'')+C(x,96,14,i%2?'blob1':'blob2')+T(x,101,a,'sm b');});
+ s+=T(106,138,'ligações peptídicas','xs');
+ s+=R(214,4,202,150,'b0 bx',12)+T(315,24,'Secundária','sm b')+T(315,40,'α-hélice e folha β','xs');
+ let d='M244 72';for(let i=0;i<5;i++)d+=` q7 -18 14 0 q7 18 14 0`;s+=P(d,'cv cv1');
+ s+=L(240,112,330,112,'cv cv3','ak')+L(330,126,240,126,'cv cv3','ak')+L(240,140,330,140,'cv cv3','ak');
+ s+=T(372,124,'pontes H','xs')+T(372,138,'entre lig.','xs')+T(372,152,'peptídicas','xs');
+ s+=R(4,160,204,156,'b0 bx',12)+T(106,180,'Terciária','sm b')+T(106,196,'a dobra da cadeia inteira','xs');
+ s+=P('M40 280 C20 230 70 206 104 226 C140 246 176 212 178 252 C180 296 120 300 96 280 C78 266 62 300 40 280Z','blob1');
+ let d2='M70 250';for(let i=0;i<3;i++)d2+=' q6 -12 12 0 q6 12 12 0';s+=P(d2,'cv cv1');s+=L(120,266,160,266,'cv cv3','ak');
+ s+=R(214,160,202,156,'b0 bx',12)+T(315,180,'Quaternária','sm b')+T(315,196,'2 ou mais cadeias','xs');
+ [[270,236,'blob1','α'],[330,236,'blob3','β'],[270,286,'blob3','β'],[330,286,'blob1','α']].forEach(b=>{s+=C(b[0],b[1],24,b[2])+T(b[0],b[1]+5,b[3],'sm b');});
+ s+=T(372,262,'Hb:','xs','start')+T(372,276,'2α + 2β','xs','start');
+ return svg('0 0 420 320',s,'Os quatro níveis de estrutura de proteínas');};
+
+F.forcas=()=>{let s='';
+ s+=P('M60 40 C10 90 30 220 120 236 C220 254 300 230 360 196 C420 160 400 60 330 40 C260 20 200 70 160 60 C120 50 100 20 60 40Z','blob1');
+ s+=C(190,150,46,'blob4')+T(190,146,'núcleo','sm b')+T(190,162,'hidrofóbico','xs');
+ s+=T(170,124,'Phe','xs')+T(212,178,'Leu','xs');
+ s+=T(78,90,'Cys','sm b')+T(78,140,'Cys','sm b')+L(78,96,78,126,'cv cv4')+T(56,116,'S–S','xs b wt','end');
+ s+=T(300,74,'Lys–NH₃⁺','sm b b1t')+T(318,124,'COO⁻–Asp','sm b b3t')+L(306,82,316,108,'ln dsh');
+ s+=T(300,180,'Ser–OH','sm')+T(278,214,'O=C','sm')+L(296,186,284,202,'hb');
+ s+=T(56,268,'S–S: covalente (a mais forte)','xs','start')+T(56,284,'ponte salina: par iônico + com −','xs','start')+T(260,268,'ligação de H','xs','start')+T(260,284,'interação hidrofóbica','xs','start');
+ return svg('0 0 420 292',s,'Forças que estabilizam a estrutura terciária');};
+
+F.desnat=()=>{let s='';
+ s+=P('M30 120 C10 70 60 40 100 60 C140 80 150 40 170 80 C190 130 140 170 100 160 C70 152 46 162 30 120Z','blob1');
+ let d='M54 100';for(let i=0;i<3;i++)d+=' q6 -12 12 0 q6 12 12 0';s+=P(d,'cv cv1');s+=L(70,134,130,134,'cv cv3','ak');
+ s+=T(100,196,'forma nativa','sm b')+T(100,212,'funciona','xs');
+ s+=L(186,110,244,110,'ln','ak')+T(215,92,'calor, pH,','xs')+T(215,128,'etanol, ureia','xs');
+ s+=P('M258 110 q10 -30 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0','cv cvm');
+ s+=T(330,196,'desnaturada','sm b')+T(330,212,'perde a forma e a função','xs');
+ s+=T(210,246,'a sequência (estrutura primária) continua igual','xs');
+ return svg('0 0 420 256',s,'Desnaturação');};
+
+F.fibrila=()=>{let s='';
+ let d='M30 80';for(let i=0;i<7;i++)d+=' q8 -22 16 0 q8 22 16 0';s+=P(d,'cv cv1');
+ s+=T(140,130,'α-sinucleína nativa','sm b')+T(140,146,'trechos em α-hélice','xs');
+ s+=L(270,80,300,80,'ln','ak');
+ for(let i=0;i<5;i++){s+=L(318,30+i*22,402,30+i*22,'cv cv3','ak');}
+ s+=T(360,146,'fibrila','sm b')+T(360,162,'folhas β empilhadas','xs');
+ s+=T(210,196,'mesma estrutura primária, outra dobra','xs');
+ return svg('0 0 420 206',s,'α-sinucleína: α-hélice e folha β');};
+
+/* ---------- Ligantes ---------- */
+F.ajuste=()=>{let s='';
+ s+=P('M20 70 h25 l10 20 l10 -20 h25 v44 h-70z','blob1')+T(55,140,'sítio livre','xs');
+ s+=`<polygon points="120,44 140,44 130,64" class="blob3"/>`+T(130,34,'ligante','xs');
+ s+=L(160,80,196,80,'ln','ak');
+ s+=P('M210 70 h24 l1 0 l10 20 l10 -20 h1 h24 v44 h-70z','blob1')+`<polygon points="235,62 255,62 245,82" class="blob3"/>`+P('M226 68 q8 2 10 10 M264 68 q-8 2 -10 10','ln');
+ s+=T(245,140,'a proteína muda de forma','xs')+T(245,154,'e abraça o ligante','xs');
+ s+=T(210,190,'ajuste induzido (Koshland, 1958): o sítio se molda ao ligante','xs');
+ s+=T(210,206,'muitas interações fracas e não covalentes dão a especificidade','xs');
+ return svg('0 0 420 216',s,'Ajuste induzido');};
+
+F.receptor=()=>{let s='';
+ s+=R(0,92,420,52,'mbn',0)+T(410,88,'fora','xs','end')+T(410,162,'dentro (citosol)','xs','end');
+ for(let i=0;i<7;i++){s+=R(118+i*22,70,16,96,'blob1',8);}
+ s+=`<polygon points="180,40 200,40 190,58" class="blob3"/>`+T(222,44,'ligante (DMT, melatonina)','xs','start');
+ s+=L(190,60,190,70,'ln','ak');
+ s+=C(178,192,20,'blob2')+C(206,196,14,'blob4')+C(228,192,10,'blob3')+T(260,198,'proteína G','xs','start');
+ s+=T(30,62,'sítio de ligação','xs','start')+T(30,196,'sinal dentro','xs','start');
+ s+=T(210,236,'o ligante muda a conformação do receptor inteiro (alosteria)','xs');
+ return svg('0 0 420 246',s,'Receptor transmembrana');};
+
+/* ---------- Hemoglobina ---------- */
+const hill=(p,p50,n)=>Math.pow(p,n)/(Math.pow(p50,n)+Math.pow(p,n));
+F.hbcurva=()=>{const ox=84,oy=210,w=314,h=170;let s=eixos(ox,oy,w,h,'pO₂ (mmHg)','saturação (%)');
+ s+=L(ox,oy-h,ox+w,oy-h,'gd')+T(ox-6,oy-h+4,'100','xs','end')+T(ox-6,oy-h/2+4,'50','xs','end');
+ s+=curva(p=>hill(p,2.8,1),0,100,ox,oy,w,h,'cv2');s+=curva(p=>hill(p,26,2.8),0,100,ox,oy,w,h,'cv3');
+ const xt=ox+w*0.35,xp=ox+w;s+=L(xt,oy,xt,oy-h,'gd')+T(xt,oy+16,'tecidos','xs')+T(xp,oy+16,'pulmões','xs','end');
+ s+=T(ox+60,oy-h-4,'mioglobina (hipérbole)','sm b b2t','start')+T(ox+w*0.52,oy-h*0.52,'hemoglobina','sm b b3t','start')+T(ox+w*0.52,oy-h*0.52+16,'(sigmoide)','xs','start');
+ return svg('0 0 420 260',s,'Curva de saturação da mioglobina e da hemoglobina');};
+
+F.bohr=()=>{const ox=84,oy=210,w=314,h=170;let s=eixos(ox,oy,w,h,'pO₂ (mmHg)','saturação (%)');
+ s+=L(ox,oy-h,ox+w,oy-h,'gd');
+ s+=curva(p=>hill(p,20,2.8),0,100,ox,oy,w,h,'cv1');s+=curva(p=>hill(p,34,2.8),0,100,ox,oy,w,h,'cv3');
+ s+=T(ox+6,oy-h-8,'pH 7,6 (pulmão): mais afinidade, pega O₂','xs b b1t','start');
+ s+=T(ox+w*0.5,oy-h*0.36,'pH 7,2 (tecido)','sm b b3t','start')+T(ox+w*0.5,oy-h*0.36+16,'H⁺, CO₂ e 2,3-BPG','xs','start')+T(ox+w*0.5,oy-h*0.36+30,'menos afinidade, solta O₂','xs','start');
+ s+=L(ox+w*0.26,oy-h*0.5,ox+w*0.4,oy-h*0.5,'ln','ak');
+ return svg('0 0 420 260',s,'Efeito Bohr');};
+
+F.tr=()=>{let s='';
+ [[40,50],[90,50],[40,100],[90,100]].forEach(p=>{s+=R(p[0],p[1],42,42,'blob3',4);});
+ s+=T(86,170,'estado T (tenso)','sm b')+T(86,186,'desoxi · baixa afinidade','xs');
+ s+=L(162,96,250,96,'ln','ak')+L(250,112,162,112,'ln','ak')+T(206,86,'+ O₂','xs')+T(206,134,'− O₂','xs');
+ [[290,70],[340,70],[290,120],[340,120]].forEach(p=>{s+=C(p[0],p[1],22,'blob1')+T(p[0],p[1]+4,'O₂','xs b');});
+ s+=T(316,170,'estado R (relaxado)','sm b')+T(316,186,'oxi · alta afinidade','xs');
+ s+=T(210,222,'cada O₂ que entra facilita o próximo: ligação cooperativa','xs');
+ return svg('0 0 420 232',s,'Estados T e R da hemoglobina');};
+
+/* ---------- Enzimas ---------- */
+F.energia=()=>{let s='';const ox=50,oy=230;
+ s+=L(ox,oy,ox+350,oy,'ax','ak')+L(ox,oy,ox,20,'ax','ak')+T(ox+175,oy+22,'andamento da reação','sm')+`<text x="20" y="130" text-anchor="middle" class="sm" transform="rotate(-90 20 130)">energia livre</text>`;
+ s+=P('M60 150 C120 150 140 40 200 40 C260 40 280 196 390 196','cv cvm');
+ s+=P('M60 150 C120 150 150 106 200 106 C250 106 280 196 390 196','cv cv2');
+ s+=T(74,142,'S','sm b','start')+T(380,188,'P','sm b','end');
+ s+=L(206,150,206,44,'ln dsh','ak')+T(212,80,'Ea','sm b','start');
+ s+=L(188,150,188,110,'cv cv2','ak')+T(182,140,'Ea','sm b b2t','end')+L(66,36,86,36,'cv cvm')+T(92,40,'sem enzima','xs','start')+L(66,56,86,56,'cv cv2')+T(92,60,'com enzima','xs','start');
+ s+=L(340,150,340,192,'ln dsh','ak')+T(346,176,'ΔG','xs b','start');
+ s+=L(60,150,350,150,'gd');
+ return svg('0 0 420 260',s,'Diagrama de energia com e sem enzima');};
+
+F.es=()=>{let s='';const enz=(x,c='blob1')=>P(`M${x} 70 h60 v40 h-60 v-12 h14 v-16 h-14z`,c);
+ s+=enz(10)+T(40,130,'E','sm b');s+=C(100,82,11,'blob3')+T(100,130,'S','sm b');
+ s+=L(118,90,140,90,'ln','ak');
+ s+=enz(150)+C(162,90,9,'blob3')+T(180,130,'ES','sm b');
+ s+=L(220,90,242,90,'ln','ak');
+ s+=enz(252)+`<polygon points="256,82 270,82 263,98" class="blob4"/>`+T(282,130,'EP','sm b');
+ s+=L(322,90,344,90,'ln','ak');
+ s+=enz(350)+T(380,130,'E + P','sm b');
+ s+=T(210,24,'E + S ⇌ ES → EP → E + P','h');
+ s+=T(210,170,'a enzima sai igual: não é consumida','xs')+T(210,186,'o sítio ativo é onde o substrato se liga e reage','xs');
+ return svg('0 0 420 196',s,'Complexos ES e EP');};
+
+F.triade=()=>{let s='';
+ s+=R(20,60,90,44,'blob3',10)+T(65,88,'Asp','sm b');
+ s+=R(165,60,90,44,'blob1',10)+T(210,88,'His','sm b');
+ s+=R(310,60,90,44,'blob2',10)+T(355,88,'Ser','sm b');
+ s+=L(110,82,160,82,'hb')+L(255,82,305,82,'hb');
+ s+=T(355,140,'Ser vira nucleófilo','xs')+T(355,156,'e ataca a ligação','xs');
+ s+=T(210,140,'His tira o H⁺ da Ser','xs')+T(210,156,'(catálise ácido-básica)','xs');
+ s+=T(65,140,'Asp estabiliza','xs')+T(65,156,'a His','xs');
+ s+=T(210,30,'tríade catalítica das serinaproteases','sm b');
+ s+=T(210,196,'resultado: hidrólise, a água entra e quebra a ligação','xs');
+ return svg('0 0 420 206',s,'Tríade catalítica');};
+
+const mmf=(km,vm)=>x=>vm*x/(km+x);
+F.mm=()=>{const ox=84,oy=210,w=314,h=170;let s=eixos(ox,oy,w,h,'[S]','velocidade (v₀)');
+ s+=L(ox,oy-h*0.9,ox+w,oy-h*0.9,'gd')+T(ox-6,oy-h*0.9+4,'Vmax','xs b','end');
+ s+=L(ox,oy-h*0.45,ox+w*0.15,oy-h*0.45,'gd')+T(ox-6,oy-h*0.45+4,'Vmax/2','xs b','end');
+ s+=L(ox+w*0.15,oy-h*0.45,ox+w*0.15,oy,'gd')+T(ox+w*0.15,oy+16,'KM','xs b');
+ s+=curva(mmf(1.5,0.9),0,10,ox,oy,w,h,'cv1');
+ s+=T(ox+w*0.45,oy-h*0.32,'KM baixo = alta afinidade','xs','start');
+ return svg('0 0 420 260',s,'Curva de Michaelis-Menten');};
+
+const reta=(xi,ox,oy,yi,c,xm=400,ymin=24)=>{const m=(oy-yi)/(ox-xi);let x2=xm,y2=oy-m*(xm-xi);if(y2<ymin){y2=ymin;x2=xi+(oy-ymin)/m;}return L(xi,oy,x2.toFixed(1),y2.toFixed(1),'cv '+c);};
+F.lb=()=>{const ox=150,oy=190;let s='';
+ s+=L(20,oy,400,oy,'ax','ak')+L(ox,236,ox,20,'ax','ak')+T(392,oy+18,'1/[S]','sm','end')+T(ox+8,30,'1/v₀','sm','start');
+ s+=reta(70,ox,oy,140,'cv1');
+ s+=C(70,oy,5,'blob3')+T(70,oy+22,'−1/KM','xs b b3t');
+ s+=C(ox,140,5,'blob2')+T(ox-10,136,'1/Vmax','xs b b2t','end');
+ s+=T(300,232,'Lineweaver-Burk: a reta dupla-recíproca','xs');
+ return svg('0 0 420 244',s,'Gráfico de Lineweaver-Burk');};
+
+F.iniblb=()=>{const ox=170,oy=190;let s='';
+ s+=L(20,oy,410,oy,'ax','ak')+L(ox,236,ox,14,'ax','ak')+T(404,oy+18,'1/[S]','xs','end')+T(ox+6,22,'1/v₀','xs','start');
+ s+=reta(100,ox,oy,150,'cv1');s+=reta(130,ox,oy,150,'cv2');s+=reta(100,ox,oy,110,'cv3');s+=reta(47.5,ox,oy,120,'cvm');
+ const lg=(y,c,t)=>L(20,y-4,38,y-4,'cv '+c)+T(44,y,t,'xs','start');
+ s+=lg(34,'cv1','sem inibidor')+lg(50,'cv2','competitiva')+lg(66,'cv3','não competitiva')+lg(82,'cvm','incompetitiva');
+ s+=T(214,234,'competitiva cruza no eixo y; não competitiva, no eixo x','xs');
+ return svg('0 0 420 244',s,'Inibidores no gráfico de Lineweaver-Burk');};
+
+F.inibcurvas=()=>{const ox=84,oy=210,w=314,h=170;let s=eixos(ox,oy,w,h,'[S]','velocidade (v₀)');
+ s+=curva(mmf(1,0.92),0,10,ox,oy,w,h,'cv1');s+=curva(mmf(4,0.92),0,10,ox,oy,w,h,'cv2');s+=curva(mmf(1,0.5),0,10,ox,oy,w,h,'cv3');
+ const lg=(y,c,t,u)=>L(ox+w*0.5,y-4,ox+w*0.5+18,y-4,'cv '+c)+T(ox+w*0.5+24,y,t,'xs b','start')+T(ox+w*0.5+24,y+13,u,'xs','start');
+ s+=lg(oy-46,'cv1','sem inibidor','')+lg(oy-31,'cv2','competitiva','')+lg(oy-16,'cv3','não competitiva','');
+ return svg('0 0 420 260',s,'Curvas com inibidores');};
+
+F.inibsitio=()=>{let s='';const enz=(x,y)=>P(`M${x} ${y} h64 v44 h-64 v-14 h16 v-16 h-16z`,'blob1');
+ const pan=(x,y,t,a,b)=>R(x,y,202,138,'b0 bx',12)+T(x+101,y+22,t,'sm b')+T(x+101,y+110,a,'xs')+T(x+101,y+126,b,'xs');
+ const tri=(x,y)=>`<polygon points="${x},${y} ${x+14},${y} ${x+7},${y+14}" class="blob3"/>`;
+ s+=pan(4,4,'Competitiva','ocupa o sítio ativo','S fica de fora')+enz(60,40)+tri(61,55)+T(52,66,'I','xs b b3t','end')+C(156,62,9,'blob4')+T(156,84,'S','xs b');
+ s+=pan(214,4,'Não competitiva','liga em outro sítio','S até entra, mas não reage')+enz(280,40)+C(326,38,9,'blob3')+T(326,42,'I','xs b')+C(290,62,7,'blob4');
+ s+=pan(4,150,'Incompetitiva','só liga no complexo ES','ES + I → ESI travado')+enz(60,186)+C(70,208,7,'blob4')+C(106,184,9,'blob3')+T(106,188,'I','xs b');
+ s+=pan(214,150,'Irreversível','ligação covalente','a enzima fica perdida')+enz(280,186)+tri(281,201)+L(296,208,312,208,'cv cv4')+T(352,212,'covalente','xs','start');
+ return svg('0 0 420 296',s,'Onde cada inibidor se liga');};
+
+F.alost=()=>{const ox=84,oy=210,w=314,h=170;let s=eixos(ox,oy,w,h,'[S]','velocidade (v₀)');
+ s+=curva(mmf(1.2,0.92),0,10,ox,oy,w,h,'cv1');s+=curva(x=>0.92*hill(x,3.2,3),0,10,ox,oy,w,h,'cv3');
+ s+=T(ox+w*0.03,oy-h*0.98,'enzima comum (hipérbole)','xs b b1t','start')+T(ox+w*0.5,oy-h*0.44,'enzima alostérica','xs b b3t','start')+T(ox+w*0.5,oy-h*0.44+14,'(sigmoide)','xs','start');
+ s+=T(ox+w*0.45,oy-h*0.44+36,'ativador: curva vai à esquerda','xs','start')+T(ox+w*0.45,oy-h*0.44+50,'inibidor: curva vai à direita','xs','start');
+ return svg('0 0 420 260',s,'Hipérbole e sigmoide');};
+
+F.feedback=()=>{let s='';const X=[20,110,200,290,380],N=['A','B','C','D','E'];
+ N.forEach((n,i)=>{s+=C(X[i]+12,90,18,i===4?'blob3':'blob1')+T(X[i]+12,96,n,'sm b');if(i<4){s+=L(X[i]+32,90,X[i+1]-8,90,'ln','ak')+T((X[i]+X[i+1])/2+22,116,'E'+(i+1),'xs b');}});
+ s+=P('M392 70 C392 30 76 30 76 76','cv cv3 dsh','ak')+T(230,20,'− o produto final inibe a primeira enzima','xs b b3t');
+ s+=T(210,160,'alça de retroalimentação negativa (feedback negativo)','xs');
+ s+=T(210,178,'isoleucina inibe a treonina desidratase','xs')+T(210,194,'colesterol inibe a HMG-CoA redutase','xs');
+ return svg('0 0 420 204',s,'Retroalimentação negativa');};
+
+F.fosfo=()=>{let s='';
+ s+=R(30,70,120,50,'blob1',12)+T(90,100,'enzima','sm b');
+ s+=R(270,70,120,50,'blob3',12)+T(330,100,'enzima–P','sm b');
+ s+=P('M150 80 C190 40 230 40 268 80','cv cv2','ak')+T(210,32,'cinase (ATP → ADP)','xs b b2t');
+ s+=P('M268 112 C230 152 190 152 152 112','cv cv4','ak')+T(210,170,'fosfatase (sai Pi)','xs b wt');
+ s+=T(210,200,'modificação covalente reversível: pode ativar ou inibir','xs');
+ return svg('0 0 420 210',s,'Fosforilação e desfosforilação');};
+
+window.FIG=F;
+})();
