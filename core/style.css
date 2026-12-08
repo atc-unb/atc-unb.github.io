@@ -441,3 +441,10 @@ html.a11y-texto .amenu{width:min(330px,calc(100vw / 1.15 - 30px));max-height:cal
 .repi.feito .rtipo{color:var(--ok)}
 .repi q{display:block;font-size:14px;margin:6px 0;quotes:none;color:var(--ink)}
 ol.inst{padding-left:22px;margin:8px 0 12px}ol.inst li{margin:6px 0}
+/* figuras do módulo 2 (gráficos e esquemas) */
+.cv{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.cv1{stroke:var(--p1)}.cv2{stroke:var(--p2)}.cv3{stroke:var(--p3)}.cv4{stroke:var(--warn)}.cvm{stroke:var(--mut)}
+.ax{stroke:var(--ink);stroke-width:1.5;fill:none}.gd{stroke:var(--mut);stroke-width:1;stroke-dasharray:3 4;fill:none}
+.hlz{fill:color-mix(in srgb,var(--warn) 16%,transparent);stroke:var(--warn);stroke-width:1.5;stroke-dasharray:4 3}
+.mbn{fill:var(--warns);stroke:var(--warn);stroke-width:1}
+.blob1{fill:var(--p1s);stroke:var(--p1);stroke-width:2}.blob2{fill:var(--p2s);stroke:var(--p2);stroke-width:2}.blob3{fill:var(--p3s);stroke:var(--p3);stroke-width:2}.blob4{fill:var(--warns);stroke:var(--warn);stroke-width:2}
+.bd{stroke:var(--ink);stroke-width:2}svg .wt{fill:var(--warn)!important}svg .bt{fill:var(--bad)!important}

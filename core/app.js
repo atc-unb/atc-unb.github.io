@@ -180,7 +180,8 @@ function nextStep(){
   if(weak[1]<.85)return {txt:`Treinar o ponto mais fraco: ${TR[weak[0]].titulo}`,act:'treinoT',t:weak[0]};
   return {txt:'Fazer um simulado completo',href:'#simulado'};}
 function ring(v){const r=80,c=2*Math.PI*r;return `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--bg3)" stroke-width="18"/><circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--p1)" stroke-width="18" stroke-linecap="round" stroke-dasharray="${c*v} ${c}" opacity="${v>0?1:0}" transform="rotate(-90 100 100)"/></svg><div class="ringtxt"><b>${pct(v)}%</b><span class="mut sm">domínio geral</span></div>`;}
-function helix(){let s='';for(let i=0;i<60;i++){const x=i*14+7,y1=23+16*Math.sin(i*.45),y2=23-16*Math.sin(i*.45);s+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${['#2e9e5b','#d9534f','#3b6fd8','#8e5bd8'][i%4]}" stroke-width="3" opacity=".55"/><circle cx="${x}" cy="${y1}" r="3.5" fill="var(--p1)"/><circle cx="${x}" cy="${y2}" r="3.5" fill="var(--p3)"/>`}return `<svg class="helix" viewBox="0 0 840 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;}
+function helix(){if(MOD.n===2){let s='',d='';const C=['var(--p1)','var(--p2)','var(--p3)','var(--warn)'];for(let i=0;i<58;i++){const x=i*14.5+8,y=23+13*Math.sin(i*.38);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);s+=`<circle cx="${x}" cy="${y}" r="5" fill="${C[(i*7)%4]}" opacity=".8"/>`;}return `<svg class="helix" viewBox="0 0 840 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--mut)" stroke-width="2" opacity=".5"/>${s}</svg>`;}
+  let s='';for(let i=0;i<60;i++){const x=i*14+7,y1=23+16*Math.sin(i*.45),y2=23-16*Math.sin(i*.45);s+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${['#2e9e5b','#d9534f','#3b6fd8','#8e5bd8'][i%4]}" stroke-width="3" opacity=".55"/><circle cx="${x}" cy="${y1}" r="3.5" fill="var(--p1)"/><circle cx="${x}" cy="${y2}" r="3.5" fill="var(--p3)"/>`}return `<svg class="helix" viewBox="0 0 840 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;}
 function progTable(){
   return `<div class="tw"><table class="ptab"><thead><tr><th>Trilha</th><th class="hide">Lição</th><th>Domínio</th><th class="n hide">Acertos</th><th class="n hide">Revisar</th><th></th></tr></thead><tbody>${TRILHAS.map(t=>{
    const m=mastery(t.id),lv=LV(m),s=topicStats(t.id),L=ST.lic[t.id]||{};const steps=t.cards.length;
@@ -424,10 +425,11 @@ function itemSummary(it){
   if(it.k==='mol')return `<div class="li">${esc(it.m.n)}: ${MOLCLS[it.m.c]}</div>`;return '';}
 
 /* ================= Treino ================= */
-let TSEL={t:TRILHAS.map(t=>t.id),k:['vf','fix','mc','mol','open'],n:10};
+const TEMMOL=(window.MOLS||[]).length>0;
+let TSEL={t:TRILHAS.map(t=>t.id),k:['vf','fix','mc',...(TEMMOL?['mol']:[]),'open'],n:10};
 function vTreino(pre){
   if(pre&&typeof pre==='string')TSEL.t=[pre];
-  const kinds=[['vf','V ou F'],['fix','Caça ao erro'],['mc','Múltipla escolha'],['mol','Moléculas'],['open','Dissertativas']];
+  const kinds=[['vf','V ou F'],['fix','Caça ao erro'],['mc','Múltipla escolha'],['mol','Moléculas'],['open','Dissertativas']].filter(k=>k[0]!=='mol'||TEMMOL);
   main.innerHTML=`<h1>Treino rápido</h1><p class="mut">As questões vêm misturadas (isso fixa mais do que estudar um assunto de cada vez). Primeiro entram as vencidas e as que você errou, depois as novas.</p>
   <div class="card"><h3 style="margin-top:0">Assuntos</h3><div class="chips">${TRILHAS.map(t=>`<label><input type="checkbox" name="tt" value="${t.id}" ${TSEL.t.includes(t.id)?'checked':''}>${esc(t.titulo)}</label>`).join('')}</div>
   <div class="row" style="margin:8px 0"><button class="btn sm" data-act="tall">Todos</button><button class="btn sm" data-act="tnone">Nenhum</button></div>
@@ -448,13 +450,13 @@ function vProvas(){
 /* ================= Simulado ================= */
 function vSimulado(){
   const h=ST.sims.slice(-6).reverse();
-  main.innerHTML=`<h1>Simulado ${MOD.prova}</h1><p class="mut">30 questões no formato do professor: 18 de V ou F, 4 de caça ao erro, 4 de múltipla escolha, 2 de moléculas e 2 dissertativas. Todas as trilhas misturadas. Sem consulta.</p>
+  main.innerHTML=`<h1>Simulado ${MOD.prova}</h1><p class="mut">30 questões no formato do professor: 18 de V ou F, 4 de caça ao erro, ${TEMMOL?'4 de múltipla escolha, 2 de moléculas':'6 de múltipla escolha'} e 2 dissertativas. Todas as trilhas misturadas. Sem consulta.</p>
   <div class="card"><p>Dica: faça como se fosse a prova. Leia a afirmação inteira e procure a palavra trocada antes de marcar.</p><button class="btn m big" data-act="simgo">Começar simulado</button></div>
   ${h.length?`<h2>Seus simulados</h2>${tableHTML(['Data','Nota','Tempo'],h.map(s=>[s.d.split('-').reverse().join('/'),String(s.nota).replace('.',','),s.min+' min']))}`:''}`;}
 function simItems(){const all=TRILHAS.map(t=>t.id);const take=(k,n,pref)=>{let p=ITEMS.filter(i=>!i.les&&i.k===k);if(pref)p=p.sort((a,b)=>(b.src?1:0)-(a.src?1:0)+Math.random()-.5);return shuf(p).slice(0,n)};
   let vf=[];const byT={};shuf(ITEMS.filter(i=>!i.les&&i.k==='vf')).forEach(i=>{(byT[i.t]=byT[i.t]||[]).push(i)});
   all.forEach(t=>{if(byT[t]&&byT[t].length)vf.push(byT[t].shift())});vf=vf.concat(shuf(Object.values(byT).flat()).slice(0,18-vf.length));
-  return shuf([...vf.slice(0,18),...take('fix',4),...take('mc',4),...take('mol',2),...take('open',2)]);}
+  return shuf([...vf.slice(0,18),...take('fix',4),...take('mc',TEMMOL?4:6),...(TEMMOL?take('mol',2):[]),...take('open',2)]);}
 
 /* ================= Caça ao erro, dissertativas ================= */
 function vErro(){main.innerHTML=`<h1>Caça ao erro</h1><p class="mut">É assim que o professor corrige: ele risca a palavra errada e escreve a certa. Aqui toda frase é falsa. Sua missão é achar a palavra trocada.</p>
