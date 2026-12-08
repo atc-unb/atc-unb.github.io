@@ -86,6 +86,13 @@ create policy respostas_ver    on public.respostas for select to authenticated u
 create policy respostas_criar  on public.respostas for insert to authenticated with check (user_id = auth.uid());
 create policy respostas_apagar on public.respostas for delete to authenticated using (user_id = auth.uid() or public.eh_admin());
 
+-- Permissões de uso pela API (as regras acima decidem QUAIS linhas cada um vê)
+grant usage on schema public to authenticated;
+grant select on public.admins to authenticated;
+grant select, insert, update, delete on public.perfis    to authenticated;
+grant select, insert, update, delete on public.progresso to authenticated;
+grant select, insert, delete         on public.respostas to authenticated;
+
 -- Visitantes sem login não acessam nenhuma tabela
 revoke all on public.admins, public.perfis, public.progresso, public.respostas from anon;
 

@@ -1,10 +1,10 @@
 /* Configuração geral da plataforma.
    supabaseUrl e supabaseKey vêm do painel do Supabase (Project Settings > API).
-   A chave aqui é a "anon public": ela foi feita para ficar visível no site.
-   NUNCA coloque aqui a chave "service_role". */
+   A chave aqui é a "publishable": ela foi feita para ficar visível no site.
+   NUNCA coloque aqui uma chave "secret" ou "service_role". */
 window.ATC_CONFIG={
-  supabaseUrl:'',
-  supabaseKey:'',
+  supabaseUrl:'https://lmnkducdizmefwgmkhyz.supabase.co',
+  supabaseKey:'sb_publishable_6p5T7mwnRZ1ouTBRhBh2Jg_UAC3Bg1Y',
   semestre:'2027.1',
   modulos:[
     {n:1,nome:'Química da vida',resumo:'Átomos e ligações, interações não covalentes, ácidos e bases, pH, pKa e tampões.',cor:'#b0479f',pronto:false},
