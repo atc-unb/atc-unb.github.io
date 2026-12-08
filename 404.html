@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{var t=localStorage.getItem('atc-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var r=document.documentElement,t=localStorage.getItem('atc-tema');if(t==='light'||t==='dark')r.dataset.theme=t;var a=JSON.parse(localStorage.getItem('atc-a11y')||'{}');for(var k in a)if(a[k])r.classList.add('a11y-'+k)}catch(e){}</script>
 <title>Página não encontrada · Do Átomo à Célula</title>
 <style>
 :root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
