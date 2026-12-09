@@ -284,5 +284,117 @@ F.maos=()=>{const pf='mh';let s=`<defs><linearGradient id="${pf}pele" x1="0" y1=
  s+=T(110,252,'mão esquerda','h')+T(310,252,'mão direita','h')+T(210,14,'espelho','sm');
  return svg('0 0 420 264',s,'Mão esquerda e mão direita, uma reflexo da outra');};
 
+/* ---------- Ilustrações (trilha 2) ---------- */
+/* Átomos em bolinha com volume. pf = prefixo dos gradientes, para não repetir ids entre figuras. */
+const ATOM={C:['#c9ced6','#5b6472','#fff'],N:['#8fc1ff','#2556b8','#fff'],O:['#ff9a9a','#c42e2e','#fff'],H:['#ffffff','#b9c0cc','#4a5260'],R:['#ffd27a','#d98a00','#fff'],S:['#fff27a','#c9a400','#5a4700']};
+const defsAtom=pf=>Object.keys(ATOM).map(k=>grad(pf+k,ATOM[k])).join('');
+const atomo=(x,y,r,el,pf,txt)=>{const c=ATOM[el];const t=txt===undefined?el:txt;
+ return `<ellipse cx="${x+2}" cy="${y+r*0.92}" rx="${r*0.85}" ry="${r*0.26}" fill="#000" opacity=".13"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${pf}${el})" stroke="${c[1]}" stroke-width="1"/><ellipse cx="${x-r*0.35}" cy="${y-r*0.4}" rx="${r*0.3}" ry="${r*0.17}" fill="#fff" opacity=".65" transform="rotate(-30 ${x-r*0.35} ${y-r*0.4})"/>${t?`<text x="${x}" y="${y+r*0.36}" text-anchor="middle" style="font:800 ${Math.round(Math.max(r*0.95,10))}px system-ui,sans-serif;fill:${c[2]}">${t}</text>`:''}`;};
+const bast=(x1,y1,x2,y2,dupla)=>{const g=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#5b6472" stroke-width="6" stroke-linecap="round"/><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#aab2be" stroke-width="2.4" stroke-linecap="round"/>`;
+ if(!dupla)return g(x1,y1,x2,y2);const dx=y2-y1,dy=x1-x2,n=Math.hypot(dx,dy)||1,o=4.5;return g(x1+dx/n*o,y1+dy/n*o,x2+dx/n*o,y2+dy/n*o)+g(x1-dx/n*o,y1-dy/n*o,x2-dx/n*o,y2-dy/n*o);};
+const brilhoLig=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffcf3f" stroke-width="20" stroke-linecap="round" opacity=".8"/>`;
+
+F.trem=()=>{const pf='tr';let s=`<defs>${defsFam(pf)}<linearGradient id="${pf}tri" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9aa3b1"/><stop offset="1" stop-color="#5b6472"/></linearGradient></defs>`;
+ s+=`<rect x="6" y="148" width="408" height="6" rx="3" fill="url(#${pf}tri)"/>`;for(let x=14;x<414;x+=22)s+=`<rect x="${x}" y="154" width="12" height="5" rx="1.5" fill="#8a6a45" opacity=".8"/>`;
+ const vag=[['Y','ar'],['G','ap'],['K','pos'],['E','neg']];
+ vag.forEach((v,i)=>{const x=22+i*98,c=FAM[v[1]];
+  s+=`<ellipse cx="${x+38}" cy="${146}" rx="40" ry="5" fill="#000" opacity=".14"/>`;
+  s+=`<rect x="${x}" y="76" width="76" height="58" rx="12" fill="url(#${pf}${v[1]})" stroke="${c[1]}" stroke-width="1.5"/>`;
+  s+=`<rect x="${x+8}" y="84" width="60" height="10" rx="5" fill="#fff" opacity=".35"/>`;
+  s+=`<text x="${x+38}" y="122" text-anchor="middle" style="font:800 24px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:${c[1]};stroke-width:2.5px">${v[0]}</text>`;
+  [x+18,x+58].forEach(w=>{s+=`<circle cx="${w}" cy="${138}" r="9" fill="#3b4250"/><circle cx="${w}" cy="${138}" r="3.5" fill="#c9ced6"/>`;});
+  s+=atomo(x-6,112,8.5,'N',pf,'')+atomo(x+82,112,8.5,'O',pf,'');});
+ [1,2,3].forEach(i=>{const x=22+i*98-11;s+=`<circle cx="${x}" cy="112" r="15" fill="none" stroke="#ffcf3f" stroke-width="3"/>`;});
+ s+=T(8,46,'engate da frente','h','start')+T(8,66,'(grupo amino)','h b1t','start');
+ s+=T(412,46,'engate de trás','h','end')+T(412,66,'(grupo carboxil)','h b3t','end');
+ s+=L(15,78,15,100,'ln')+L(405,78,405,100,'ln');
+ return svg('0 30 420 140',s,'Trem de quatro vagões: o engate de trás de cada vagão se prende ao engate da frente do vagão seguinte');};
+
+F.condensa=()=>{const pf='cd';let s=`<defs>${defsAtom(pf)}</defs>`;
+ /* linha de cima: dois aminoácidos separados */
+ const aa=(ox,y,rn,ladoH)=>{let g='';
+  g+=bast(ox,y,ox+46,y)+bast(ox+46,y,ox+92,y)+bast(ox+46,y,ox+46,y+40)+bast(ox+92,y,ox+92,y-40,true)+bast(ox+92,y,ox+132,y);
+  g+=bast(ox,y,ox-18,y-26)+(ladoH?'':bast(ox,y,ox-18,y+26))+bast(ox+132,y,ox+150,y+22);
+  g+=atomo(ox-18,y-26,8,'H',pf)+(ladoH?'':atomo(ox-18,y+26,8,'H',pf));
+  g+=atomo(ox,y,14,'N',pf)+atomo(ox+46,y,14,'C',pf)+atomo(ox+46,y+44,13,'R',pf,rn)+atomo(ox+92,y,14,'C',pf)+atomo(ox+92,y-42,13,'O',pf)+atomo(ox+132,y,13,'O',pf)+atomo(ox+150,y+22,8,'H',pf);
+  return g;};
+ s+=aa(34,62,'R₁',false);
+ /* segundo aminoácido: H do amino virado para o primeiro */
+ s+=`<g>${bast(262,62,242,82)}${atomo(242,82,8,'H',pf)}</g>`;
+ s+=aa(262,62,'R₂',true);
+ s+=`<ellipse cx="205" cy="74" rx="56" ry="27" fill="none" stroke="#3aa0ff" stroke-width="2.2" stroke-dasharray="5 4"/>`;
+ s+=T(205,122,'OH + H','h');
+ /* seta */
+ s+=L(205,150,205,200,'ln','ak');
+ s+=`<g transform="translate(300 184)">${atomo(0,0,12,'O',pf)}${bast(-10,6,-20,18)}${bast(10,6,20,18)}${atomo(-20,18,7,'H',pf)}${atomo(20,18,7,'H',pf)}</g>`;
+ s+=T(334,180,'sai água','h','start')+T(334,198,'(H₂O)','h','start');
+ /* linha de baixo: dipeptídeo */
+ const y=266,ox=40;
+ s+=brilhoLig(ox+80,y,ox+120,y);
+ s+=bast(ox,y,ox+40,y)+bast(ox+40,y,ox+80,y)+bast(ox+40,y,ox+40,y+34)+bast(ox+80,y,ox+80,y-34,true)+bast(ox+80,y,ox+120,y);
+ s+=bast(ox+120,y,ox+120,y-34)+bast(ox+120,y,ox+160,y)+bast(ox+160,y,ox+160,y+34)+bast(ox+160,y,ox+200,y)+bast(ox+200,y,ox+200,y-34,true)+bast(ox+200,y,ox+236,y);
+ s+=bast(ox,y,ox-16,y-22)+bast(ox,y,ox-16,y+22)+bast(ox+236,y,ox+252,y+20);
+ s+=atomo(ox-16,y-22,7,'H',pf)+atomo(ox-16,y+22,7,'H',pf);
+ s+=atomo(ox,y,13,'N',pf)+atomo(ox+40,y,13,'C',pf)+atomo(ox+40,y+38,12,'R',pf,'R₁')+atomo(ox+80,y,13,'C',pf)+atomo(ox+80,y-36,12,'O',pf);
+ s+=atomo(ox+120,y,13,'N',pf)+atomo(ox+120,y-36,7,'H',pf)+atomo(ox+160,y,13,'C',pf)+atomo(ox+160,y+38,12,'R',pf,'R₂')+atomo(ox+200,y,13,'C',pf)+atomo(ox+200,y-36,12,'O',pf)+atomo(ox+236,y,12,'O',pf)+atomo(ox+252,y+20,7,'H',pf);
+ s+=T(ox+100,y+64,'nova ligação C–N','h')+L(ox+100,y+48,ox+100,y+12,'ln dsh');
+ s+=T(318,y-6,'dipeptídeo','h','start')+T(318,y+14,'2 aminoácidos','sm','start')+T(318,y+30,'ligados','sm','start');
+ s+=T(80,142,'aminoácido 1','h')+T(308,142,'aminoácido 2','h');
+ return svg('0 0 420 346',s,'Dois aminoácidos se ligam: o OH do carboxil do primeiro e um H do amino do segundo saem como água, e fica a ligação entre C e N');};
+
+F.contagem=()=>{const pf='ct';let s=`<defs>${defsFam(pf)}</defs>`;const seq=[['Y','ar'],['G','ap'],['G','ap'],['F','ar'],['M','ap']];
+ const X=i=>46+i*82,y=76;
+ seq.forEach((b,i)=>{if(i<4)s+=`<line x1="${X(i)+22}" y1="${y}" x2="${X(i+1)-22}" y2="${y}" stroke="#ffcf3f" stroke-width="7" stroke-linecap="round"/>`;});
+ seq.forEach((b,i)=>{s+=conta(X(i),y,24,b[1],b[0],pf);});
+ [0,1,2,3].forEach(i=>{const x=(X(i)+X(i+1))/2;s+=`<circle cx="${x}" cy="${y+42}" r="13" fill="#ffcf3f" stroke="#c99a00" stroke-width="1.5"/><text x="${x}" y="${y+47}" text-anchor="middle" style="font:800 14px system-ui,sans-serif;fill:#5a4700">${i+1}</text>`+L(x,y+29,x,y+8,'ln dsh');});
+ s+=T(X(0),y-36,'ponta N','h b1t')+T(X(4),y-36,'ponta C','h b3t');
+ s+=T(210,162,'5 resíduos, 4 ligações','h');
+ return svg('0 22 420 152',s,'Cinco contas em fila (Y G G F M) ligadas por quatro ligações numeradas de 1 a 4');};
+
+F.encef=()=>{const pf='en';let s=`<defs>${defsFam(pf)}</defs>`;
+ const fila=(y,seq,nome,ult)=>{let g='';const X=i=>60+i*75;
+  seq.forEach((b,i)=>{if(i<4)g+=`<line x1="${X(i)+18}" y1="${y}" x2="${X(i+1)-18}" y2="${y}" stroke="#9aa3b1" stroke-width="5" stroke-linecap="round"/>`;});
+  g+=`<circle cx="${X(4)}" cy="${y}" r="27" fill="none" stroke="#ffcf3f" stroke-width="3.5"/>`;
+  seq.forEach((b,i)=>{g+=conta(X(i),y,19,b[1],b[0],pf);});
+  g+=T(38,y-31,nome,'h','start')+T(404,y-31,ult,'sm b','end');return g;};
+ s+=fila(72,[['Y','ar'],['G','ap'],['G','ap'],['F','ar'],['M','ap']],'Met-encefalina','termina em Met');
+ s+=fila(162,[['Y','ar'],['G','ap'],['G','ap'],['F','ar'],['L','ap']],'Leu-encefalina','termina em Leu');
+ s+=T(60,208,'N-terminal','h b1t')+T(360,208,'C-terminal','h b3t');
+ s+=T(210,232,'só o último resíduo muda','h');
+ return svg('0 0 420 242',s,'As duas encefalinas, YGGFM e YGGFL, iguais até o quarto resíduo e diferentes no último');};
+
+F.insulina=()=>{const pf='in';let s=`<defs>${defsFam(pf)}</defs>`;
+ const fam={G:'ap',A:'ap',V:'ap',P:'ap',L:'ap',I:'ap',M:'ap',F:'ar',Y:'ar',W:'ar',S:'po',T:'po',C:'po',N:'po',Q:'po',K:'pos',R:'pos',H:'pos',D:'neg',E:'neg'};
+ const A='GIVEQCCTSICSLYQLENYCN'.split(''),B='FVNQHLCGSHLVEALYLVCGERGFFYTPKT'.split('');
+ const xa=i=>30+i*11.8,xb=i=>24+i*12.8,ya=66,yb=146;
+ const ss=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#c9a400" stroke-width="5" stroke-linecap="round"/><path d="M${x1} ${y1} L${x2} ${y2}" stroke="#fff27a" stroke-width="2" stroke-linecap="round"/>`;
+ s+=`<path d="M${xa(0)} ${ya} H${xa(20)}" stroke="#9aa3b1" stroke-width="3"/><path d="M${xb(0)} ${yb} H${xb(29)}" stroke="#9aa3b1" stroke-width="3"/>`;
+ s+=ss(xa(6),ya+7,xb(6),yb-7)+ss(xa(19),ya+7,xb(18),yb-7);
+ s+=`<path d="M${xa(5)} ${ya-7} Q${(xa(5)+xa(10))/2} ${ya-38} ${xa(10)} ${ya-7}" fill="none" stroke="#c9a400" stroke-width="5" stroke-linecap="round"/><path d="M${xa(5)} ${ya-7} Q${(xa(5)+xa(10))/2} ${ya-38} ${xa(10)} ${ya-7}" fill="none" stroke="#fff27a" stroke-width="2" stroke-linecap="round"/>`;
+ A.forEach((a,i)=>{s+=conta(xa(i),ya,6,fam[a],'',pf);if(a==='C')s+=`<circle cx="${xa(i)}" cy="${ya}" r="8.5" fill="none" stroke="#c9a400" stroke-width="2"/>`;});
+ B.forEach((a,i)=>{s+=conta(xb(i),yb,6,fam[a],'',pf);if(a==='C')s+=`<circle cx="${xb(i)}" cy="${yb}" r="8.5" fill="none" stroke="#c9a400" stroke-width="2"/>`;});
+ s+=T(xa(0)+4,ya+28,'Gly','h')+T(xb(0)+4,yb+28,'Phe','h');
+ s+=T(300,ya+5,'cadeia A','h','start')+T(300,ya+24,'21 resíduos','sm b','start');
+ s+=T(300,yb-36,'cadeia B','h','start')+T(300,yb-17,'30 resíduos','sm b','start');
+ s+=T(xa(7)+22,ya-26,'S–S dentro da cadeia A','h','start');
+ s+=T((xa(6)+xa(19))/2,(ya+yb)/2-4,'2 pontes S–S','h')+T((xa(6)+xa(19))/2,(ya+yb)/2+15,'unem A e B','h');
+ return svg('0 20 420 170',s,'Insulina: cadeia A com 21 resíduos e cadeia B com 30, presas por duas pontes dissulfeto; a cadeia A tem mais uma ponte dentro dela');};
+
+F.transam=()=>{const pf='ta';let s=`<defs>${defsAtom(pf)}</defs>`;
+ const mol=(ox,y,topo,nome)=>{let g='';
+  g+=bast(ox,y,ox+48,y)+bast(ox+48,y,ox+96,y)+bast(ox+48,y,ox+48,y-44,topo==='O');
+  g+=atomo(ox,y,15,'C',pf,'CH₃').replace('font:800 14px','font:800 10px');
+  g+=atomo(ox+48,y,15,'C',pf);g+=atomo(ox+96,y,17,'O',pf,'COO⁻').replace(/font:800 \d+px/,'font:800 10px');
+  g+=topo==='O'?atomo(ox+48,y-46,14,'O',pf):atomo(ox+48,y-48,17,'N',pf,'NH₃⁺').replace(/font:800 \d+px/,'font:800 10px');
+  g+=T(ox+48,y+42,nome,'h');return g;};
+ s+=mol(24,110,'O','piruvato')+mol(272,110,'N','alanina');
+ s+=`<circle cx="320" cy="62" r="25" fill="none" stroke="#3aa0ff" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+ s+=L(168,110,250,110,'ln','ak')+T(209,98,'ALT','h')+T(209,130,'(TGP)','sm');
+ s+=P('M150 196 C186 234 234 234 270 196','cv cv1','ak');
+ s+=T(148,190,'glutamato','h','end')+T(272,190,'α-cetoglutarato','h','start');
+ s+=T(210,254,'o glutamato entrega o grupo amino','h b1t');
+ s+=T(210,24,'o O sai e o grupo amino entra','h');
+ return svg('0 0 420 262',s,'A enzima ALT troca o oxigênio do piruvato pelo grupo amino que vem do glutamato, formando alanina');};
+
 window.FIG=F;
 })();
