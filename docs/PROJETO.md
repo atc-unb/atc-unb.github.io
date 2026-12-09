@@ -19,7 +19,7 @@ Site de estudo da monitoria de "Do Átomo à Célula" (UnB Ceilândia, prof. Lu�
 | 1 Química da vida | P1 | publicado em 09/12/2026: 11 trilhas, 132 V/F das provas 2022.1 a 2025.1 e da atividade de treino, tutor, véspera, 21 figuras dos slides 01 a 04 e laboratório (modulo-1/lab.js) |
 | 2 Proteínas e enzimas | P2 | publicado; trilhas 1 e 2 no ar no estilo novo; trilhas 1 a 11 no estilo novo, publicadas em 09/12/2026 |
 | 3 Carboidratos, lipídeos e membranas | P3 | falta material |
-| 4 Ácidos nucleicos e célula | P4 | publicado; as 12 trilhas no estilo novo, publicadas em 09/12/2026; 12 figuras do slide de ácidos nucleicos. As figuras do Alberts dos slides de organelas e citoesqueleto ficaram fora do site público (direitos da editora); estão recortadas e guardadas fora do repositório, para uso em ambiente fechado ou para virar ilustração própria |
+| 4 Ácidos nucleicos e célula | P4 | publicado; as 12 trilhas no estilo novo, publicadas em 09/12/2026; 12 figuras do slide de ácidos nucleicos. As figuras do Alberts ficaram fora do site público (direitos da editora). No lugar delas entraram 11 ilustrações próprias em modulo-4/figuras2.js (célula com organelas numeradas, RE rugoso e liso, proteassomo, vesícula, exocitose e endocitose, lisossomo, cadeia transportadora, microtúbulo e motores, actina T e D, filamento intermediário, desmossomo) |
 
 Pendências:
 
