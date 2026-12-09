@@ -1,6 +1,6 @@
 /* Deixa o site abrir sem internet. Arquivos do site: tenta a rede primeiro (para pegar a versão nova)
    e usa a cópia guardada se a rede falhar ou demorar. Login e banco (Supabase) nunca passam por aqui. */
-const VERSAO='atc-2026-12-09d';
+const VERSAO='atc-2026-12-09e';
 const BASE=[
   './','index.html','privacidade.html','manifest.webmanifest',
   'core/style.css','core/app.js','core/menu.js','core/nuvem.js','core/config.js',

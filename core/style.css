@@ -176,9 +176,9 @@ svg.mol .tag{font-size:13px;font-weight:700}.tg1{fill:var(--p1)}.tg2{fill:var(--
 .qcard{background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,30px);animation:in .2s ease}
 .qs{font-size:clamp(18px,2.6vw,21px);line-height:1.5;margin:6px 0 18px;font-weight:500}
 .vfb{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.vfb .btn{min-height:64px;font-size:19px}
+.vfb .btn{min-height:64px;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 10px}.vfb .btn kbd{margin-right:0}
 .opt{display:flex;width:100%;text-align:left;justify-content:flex-start;margin:8px 0;min-height:54px;font-weight:500}
-.opt kbd,.vfb kbd{font:600 12px Lexend,sans-serif;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--mut);margin-right:6px}
+.opt kbd,.vfb kbd{font:600 13px/1 Lexend,system-ui,sans-serif;display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border:1px solid var(--line);border-radius:7px;background:var(--bg2);color:var(--mut);margin-right:10px;flex:none;vertical-align:middle}
 .opt.right,.btn.right{background:var(--oks);border-color:var(--ok);color:var(--ok)}
 .opt.wrong,.btn.wrong{background:var(--bads);border-color:var(--bad);color:var(--bad)}
 .fb{border-radius:14px;padding:14px 16px;margin-top:16px;animation:in .2s ease}
@@ -468,3 +468,4 @@ h2.csub{font-size:18px;margin:16px 0 8px}
 .sumario{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 18px}
 .sumario .chipb{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .hero:not(:has(.ringbox)){grid-template-columns:1fr;max-width:640px}
+@media (max-width:420px){.vfb kbd{display:none}}
