@@ -106,13 +106,23 @@ window.MOLCLS={R:"Base púrica (R)",M:"Base pirimídica (M)",S:"Nucleosídeo (S)
 
 /* ---------- Figuras das lições ---------- */
 const F={};
-F.dogma=()=>svg('0 0 420 160',
- `${R(14,62,104,52,'bx b1')}${T(66,86,'DNA','h b1t')}${T(66,104,'o arquivo','sm')}
-  ${R(158,62,104,52,'bx b2')}${T(210,86,'RNA','h b2t')}${T(210,104,'a cópia','sm')}
-  ${R(302,62,106,52,'bx b3')}${T(355,86,'PROTEÍNA','h b3t')}${T(355,104,'o produto','sm')}
-  ${L(120,88,154,88,'ln','ak')}${T(138,54,'transcrição','sm b')}${L(264,88,298,88,'ln','ak')}${T(282,54,'tradução','sm b')}
-  <path d="M40 60 C40 22 92 22 92 58" class="ln" fill="none" marker-end="url(#ak)"/>${T(66,20,'replicação','sm b')}
-  ${L(156,104,122,104,'ln dsh','ak')}${T(138,136,'transcrição reversa (HIV)','sm')}`,'Dogma central');
+F.dogma=()=>{let s=`<defs><linearGradient id="dgA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9cc0ff"/><stop offset="1" stop-color="#2556b8"/></linearGradient><linearGradient id="dgB" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff9fc0"/><stop offset="1" stop-color="#c0185c"/></linearGradient></defs>`;
+ /* DNA: duas fitas torcidas com degraus */
+ let d1='',d2='';for(let i=0;i<=40;i++){const x=20+i*2.4,y1=96+16*Math.sin(i*0.32),y2=96-16*Math.sin(i*0.32);d1+=(i?'L':'M')+x.toFixed(1)+' '+y1.toFixed(1);d2+=(i?'L':'M')+x.toFixed(1)+' '+y2.toFixed(1);
+  if(i%3===0&&i<40)s+=`<line x1="${x.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${['#2e9e5b','#d9534f','#3b6fd8','#8e5bd8'][(i/3)%4]}" stroke-width="3" opacity=".85"/>`;}
+ s+=`<path d="${d1}" fill="none" stroke="url(#dgA)" stroke-width="6" stroke-linecap="round"/><path d="${d2}" fill="none" stroke="url(#dgB)" stroke-width="6" stroke-linecap="round"/>`;
+ /* RNA: uma fita só */
+ let r='';for(let i=0;i<=34;i++){const x=168+i*2.4,y=96+12*Math.sin(i*0.4);r+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);if(i%3===0)s+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(y-14).toFixed(1)}" stroke="${['#2e9e5b','#d9534f','#3b6fd8','#e0a020'][(i/3)%4]}" stroke-width="3"/>`;}
+ s+=`<path d="${r}" fill="none" stroke="#e8618c" stroke-width="6" stroke-linecap="round"/>`;
+ /* proteína: contas */
+ const cor=['#ffb25b','#7fb8ff','#c79bf2','#7fe0a5','#ff8f8f'];for(let i=0;i<6;i++){const x=318+i*16,y=96+(i%2?6:-6);s+=`<circle cx="${x}" cy="${y}" r="9" fill="${cor[i%5]}" stroke="#555" stroke-opacity=".35"/><ellipse cx="${x-3}" cy="${y-3.5}" rx="3" ry="1.8" fill="#fff" opacity=".7"/>`;}
+ const seta=(x1,x2,t,y=96)=>`<path d="M${x1} ${y} H${x2}" stroke="var(--ink)" stroke-width="2.5"/><path d="M${x2} ${y} l-8 -5 v10z" fill="var(--ink)"/>`+T((x1+x2)/2,y-12,t,'sm b');
+ s+=seta(124,160,'')+seta(256,300,'');
+ s+=T(142,64,'transcrição','sm b')+T(278,64,'tradução','sm b');
+ s+=`<path d="M38 66 C38 30 92 30 92 66" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M92 68 l-6 -9 h10z" fill="var(--ink)"/>`+T(66,26,'replicação','sm b');
+ s+=`<path d="M208 186 C200 200 76 200 68 186" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4"/><path d="M68 184 l-3 10 l9 -4z" fill="var(--mut)"/>`+T(138,214,'transcrição reversa (HIV): RNA vira DNA','sm');
+ s+=T(68,150,'DNA','h')+T(68,168,'o livro (no núcleo)','sm')+T(208,150,'RNA','h')+T(208,168,'a xerox','sm')+T(358,150,'PROTEÍNA','h')+T(358,168,'o bolo pronto','sm');
+ return svg('0 0 420 222',s,'Dogma central: o DNA é copiado em RNA (transcrição) e o RNA é lido para fazer proteína (tradução); o DNA também se copia (replicação)');};
 
 F.nucleotideo=()=>mol({base:'A',acucar:'ribose',fosf:1,num:true,rot:true});
 F.bases=()=>`<div class="molrow">${['A','G','C','T','U'].map(b=>`<figure>${mol({base:b})}<figcaption>${{A:'Adenina · purina',G:'Guanina · purina',C:'Citosina · pirimidina',T:'Timina · pirimidina (DNA)',U:'Uracila · pirimidina (RNA)'}[b]}</figcaption></figure>`).join('')}</div>`;

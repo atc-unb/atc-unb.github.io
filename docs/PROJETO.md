@@ -17,14 +17,14 @@ Site de estudo da monitoria de "Do Átomo à Célula" (UnB Ceilândia, prof. Lu�
 | Módulo | Prova | Situação |
 |---|---|---|
 | 1 Química da vida | P1 | falta material |
-| 2 Proteínas e enzimas | P2 | publicado; trilhas 1 e 2 no estilo didático novo (trilha 3 pronta, aguardando aprovação), trilhas 4 a 11 no estilo antigo |
+| 2 Proteínas e enzimas | P2 | publicado; trilhas 1 e 2 no ar no estilo novo; trilhas 3 a 11 reescritas em 09/12/2026, aguardando o feedback geral do Gabriel para publicar |
 | 3 Carboidratos, lipídeos e membranas | P3 | falta material |
-| 4 Ácidos nucleicos e célula | P4 | publicado; todas as trilhas no estilo antigo |
+| 4 Ácidos nucleicos e célula | P4 | publicado; as 12 trilhas foram reescritas no estilo novo em 09/12/2026 (sem slides do M4: só ilustrações próprias), aguardando feedback para publicar |
 
 Pendências:
 
 1. Reescrever as trilhas 3 a 11 do Módulo 2 no estilo didático novo (ver abaixo), uma por vez, mostrando prints do celular ao Gabriel antes de publicar.
-2. Depois, as trilhas do Módulo 4 e as explicações do tutor dos dois módulos.
+2. Explicações do tutor (CONCEITOS em tutor.js) dos módulos 2 e 4 no mesmo estilo simples. Figuras dos slides do Módulo 4 quando o Gabriel reenviar os PDFs.
 3. Módulos 1 e 3 quando o Gabriel mandar provas antigas, slides e listas.
 4. Preencher dataProva em cada modulo-N/modulo.js quando sair o cronograma de 2027.1.
 5. Opcional: verificação da marca no Google (Branding) para trocar o endereço do Supabase pelo nome do site na tela de login. Hoje há um aviso explicando o endereço na janela "Antes de entrar" e na página de privacidade.
