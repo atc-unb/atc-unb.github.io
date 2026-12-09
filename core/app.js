@@ -149,7 +149,7 @@ const MODOS={
  lacunas:['texto','Lacunas',()=>'escolha a palavra certa no texto','~5 min'],
  dissertativas:['caneta','Dissertativas',()=>'escreva e compare com o gabarito','~15 min'],
  montar:['puzzle','Montagens',()=>'forquilha, rotas das proteínas e moléculas','~5 min'],
- lab:['lab','Laboratório',()=>'fita complementar, transcrição e tradução','~5 min'],
+ lab:['lab','Laboratório',()=>window.LABMOD?LABMOD.desc:'fita complementar, transcrição e tradução','~5 min'],
  cartoes:['card','Flashcards',()=>CARDS.length+' cartões com repetição espaçada','~5 min'],
  caderno:['erro','Caderno de erros',()=>'tudo o que você errou, para refazer','~5 min'],
  vespera:['resumo','Resumo da véspera',()=>'o módulo inteiro em tabelas curtas','~20 min de leitura']};
@@ -238,11 +238,19 @@ function cardHTML(c,tr){
   if(kinds[c.k])return `<span class="kind">${kinds[c.k]}</span><div style="font-size:18px">${c.b}</div>`;
   if(c.k==='tab')return `<h2>${c.h}</h2>${tableHTML(c.c,c.r)}`;
   if(c.k==='novo')return `<span class="kind">PALAVRA NOVA</span><p class="novo-w">${c.w}</p><div>${c.b}</div>`;
-  if(c.k==='img')return `<figure class="slide"><img src="${c.src}" alt="${esc(c.alt||'')}" loading="lazy"></figure><p class="figcap">${c.cap||''}${c.cred?` <span class="cred">${c.cred}</span>`:''}</p>`;
-  if(c.k==='fig')return `<div class="figbox" role="img" aria-label="${esc(String(c.cap||'Figura').replace(/<[^>]+>/g,''))}">${FIG[c.f]()}</div><p class="figcap">${c.cap||''}</p>`;
+  if(c.k==='img')return `<figure class="slide"><img src="${c.src}" alt="${esc(c.alt||'')}" loading="lazy" tabindex="0" title="Toque para ampliar"></figure><p class="figcap">${c.cap||''}${c.cred?` <span class="cred">${c.cred}</span>`:''}</p>`;
+  if(c.k==='fig')return `<div class="figbox" tabindex="0" title="Toque para ampliar" role="img" aria-label="${esc(String(c.cap||'Figura').replace(/<[^>]+>/g,''))}">${FIG[c.f]()}</div><p class="figcap">${c.cap||''}</p>`;
   if(c.k==='q')return `<span class="kind" style="color:${PCOL[tr.parte]}">SUA VEZ</span><div id="qslot"></div>`;
   return '';}
-document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('figure.slide img');if(!im)return;const d=document.createElement('div');d.className='zoom';d.setAttribute('role','dialog');d.setAttribute('aria-label','Imagem ampliada');d.innerHTML=`<img src="${im.getAttribute('src')}" alt="${esc(im.alt)}"><button class="btn sm">Fechar</button>`;d.onclick=()=>d.remove();document.body.appendChild(d);});
+/* toque numa figura (slide ou desenho) abre em tela cheia, maior que no cartão; dá para arrastar e usar o zoom do celular */
+function abreZoom(alvo){const ehImg=alvo.tagName==='IMG';const d=document.createElement('div');d.className='zoom';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Figura ampliada');
+ const miolo=ehImg?`<img src="${alvo.getAttribute('src')}" alt="${esc(alvo.alt)}">`:alvo.innerHTML;
+ d.innerHTML=`<div class="zoomin${ehImg?'':' zsvg'}">${miolo}</div><p class="zoomdica">Arraste para ver as partes. Toque em Fechar para voltar.</p><button class="btn sm">Fechar</button>`;
+ const fecha=()=>{d.remove();document.removeEventListener('keydown',esc_);try{alvo.focus()}catch(e){}};const esc_=e=>{if(e.key==='Escape')fecha();};
+ d.querySelector('button').onclick=fecha;d.addEventListener('click',e=>{if(e.target===d)fecha();});document.addEventListener('keydown',esc_);
+ document.body.appendChild(d);d.querySelector('button').focus();}
+document.addEventListener('click',e=>{if(!e.target.closest)return;const im=e.target.closest('figure.slide img');if(im){abreZoom(im);return;}const fb=e.target.closest('.figbox');if(fb&&!e.target.closest('.zoom'))abreZoom(fb);});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&(e.target.classList.contains('figbox')||e.target.matches('figure.slide img'))){e.preventDefault();abreZoom(e.target);}});
 function tableHTML(cols,rows){return `<div class="tw"><table class="t stack"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<td data-l="${esc(cols[i]||'')}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
 
 let LS=null; // estado da lição
@@ -487,6 +495,7 @@ const comp={A:'T',T:'A',G:'C',C:'G'},compR={A:'U',T:'A',G:'C',C:'G'};
 const rnd=(n,al='ACGT')=>Array.from({length:n},()=>al[Math.floor(Math.random()*al.length)]).join('');
 let LAB={tab:'comp'};
 function vLab(){
+  if(window.LABMOD){LABMOD.render(main,{premio:ok=>{ST.xp+=ok?8:1;if(ok)ST.combo++;else ST.combo=0;touchDay();save();hud();},esc});return;}
   const tabs=[['comp','Fita complementar'],['trans','Transcrição'],['trad','Tradução'],['tudo','Do gene à proteína']];
   main.innerHTML=`<h1>Laboratório de sequências</h1><p class="mut">Gere quantas sequências quiser. Se travar, abra o passo a passo, entenda, e faça a próxima sozinho.</p>
   <div class="tabs">${tabs.map(t=>`<button class="${LAB.tab===t[0]?'on':''}" data-act="labtab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div><div id="labq" class="qcard"></div>

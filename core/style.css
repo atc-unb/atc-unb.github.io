@@ -457,7 +457,14 @@ figure.slide img{display:block;width:100%;height:auto;border-radius:10px}
 .cred{display:block;font-size:12px;opacity:.75;margin-top:2px}
 figure.slide img{cursor:zoom-in}
 .zoom{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px;cursor:zoom-out}
-.zoom img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:8px}
+.zoom{justify-content:flex-start;overflow:hidden;cursor:default;z-index:1000}
+.zoomin{width:100%;max-width:1100px;overflow:auto;-webkit-overflow-scrolling:touch;flex:0 1 auto;min-height:0;display:block}
+.zoomin img{display:block;width:max(100%,860px);max-width:none;height:auto;border-radius:8px;background:#fff}
+.zoomin.zsvg{background:var(--bg);color:var(--ink);border-radius:12px;padding:10px}
+.zoomin.zsvg svg{display:block;width:max(100%,820px);max-width:none;max-height:none;height:auto}
+@media (min-width:900px){.zoomin img,.zoomin.zsvg svg{width:100%}}
+.zoomdica{color:#e5e7eb;font-size:14px;margin:0;text-align:center}
+.figbox,figure.slide img{cursor:zoom-in}
 
 /* título da trilha: h1 com cara de etiqueta */
 h1.lh1{font-size:13px;line-height:1.3;margin:0;letter-spacing:0;text-wrap:wrap}
@@ -469,3 +476,9 @@ h2.csub{font-size:18px;margin:16px 0 8px}
 .sumario .chipb{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .hero:not(:has(.ringbox)){grid-template-columns:1fr;max-width:640px}
 @media (max-width:420px){.vfb kbd{display:none}}
+
+/* Laboratório do Módulo 1 */
+.l1escala{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin:-4px 2px 8px}
+.l1barra{display:flex;height:34px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font:700 13px/34px Lexend,system-ui,sans-serif;color:#fff}
+.l1ha{background:#d97706;text-align:center;transition:width .15s}.l1a{background:#1d4ed8;text-align:center;transition:width .15s}
+.l1mol{max-height:none;touch-action:manipulation}.l1at{cursor:pointer}.l1at:focus{outline:none}.l1at:focus-visible circle:last-of-type{stroke:#7c3aed;stroke-width:3}

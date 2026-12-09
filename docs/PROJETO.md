@@ -16,10 +16,10 @@ Site de estudo da monitoria de "Do Átomo à Célula" (UnB Ceilândia, prof. Lu�
 
 | Módulo | Prova | Situação |
 |---|---|---|
-| 1 Química da vida | P1 | montado em 09/12/2026: 11 trilhas, 132 V/F das provas 2022.1 a 2025.1 e da atividade de treino, tutor, véspera e 21 figuras dos slides 01 a 04 |
+| 1 Química da vida | P1 | publicado em 09/12/2026: 11 trilhas, 132 V/F das provas 2022.1 a 2025.1 e da atividade de treino, tutor, véspera, 21 figuras dos slides 01 a 04 e laboratório (modulo-1/lab.js) |
 | 2 Proteínas e enzimas | P2 | publicado; trilhas 1 e 2 no ar no estilo novo; trilhas 1 a 11 no estilo novo, publicadas em 09/12/2026 |
 | 3 Carboidratos, lipídeos e membranas | P3 | falta material |
-| 4 Ácidos nucleicos e célula | P4 | publicado; as 12 trilhas no estilo novo, publicadas em 09/12/2026; 12 figuras do slide de ácidos nucleicos (organelas e citoesqueleto são quase só figuras do Alberts, ficaram de fora) |
+| 4 Ácidos nucleicos e célula | P4 | publicado; as 12 trilhas no estilo novo, publicadas em 09/12/2026; 12 figuras do slide de ácidos nucleicos. As figuras do Alberts dos slides de organelas e citoesqueleto ficaram fora do site público (direitos da editora); estão recortadas e guardadas fora do repositório, para uso em ambiente fechado ou para virar ilustração própria |
 
 Pendências:
 
@@ -100,6 +100,12 @@ Provas P2 2022.1, 2022.2, 2023.1, 2023.2 e 2024.1; slides S01 a S06 (aminoácido
 - 2024.1: "Em altas concentrações de glicose, a hexocinase I, mas não a IV, será inibida alostericamente" marcado V (mais glicose gera mais glicose-6-fosfato, que só inibe a I).
 - Lista de proteínas, Thermus thermophilus a 95 °C: resposta ponte dissulfeto.
 - Itens das provas que dependiam de figura (insulina, MT1, α-sinucleína) foram reescritos com a informação no texto.
+
+## Recursos acrescentados em 09/12/2026
+
+- Ampliar figura: toque em qualquer figura (SVG ou slide) abre a janela de zoom com rolagem; Enter ou espaço também abrem; Esc fecha (abreZoom em core/app.js).
+- Laboratório por módulo: se o módulo carrega um lab.js que define window.LABMOD {desc, render(main, api)}, a tela #lab usa esse laboratório; sem LABMOD, fica o laboratório de sequências do Módulo 4. O do Módulo 1 tem régua do pKa (ácidos das provas), perguntas geradas (quem predomina, faixa de tampão, tampona ou não, ácido mais forte, pH = pKa) e "toque na molécula" (δ−, δ+ e doadores de ligação de hidrogênio, com a convenção do professor de que C–H é apolar). Não usar o atributo data-l1 no elemento main: ele colide com os seletores do laboratório.
+- Tutor do Módulo 4 acha o passo pelo título ou texto, com P(trilha, texto), igual aos Módulos 1 e 2 (dentro de uma função para não criar variável global).
 
 ## Revisão de experiência (09/12/2026)
 

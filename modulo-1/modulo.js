@@ -8,7 +8,7 @@ window.MOD={
   cor:'#b0479f',
   dataProva:null,            /* ex.: '2027-04-12' quando sair o cronograma */
   provas:{'2022.1':'Café','2022.2':'Frutas cítricas','2023.1':'Urina','2023.2':'Bebidas alcoólicas','2024.1':'Ácido hialurônico','2025.1':'Ácido pantotênico'},
-  recursos:['trilhas','treino','provas','simulado','cartoes','erro','lacunas','dissertativas','caderno','vespera'],
+  recursos:['trilhas','treino','provas','simulado','lab','cartoes','erro','lacunas','dissertativas','caderno','vespera'],
   padroes:[
     ['polar × apolar','C–H chamada de polar; cafeína com “apenas ligações apolares”; ácido cítrico “sem grupamentos polares”'],
     ['quem faz ligação de H','C–H “envolvida em ligação de hidrogênio”; duas cafeínas (sem H em N ou O) fazendo ligação de H entre si'],

@@ -1,11 +1,11 @@
 /* Deixa o site abrir sem internet. Arquivos do site: tenta a rede primeiro (para pegar a versão nova)
    e usa a cópia guardada se a rede falhar ou demorar. Login e banco (Supabase) nunca passam por aqui. */
-const VERSAO='atc-2026-12-09m1';
+const VERSAO='atc-2026-12-09m1b';
 const BASE=[
   './','index.html','privacidade.html','manifest.webmanifest',
   'core/style.css','core/app.js','core/menu.js','core/nuvem.js','core/config.js',
   'perfil/','perfil/perfil.js',
-  'modulo-1/','modulo-1/modulo.js','modulo-1/licoes.js','modulo-1/questoes.js','modulo-1/figuras.js','modulo-1/tutor.js',
+  'modulo-1/','modulo-1/modulo.js','modulo-1/licoes.js','modulo-1/questoes.js','modulo-1/figuras.js','modulo-1/tutor.js','modulo-1/lab.js',
   'modulo-2/','modulo-2/modulo.js','modulo-2/licoes.js','modulo-2/questoes.js','modulo-2/figuras.js','modulo-2/tutor.js',
   'modulo-4/','modulo-4/modulo.js','modulo-4/licoes.js','modulo-4/questoes.js','modulo-4/figuras.js','modulo-4/tutor.js',
   'icons/icon-192.png',
