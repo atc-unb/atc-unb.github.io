@@ -448,3 +448,12 @@ ol.inst{padding-left:22px;margin:8px 0 12px}ol.inst li{margin:6px 0}
 .mbn{fill:var(--warns);stroke:var(--warn);stroke-width:1}
 .blob1{fill:var(--p1s);stroke:var(--p1);stroke-width:2}.blob2{fill:var(--p2s);stroke:var(--p2);stroke-width:2}.blob3{fill:var(--p3s);stroke:var(--p3);stroke-width:2}.blob4{fill:var(--warns);stroke:var(--warn);stroke-width:2}
 .bd{stroke:var(--ink);stroke-width:2}svg .wt{fill:var(--warn)!important}svg .bt{fill:var(--bad)!important}
+/* passos didáticos: palavra nova e figuras dos slides */
+.k-novo{background:var(--p3s);border-color:color-mix(in srgb,var(--p3) 35%,transparent)}.k-novo .kind{color:var(--p3)}
+.novo-w{font-size:26px;font-weight:800;margin:4px 0 6px;color:var(--p3)}
+figure.slide{margin:4px 0;background:#000;border-radius:14px;padding:6px;overflow:hidden}
+figure.slide img{display:block;width:100%;height:auto;border-radius:10px}
+.cred{display:block;font-size:12px;opacity:.75;margin-top:2px}
+figure.slide img{cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:8px}

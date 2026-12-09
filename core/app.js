@@ -234,9 +234,12 @@ function cardHTML(c,tr){
   if(c.k==='t')return `<h2>${c.h}</h2><div>${c.b}</div>`;
   if(kinds[c.k])return `<span class="kind">${kinds[c.k]}</span><div style="font-size:18px">${c.b}</div>`;
   if(c.k==='tab')return `<h2>${c.h}</h2>${tableHTML(c.c,c.r)}`;
+  if(c.k==='novo')return `<span class="kind">PALAVRA NOVA</span><p class="novo-w">${c.w}</p><div>${c.b}</div>`;
+  if(c.k==='img')return `<figure class="slide"><img src="${c.src}" alt="${esc(c.alt||'')}" loading="lazy"></figure><p class="figcap">${c.cap||''}${c.cred?` <span class="cred">${c.cred}</span>`:''}</p>`;
   if(c.k==='fig')return `<div class="figbox" role="img" aria-label="${esc(String(c.cap||'Figura').replace(/<[^>]+>/g,''))}">${FIG[c.f]()}</div><p class="figcap">${c.cap||''}</p>`;
   if(c.k==='q')return `<span class="kind" style="color:${PCOL[tr.parte]}">SUA VEZ</span><div id="qslot"></div>`;
   return '';}
+document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('figure.slide img');if(!im)return;const d=document.createElement('div');d.className='zoom';d.setAttribute('role','dialog');d.setAttribute('aria-label','Imagem ampliada');d.innerHTML=`<img src="${im.getAttribute('src')}" alt="${esc(im.alt)}"><button class="btn sm">Fechar</button>`;d.onclick=()=>d.remove();document.body.appendChild(d);});
 function tableHTML(cols,rows){return `<div class="tw"><table class="t stack"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<td data-l="${esc(cols[i]||'')}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
 
 let LS=null; // estado da lição

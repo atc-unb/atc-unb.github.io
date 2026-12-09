@@ -5,16 +5,16 @@
 const P=(t,txt)=>{const tr=TRILHAS.find(x=>x.id===t);if(!tr)return 0;const i=tr.cards.findIndex(c=>c.f===txt||(c.h||'').includes(txt)||(c.b||'').includes(txt));return i<0?0:i;};
 window.CONCEITOS = [
 /* ---------- t1 ---------- */
-{id:"quiral",t:"t1",s:P("t1","L ou D"),titulo:"Quiralidade: só L, e a glicina não é quiral",rx:"quiral|enanti[oô]mer|tipo D|tipo L|L-amino|apenas com enanti",
+{id:"quiral",t:"t1",s:P("t1","Mão esquerda e mão direita"),titulo:"Quiralidade: só L, e a glicina não é quiral",rx:"quiral|enanti[oô]mer|tipo D|tipo L|L-amino|apenas com enanti",
  txt:"O carbono α ligado a quatro grupos diferentes é quiral e existe nas formas L e D. Proteínas usam só L-aminoácidos. A glicina tem dois H no carbono α e por isso não é quiral.",
  arm:"Ele diz que a glicina é quiral ou que uma proteína tem resíduos D. As duas afirmações são falsas."},
-{id:"essenc",t:"t1",s:P("t1","Os 9 essenciais"),titulo:"Aminoácido essencial",rx:"essencia|dieta|fenilceton|ramificad",
+{id:"essenc",t:"t1",s:P("t1","Os essenciais: os que vêm"),titulo:"Aminoácido essencial",rx:"essencia|dieta|fenilceton|ramificad",
  txt:"Essencial é o aminoácido que o corpo não fabrica e precisa vir da dieta: His, Ile, Leu, Lys, Met, Phe, Thr, Trp, Val. Cisteína, tirosina, glutamato e alanina não são essenciais. Os ramificados (Val, Leu, Ile) são todos essenciais.",
  arm:"Ele chama a cisteína de essencial ou pergunta se um aminoácido produzido por uma reação do corpo é essencial (não é)."},
-{id:"deriv",t:"t1",s:P("t1","O professor dá uma molécula"),titulo:"Moléculas derivadas de aminoácidos",rx:"DMT|melatonina|dopamina|serotonina|precursor",
+{id:"deriv",t:"t1",s:P("t1","O professor gosta de dar uma molécula"),titulo:"Moléculas derivadas de aminoácidos",rx:"DMT|melatonina|dopamina|serotonina|precursor",
  txt:"DMT, melatonina e serotonina vêm do triptofano (aromático, essencial). A dopamina vem da tirosina. Todas perderam o grupo α-carboxil, por isso não são aminoácidos.",
  arm:"Ele pede o aminoácido de origem, as abreviações (Trp, W), o grupo da cadeia lateral e o grupamento que falta."},
-{id:"aaestr",t:"t1",s:P("t1","Quatro grupos presos"),def:true,titulo:"Estrutura geral e cargas em pH 7,4",rx:"α-amino|α-carboxil|protonad|zwitterion|carga|pH|grupamento|aromátic|apolar|carregad|cadeia lateral",
+{id:"aaestr",t:"t1",s:P("t1","Como é um aminoácido por dentro"),def:true,titulo:"Estrutura geral e cargas em pH 7,4",rx:"α-amino|α-carboxil|protonad|zwitterion|carga|pH|grupamento|aromátic|apolar|carregad|cadeia lateral",
  txt:"Em volta do carbono α ficam o grupo α-amino, o grupo α-carboxil, um H e a cadeia lateral R. Em pH 7,4 o α-amino está protonado (NH₃⁺) e o α-carboxil desprotonado (COO⁻). A carga das cadeias laterais ionizáveis depende do pH. Os grupos: alifáticos apolares, aromáticos, polares não carregados, positivos e negativos.",
  arm:"Ele troca protonado por desprotonado no α-carboxil e pergunta a carga ou o grupo de uma cadeia lateral (glutamato é negativo)."},
 /* ---------- t2 ---------- */

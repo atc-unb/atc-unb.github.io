@@ -32,3 +32,5 @@ As respostas ficam salvas pelo código da questão (v0, v1, m3…), que vem da p
 ## Privacidade
 
 O login é opcional. Quem entra aceita o aviso: guardamos nome, e-mail, respostas e trilhas feitas, só o monitor vê, e tudo é apagado no fim do semestre pelo botão do painel.
+
+Para retomar o trabalho numa conversa nova com o Claude, leia primeiro o arquivo docs/PROJETO.md.
