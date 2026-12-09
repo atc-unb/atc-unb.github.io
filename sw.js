@@ -1,13 +1,15 @@
 /* Deixa o site abrir sem internet. Arquivos do site: tenta a rede primeiro (para pegar a versão nova)
    e usa a cópia guardada se a rede falhar ou demorar. Login e banco (Supabase) nunca passam por aqui. */
-const VERSAO='atc-2026-12-09a';
+const VERSAO='atc-2026-12-09b';
 const BASE=[
   './','index.html','privacidade.html','manifest.webmanifest',
   'core/style.css','core/app.js','core/menu.js','core/nuvem.js','core/config.js',
   'perfil/','perfil/perfil.js',
   'modulo-2/','modulo-2/modulo.js','modulo-2/licoes.js','modulo-2/questoes.js','modulo-2/figuras.js','modulo-2/tutor.js',
   'modulo-4/','modulo-4/modulo.js','modulo-4/licoes.js','modulo-4/questoes.js','modulo-4/figuras.js','modulo-4/tutor.js',
-  'icons/icon-192.png'];
+  'icons/icon-192.png',
+  /* figuras das trilhas, para abrir sem internet mesmo as que ainda não foram vistas */
+  'modulo-2/img/s01-alanina-ld.webp','modulo-2/img/s01-alifaticos.webp','modulo-2/img/s01-aromaticos.webp','modulo-2/img/s01-estrutura.webp','modulo-2/img/s01-fenilcetonuria.webp','modulo-2/img/s01-ionizacao.webp','modulo-2/img/s01-negativos.webp','modulo-2/img/s01-polares.webp','modulo-2/img/s01-polimero.webp','modulo-2/img/s01-positivos.webp','modulo-2/img/s02-dipeptideo.webp','modulo-2/img/s02-polipeptideo.webp','modulo-2/img/s02-terminais.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>Promise.all(BASE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSAO).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 const DE_FORA=['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'];

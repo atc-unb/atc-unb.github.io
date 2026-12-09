@@ -57,12 +57,15 @@ const BYID=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 /* ================= Tutor ================= */
 const CRX=CONCEITOS.map(c=>Object.assign(c,{re:new RegExp(c.rx,'i')}));
 function conceptOf(it){const txt=it.k==='mol'?'nucleotídeo':(it.s||it.q||'');
-  return CRX.find(c=>c.t===it.t&&c.re.test(txt))||CRX.find(c=>c.t===it.t&&c.def)||CRX[0];}
+  const c=CRX.find(c=>c.t===it.t&&c.re.test(txt));if(c){it.cx=true;return c;}
+  return CRX.find(c=>c.t===it.t&&c.def)||CRX[0];}
 ITEMS.forEach(it=>it.c=conceptOf(it).id);
 OPEN.forEach((o,i)=>{const it=BYID['o'+i];if(it)it.kx=CHAVES[i]||[];});
 let SAMPLE=null;
 try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('sample').then(s=>{SAMPLE=s||null;}).catch(()=>{});}catch(e){}
-function tutorHTML(it,ok){const c=CRX.find(x=>x.id===it.c);if(!c)return '';const tr=TR[c.t];
+function tutorHTML(it,ok){const c=CRX.find(x=>x.id===it.c);if(!c)return '';
+  /* dentro da trilha, o tutor só aparece quando o conceito tem a ver com a pergunta; senão a explicação do passo basta */
+  if(it.les&&!it.cx)return '';const tr=TR[c.t];
   const sim=S&&!S.sim&&ITEMS.some(o=>o.c===c.id&&o.id!==it.id&&!o.les&&!S.items.includes(o));
   return `<div class="tutor" data-tut="${it.id}" ${ok?'hidden':''}><div class="tuth">${ICON.tutor}<b>Tutor</b><span class="xs mut">${esc(tr.titulo)}</span></div>
    <h4>${esc(c.titulo)}</h4><p>${esc(c.txt)}</p><p class="arm"><b>Como o professor cobra:</b> ${esc(c.arm)}</p>
@@ -161,7 +164,7 @@ function metaHTML(){const n=hojeN(),m=ST.meta,feito=n>=m;
 /* ================= Praticar e Revisar ================= */
 function vPraticar(){
   main.innerHTML=`<h1>Praticar</h1><p class="lead mut">Escolha um jeito de treinar. Na dúvida, comece pelo treino rápido: ele mistura os assuntos e traz primeiro o que você errou.</p>
-  <div class="row" style="margin:6px 0 18px"><button class="btn pri big" data-act="quinze">Estudar 15 minutos</button><span class="sm mut">o site escolhe as questões por você</span></div>
+  <div class="row" style="margin:6px 0 18px"><button class="btn pri big" data-act="quinze">Treinar 15 minutos</button><span class="sm mut">o site escolhe as questões por você</span></div>
   <div class="modes">${rotasDo('praticar').map(r=>modeCard(r)).join('')}</div>`;}
 function vRevisar(){const v=vencidas().length,f=fcVencidos(),e=ITEMS.filter(i=>qs(i.id).w>0&&qs(i.id).b<3).length;
   main.innerHTML=`<h1>Revisar</h1><p class="lead mut">Revisar no momento certo é o que faz a matéria ficar. O site avisa quando uma questão ou um cartão está na hora de voltar.</p>
@@ -196,14 +199,14 @@ function vHome(){
   const today=dayKey();const plan=MOD.plano||[];
   const comecou=done>0||seen>=10;
   const bNx=c=>nx.href?`<a class="btn ${c} big" href="${nx.href}">${esc(nx.txt)} →</a>`:`<button class="btn ${c} big" data-act="${nx.act}" data-t="${nx.t}">${esc(nx.txt)} →</button>`;
-  const b15=c=>`<button class="btn ${c} big" data-act="quinze">Estudar 15 minutos</button>`;
+  const b15=c=>`<button class="btn ${c} big" data-act="quinze">Treinar 15 minutos</button>`;
   main.innerHTML=`${helix()}<section class="hero"><div><span class="chip c1">Do Átomo à Célula · Módulo ${MOD.n} · ${MOD.prova}</span>
    <h1>${esc(MOD.titulo)}</h1>
    <p class="lead">${examInfo()}. Aprenda passo a passo e treine com as afirmações reais das provas antigas.</p>
    <div class="row">${comecou?b15('pri')+bNx(''):bNx('pri')+b15('')}</div>${metaHTML()}</div>
-   <div class="ringbox">${ring(o)}</div></section>
-  <div class="stats"><div class="stat"><b>${done}/${TRILHAS.length}</b><span>trilhas concluídas</span></div><div class="stat"><b>${seen}</b><span>questões já respondidas</span></div><div class="stat"><b>${due}</b><span>para revisar agora</span></div><div class="stat"><b>${ST.days||0} ${ST.days===1?'dia':'dias'}</b><span>seguidos · recorde ${ST.best} acertos</span></div></div>
-  <h2>Mapa de progresso</h2><p class="mut sm">O domínio sobe quando você acerta a mesma ideia em dias e momentos diferentes. Errou, ela volta mais cedo. “Revisar” mostra quantas questões venceram agora.</p>
+   ${comecou?`<div class="ringbox">${ring(o)}</div>`:''}</section>
+  ${comecou?`<div class="stats"><div class="stat"><b>${done}/${TRILHAS.length}</b><span>trilhas concluídas</span></div><div class="stat"><b>${seen}</b><span>questões já respondidas</span></div><div class="stat"><b>${due}</b><span>para revisar agora</span></div><div class="stat"><b>${ST.days||0} ${ST.days===1?'dia':'dias'}</b><span>seguidos · recorde ${ST.best} acertos</span></div></div>`:`<div class="card comoest"><h2 class="csub" style="margin-top:0">Como estudar aqui</h2><ol><li><b>Estude a trilha 1.</b> Cada passo explica uma ideia e termina com uma pergunta fácil.</li><li><b>Treine.</b> Depois de cada trilha, faça as questões dela, que vêm das provas antigas.</li><li><b>Revise.</b> O que você errar volta nos dias seguintes até ficar na cabeça.</li></ol></div>`}
+  <h2>Mapa de progresso</h2><p class="mut sm">A barra de cada trilha enche quando você acerta as questões dela em dias diferentes. Se errar, a questão volta mais cedo para você revisar.</p>
   ${progTable()}
   ${due?`<p><button class="btn g" data-act="revisar">Revisar as ${due} questões vencidas</button></p>`:''}
   ${plan.length?`<h2>Plano de estudo</h2><div class="plan">${plan.map(p=>`<div class="${p[0]===today?'now':''}"><b>${p[1]}</b>${p[2]}</div>`).join('')}</div>`:''}
@@ -218,7 +221,7 @@ const PROVAS=[...new Set(ITEMS.filter(i=>!i.les&&i.src).flatMap(i=>i.src.match(/
 const FREQ=(()=>{const ex=ITEMS.filter(i=>!i.les&&i.k!=='fix'&&i.src&&/20\d\d\.\d/.test(i.src));const f={};
   TRILHAS.forEach(t=>{const its=ex.filter(i=>i.t===t.id);const ps=new Set(its.flatMap(i=>i.src.match(/20\d\d\.\d/g)));f[t.id]={n:its.length,p:Math.round(1000*its.length/ex.length)/10,provas:ps.size};});
   const ord=TRILHAS.map(t=>t.id).sort((a,b)=>f[b].n-f[a].n);ord.forEach((id,i)=>f[id].rank=i+1);f._total=ex.length;return f;})();
-const HEAT=id=>{const r=FREQ[id].rank;return r<=4?['Muito cobrado','#e03131','\u{1F525}']:r<=8?['Cobrado','#f08c00','⚡']:['Pouco cobrado','#868e96','·'];};
+const HEAT=id=>{const r=FREQ[id].rank;return r<=4?['Muito cobrado','var(--heat1)','\u{1F525}']:r<=8?['Cobrado','var(--heat2)','⚡']:['Pouco cobrado','var(--mut)','·'];};
 const freqChip=id=>{const f=FREQ[id],h=HEAT(id);return `<span class="fchip" style="--hc:${h[1]}" title="${f.n} de ${FREQ._total} itens das provas antigas">${h[2]} ${String(f.p).replace('.',',')}% das questões · caiu em ${f.provas} de ${PROVAS.length} provas</span>`;};
 function vTrilhas(){
   main.innerHTML=`<h1>Trilhas</h1><p class="mut">Cada trilha é uma sequência curta: explica, mostra o desenho, traz o exemplo do dia a dia, a pegadinha do professor e uma pergunta para você responder antes de seguir.</p>
@@ -248,7 +251,7 @@ function vLicao(id){
   LS={id,step,answered:Object.assign({},L.ans||{})};drawLicao();}
 function drawLicao(){
   const tr=TR[LS.id],c=tr.cards[LS.step],n=tr.cards.length,isQ=c.k==='q',ans=LS.answered[LS.step];
-  main.innerHTML=`<div style="--pc:${PCOL[tr.parte]}"><div class="lhead"><a href="#trilhas" class="sm">← Trilhas</a><span class="chip c${tr.parte}">Trilha ${tr.id.slice(1)} · ${esc(tr.titulo)}</span>${LS.step===0?freqChip(tr.id):''}</div>
+  main.innerHTML=`<div style="--pc:${PCOL[tr.parte]}"><div class="lhead"><a href="#trilhas" class="sm">← Trilhas</a><h1 class="chip c${tr.parte} lh1">Trilha ${tr.id.slice(1)} · ${esc(tr.titulo)}</h1>${LS.step===0?freqChip(tr.id):''}</div>
   <div class="pbar"><i style="width:${pct((LS.step+1)/n)}%"></i></div>
   <div class="lcard k-${c.k}">${cardHTML(c,tr)}</div>
   <div class="lnav"><button class="btn" data-act="lprev" ${LS.step===0?'disabled':''}>← Voltar</button><span class="mut sm" style="align-self:center">${LS.step+1} de ${n}</span>
@@ -434,10 +437,10 @@ function vTreino(pre){
   if(pre&&typeof pre==='string')TSEL.t=[pre];
   const kinds=[['vf','V ou F'],['fix','Caça ao erro'],['mc','Múltipla escolha'],['mol','Moléculas'],['open','Dissertativas']].filter(k=>k[0]!=='mol'||TEMMOL);
   main.innerHTML=`<h1>Treino rápido</h1><p class="mut">As questões vêm misturadas (isso fixa mais do que estudar um assunto de cada vez). Primeiro entram as vencidas e as que você errou, depois as novas.</p>
-  <div class="card"><h3 style="margin-top:0">Assuntos</h3><div class="chips">${TRILHAS.map(t=>`<label><input type="checkbox" name="tt" value="${t.id}" ${TSEL.t.includes(t.id)?'checked':''}>${esc(t.titulo)}</label>`).join('')}</div>
+  <div class="card"><h2 class="csub" style="margin-top:0">Assuntos</h2><div class="chips">${TRILHAS.map(t=>`<label><input type="checkbox" name="tt" value="${t.id}" ${TSEL.t.includes(t.id)?'checked':''}>${esc(t.titulo)}</label>`).join('')}</div>
   <div class="row" style="margin:8px 0"><button class="btn sm" data-act="tall">Todos</button><button class="btn sm" data-act="tnone">Nenhum</button></div>
-  <h3>Tipos</h3><div class="chips">${kinds.map(k=>`<label><input type="checkbox" name="tk" value="${k[0]}" ${TSEL.k.includes(k[0])?'checked':''}>${k[1]}</label>`).join('')}</div>
-  <h3>Quantas</h3><div class="chips">${[10,20,40].map(n=>`<label><input type="radio" name="tn" value="${n}" ${TSEL.n===n?'checked':''}>${n} questões</label>`).join('')}</div>
+  <h2 class="csub">Tipos</h2><div class="chips">${kinds.map(k=>`<label><input type="checkbox" name="tk" value="${k[0]}" ${TSEL.k.includes(k[0])?'checked':''}>${k[1]}</label>`).join('')}</div>
+  <h2 class="csub">Quantas</h2><div class="chips">${[10,20,40].map(n=>`<label><input type="radio" name="tn" value="${n}" ${TSEL.n===n?'checked':''}>${n} questões</label>`).join('')}</div>
   <p style="margin-top:18px"><button class="btn pri big" data-act="tgo">Começar</button></p></div>`;}
 function readTSel(){TSEL.t=[...document.querySelectorAll('[name=tt]:checked')].map(x=>x.value);TSEL.k=[...document.querySelectorAll('[name=tk]:checked')].map(x=>x.value);TSEL.n=+(document.querySelector('[name=tn]:checked')||{value:10}).value;}
 
@@ -474,7 +477,7 @@ function vCaderno(){
   const open=errs.filter(i=>qs(i.id).b<3);
   main.innerHTML=`<h1>Caderno de erros</h1><p class="mut">Tudo o que você já errou. Uma questão sai daqui quando você acerta ela de novo em momentos diferentes (nível 3 ou mais).</p>
   ${open.length?`<p><button class="btn pri big" data-act="cadgo">Refazer ${Math.min(open.length,20)} erros</button></p>`:''}
-  ${errs.length?TRILHAS.filter(t=>errs.some(i=>i.t===t.id)).map(t=>`<h2 style="color:${tcol(t.id)}">${esc(t.titulo)}</h2><div class="list">${errs.filter(i=>i.t===t.id).map(i=>`<div style="opacity:${qs(i.id).b>=3?.55:1}">${itemSummary(i)}</div>`).join('')}</div>`).join(''):'<div class="card"><p style="margin-top:0">Nenhum erro guardado ainda. Quando você errar uma questão, ela aparece aqui para você refazer.</p><div class="row"><button class="btn pri" data-act="quinze">Estudar 15 minutos</button><a class="btn" href="#treino">Treino rápido</a></div></div>'}`;}
+  ${errs.length?TRILHAS.filter(t=>errs.some(i=>i.t===t.id)).map(t=>`<h2 style="color:${tcol(t.id)}">${esc(t.titulo)}</h2><div class="list">${errs.filter(i=>i.t===t.id).map(i=>`<div style="opacity:${qs(i.id).b>=3?.55:1}">${itemSummary(i)}</div>`).join('')}</div>`).join(''):'<div class="card"><p style="margin-top:0">Nenhum erro guardado ainda. Quando você errar uma questão, ela aparece aqui para você refazer.</p><div class="row"><button class="btn pri" data-act="quinze">Treinar 15 minutos</button><a class="btn" href="#treino">Treino rápido</a></div></div>'}`;}
 
 /* ================= Laboratório de sequências ================= */
 const COD={};(()=>{const b='UCAG',aa='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';let k=0;for(const x of b)for(const y of b)for(const z of b)COD[x+y+z]=aa[k++];})();
@@ -557,7 +560,7 @@ function vCartoes(){
   const due=CARDS.map((c,i)=>i).filter(i=>st(i).b&&st(i).d<=now).length,nw=CARDS.filter((c,i)=>!st(i).b).length;
   main.innerHTML=`<h1>Flashcards</h1><p class="mut">Olhe a frente, responda em voz alta ou de cabeça, vire e seja honesto. “Errei” volta em 1 minuto; “Fácil” só volta mais tarde.</p>
   <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><b>${CARDS.length}</b><span>cartões</span></div><div class="stat"><b>${due}</b><span>vencidos</span></div><div class="stat"><b>${nw}</b><span>novos</span></div></div>
-  <div class="card"><h3 style="margin-top:0">Assunto</h3><select id="fct"><option value="">Todos</option>${TRILHAS.map(t=>`<option value="${t.id}">${esc(t.titulo)}</option>`).join('')}</select>
+  <div class="card"><h2 class="csub" style="margin-top:0">Assunto</h2><select id="fct"><option value="">Todos</option>${TRILHAS.map(t=>`<option value="${t.id}">${esc(t.titulo)}</option>`).join('')}</select>
   <p style="margin-top:14px"><button class="btn pri big" data-act="fcgo">Começar (20 cartões)</button></p></div>`;}
 function fcStart(t,n){const now=NOW();const st=i=>ST.fc['c'+i]||{b:0,d:0};let idx=CARDS.map((c,i)=>i).filter(i=>!t||CARDS[i][0]===t);
   const due=idx.filter(i=>st(i).b&&st(i).d<=now).sort((a,b)=>st(a).b-st(b).b),nw=shuf(idx.filter(i=>!st(i).b)),rest=idx.filter(i=>st(i).b&&st(i).d>now).sort((a,b)=>st(a).d-st(b).d);
@@ -575,12 +578,17 @@ function fcGrade(g){const id='c'+FC.q[FC.i];const s=ST.fc[id]||{b:0,d:0};
 let LC={i:0};
 function vLacunas(){const L=LACUNAS[LC.i];let k=0;
   const html=esc(L.texto).replace(/\[([^\]|]+)\|([^\]]+)\]/g,(m,a,b)=>{const o=Math.random()<.5;const id=k++;return `<span class="cz" data-z="${id}" data-a="${esc(a)}">${(o?[a,b]:[b,a]).map(x=>`<button data-act="cz" data-v="${esc(x)}">${x}</button>`).join('')}</span>`;});
-  main.innerHTML=`<h1>Lacunas</h1><p class="mut">No estilo da questão 6 da prova 2025.2: em cada par, toque na opção correta. Depois confira tudo de uma vez.</p>
+  main.innerHTML=`<h1>Lacunas</h1><p class="mut">Um texto com palavras faltando, como nas questões de completar das provas. Em cada par, toque na opção certa. Depois confira tudo de uma vez.</p>
   <div class="tabs">${LACUNAS.map((l,i)=>`<button class="${i===LC.i?'on':''}" data-act="lctab" data-i="${i}">${esc(l.titulo)}</button>`).join('')}</div>
   <div class="qcard"><div class="cloze">${html}</div><div class="row" style="margin-top:14px"><button class="btn pri" data-act="lcok">Conferir</button><button class="btn" data-act="lcreset">Recomeçar</button></div><div class="fbx"></div></div>`;}
 
 /* ================= Resumo da véspera ================= */
-function vVespera(){main.innerHTML=window.VESPERA?VESPERA():'<h1>Resumo</h1><p class="mut">Em breve.</p>';}
+function vVespera(){main.innerHTML=window.VESPERA?VESPERA():'<h1>Resumo</h1><p class="mut">Em breve.</p>';
+  const hs=[...main.querySelectorAll('h2')];if(hs.length>2){hs.forEach((h,i)=>h.id='vs'+i);
+   const nav=document.createElement('nav');nav.className='sumario';nav.setAttribute('aria-label','Partes do resumo');
+   nav.innerHTML='<span class="xs mut">Ir para:</span>'+hs.map((h,i)=>`<a class="chipb" href="#vespera" data-vs="vs${i}">${esc(h.textContent)}</a>`).join('');
+   (main.querySelector('p.mut')||main.querySelector('h1')).after(nav);
+   nav.addEventListener('click',e=>{const a=e.target.closest('[data-vs]');if(!a)return;e.preventDefault();const h=document.getElementById(a.dataset.vs);h.scrollIntoView({behavior:'smooth'});h.setAttribute('tabindex','-1');h.focus({preventScroll:true});});}}
 
 /* ================= Ações ================= */
 const ACT={

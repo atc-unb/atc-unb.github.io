@@ -12,18 +12,18 @@ Site de estudo da monitoria de "Do Átomo à Célula" (UnB Ceilândia, prof. Lu�
 - Login com Google pelo Supabase (projeto lmnkducdizmefwgmkhyz). Tabelas: admins, perfis, progresso, respostas, reportes. As regras de acesso (RLS) estão em supabase/schema.sql e supabase/reportes.sql, já aplicadas.
 - Chaves: o config.js só pode ter a chave publicável do Supabase. Nunca colocar chave secret, service_role ou o segredo do OAuth do Google em arquivo do site nem no chat. Quem digita senha e segredo é o Gabriel.
 
-## Situação em 09/12/2026
+## Situação em 09/12/2026 (atualizada)
 
 | Módulo | Prova | Situação |
 |---|---|---|
 | 1 Química da vida | P1 | falta material |
-| 2 Proteínas e enzimas | P2 | publicado; trilha 1 já no estilo didático novo, trilhas 2 a 11 no estilo antigo |
+| 2 Proteínas e enzimas | P2 | publicado; trilhas 1 e 2 no estilo didático novo, trilhas 3 a 11 no estilo antigo |
 | 3 Carboidratos, lipídeos e membranas | P3 | falta material |
 | 4 Ácidos nucleicos e célula | P4 | publicado; todas as trilhas no estilo antigo |
 
 Pendências:
 
-1. Reescrever as trilhas 2 a 11 do Módulo 2 no estilo didático novo (ver abaixo), uma por vez.
+1. Reescrever as trilhas 3 a 11 do Módulo 2 no estilo didático novo (ver abaixo), uma por vez, mostrando prints do celular ao Gabriel antes de publicar.
 2. Depois, as trilhas do Módulo 4 e as explicações do tutor dos dois módulos.
 3. Módulos 1 e 3 quando o Gabriel mandar provas antigas, slides e listas.
 4. Preencher dataProva em cada modulo-N/modulo.js quando sair o cronograma de 2027.1.
@@ -75,14 +75,16 @@ Ao mudar títulos de passos, conferir o tutor.js: a função P(trilha, texto) ac
 
 ## Como publicar
 
-A sessão não tem acesso de escrita ao GitHub pelo terminal. Até hoje a publicação foi feita de dois jeitos:
+Desde 09/12/2026 o caminho principal é o git: na conversa, adicionar o repositório com acesso de escrita (add_repo com access "push"), fazer o commit num ramo, enviar o ramo e depois avançar o main (git push origin HEAD:main, só quando o main ainda é ancestral do ramo). O gh do terminal não tem token válido, então nada de PR pela linha de comando.
+
+Caminhos antigos, para quando o git não puder escrever:
 
 1. Pelo navegador embutido do app do Claude, na página de upload do GitHub, uma pasta por vez: https://github.com/atc-unb/atc-unb.github.io/upload/main/PASTA. Arquivos de texto pequenos podem ser montados dentro da própria página (aplicando trocas no arquivo atual baixado pela API do GitHub) e conferidos por SHA-256 antes do commit. Imagens e arquivos grandes gastam muito do limite por esse caminho.
 2. Mais barato: o Claude gera um zip com as pastas já na estrutura do site, o Gabriel extrai e arrasta as pastas para https://github.com/atc-unb/atc-unb.github.io/upload/main e clica em "Commit changes". Depois o Claude confere os arquivos pela API do GitHub.
 
 Depois de publicar, o GitHub Pages leva de 1 a 6 minutos para atualizar. Para conferir o que está no repositório na hora, usar a API (api.github.com/repos/atc-unb/atc-unb.github.io/contents/ARQUIVO?ref=main); o raw.githubusercontent.com demora a atualizar.
 
-Se mudar a lista de arquivos de um módulo, atualizar a lista BASE e a VERSAO do sw.js (modo offline).
+Se mudar a lista de arquivos de um módulo, atualizar a lista BASE e a VERSAO do sw.js (modo offline). Toda figura nova em modulo-N/img/ também entra na BASE, para a trilha abrir sem internet mesmo antes de ser vista.
 
 ## Como testar
 
@@ -98,3 +100,15 @@ Provas P2 2022.1, 2022.2, 2023.1, 2023.2 e 2024.1; slides S01 a S06 (aminoácido
 - 2024.1: "Em altas concentrações de glicose, a hexocinase I, mas não a IV, será inibida alostericamente" marcado V (mais glicose gera mais glicose-6-fosfato, que só inibe a I).
 - Lista de proteínas, Thermus thermophilus a 95 °C: resposta ponte dissulfeto.
 - Itens das provas que dependiam de figura (insulina, MT1, α-sinucleína) foram reescritos com a informação no texto.
+
+## Revisão de experiência (09/12/2026)
+
+Feita com o plugin ux-ui-audit (sondas de contraste, toque, títulos e heurísticas em 15 rotas, celular e computador, claro e escuro) e com cinco perfis de estudante navegando: caloura no celular, aluno na véspera fazendo simulado, aluna com zoom de 200% e teclado no tema escuro, aluno sem internet no ônibus e aluna revisando no computador. Decisões que ficam valendo:
+
+- Cores do ranking "O que mais cai" vêm das variáveis --heat1 e --heat2 do style.css (contraste de pelo menos 4,5:1 nos dois temas). Não usar cor fixa em texto.
+- A página de uma trilha tem h1 (o título da trilha, com cara de etiqueta, classe lh1). Subtítulos dentro de cartão usam h2.csub, nunca h3 solto.
+- Dentro das trilhas, o tutor só aparece quando a pergunta casa com um conceito específico (rx do tutor.js). Sem casamento, a explicação do próprio passo basta.
+- Quem ainda não começou (nenhuma trilha concluída e menos de 10 respostas) vê "Como estudar aqui" no lugar dos números zerados e do anel de domínio.
+- O botão de sessão curta se chama "Treinar 15 minutos" (estudar = trilha; treinar = questões).
+- O resumo da véspera ganhou um sumário com atalhos para cada parte.
+- Todas as páginas têm ícone, apple-touch-icon, manifest e theme-color.
