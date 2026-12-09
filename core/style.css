@@ -246,7 +246,7 @@ select{min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding
 .mbox{background:var(--bg);border-radius:20px;padding:clamp(14px,3vw,24px);width:min(760px,100%);max-height:92vh;overflow:auto}
 details{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
 details summary{cursor:pointer;font-weight:600}
-.pgfoot{color:var(--mut);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+.pgfoot{color:var(--mut);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}.pgfoot a{display:inline-block;padding:12px 2px;min-height:44px}
 /* ---------- Plataforma: conta, módulos, painel ---------- */
 .topin{gap:10px}
 .brand .back{font-weight:500;color:var(--mut);text-decoration:none;margin-right:4px}

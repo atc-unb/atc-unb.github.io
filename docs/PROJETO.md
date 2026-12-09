@@ -16,16 +16,16 @@ Site de estudo da monitoria de "Do Átomo à Célula" (UnB Ceilândia, prof. Lu�
 
 | Módulo | Prova | Situação |
 |---|---|---|
-| 1 Química da vida | P1 | falta material |
+| 1 Química da vida | P1 | montado em 09/12/2026: 11 trilhas, 132 V/F das provas 2022.1 a 2025.1 e da atividade de treino, tutor, véspera e 21 figuras dos slides 01 a 04 |
 | 2 Proteínas e enzimas | P2 | publicado; trilhas 1 e 2 no ar no estilo novo; trilhas 1 a 11 no estilo novo, publicadas em 09/12/2026 |
 | 3 Carboidratos, lipídeos e membranas | P3 | falta material |
-| 4 Ácidos nucleicos e célula | P4 | publicado; as 12 trilhas no estilo novo, publicadas em 09/12/2026 (sem slides do M4: só ilustrações próprias) |
+| 4 Ácidos nucleicos e célula | P4 | publicado; as 12 trilhas no estilo novo, publicadas em 09/12/2026; 12 figuras do slide de ácidos nucleicos (organelas e citoesqueleto são quase só figuras do Alberts, ficaram de fora) |
 
 Pendências:
 
-1. Reescrever as trilhas 3 a 11 do Módulo 2 no estilo didático novo (ver abaixo), uma por vez, mostrando prints do celular ao Gabriel antes de publicar.
-2. Explicações do tutor (CONCEITOS em tutor.js) dos módulos 2 e 4 no mesmo estilo simples. Figuras dos slides do Módulo 4 quando o Gabriel reenviar os PDFs.
-3. Módulos 1 e 3 quando o Gabriel mandar provas antigas, slides e listas.
+1. Módulo 3 quando o Gabriel mandar provas antigas, slides e listas.
+2. Módulo 1: os slides recebidos vão até interações intermoleculares (aulas 01 a 04). Ácidos e bases, pH, pKa, tampões e oxirredução (trilhas 7 a 10) foram montados só com ilustrações próprias e com as provas; se chegarem os slides dessas aulas, recortar as figuras do professor e conferir as definições.
+3. Módulo 1: as provas não têm gabarito. As respostas foram resolvidas a partir dos slides; um item ambíguo da P1 2022.1 ("A trigonelina é um íon", zwitterion) ficou fora do banco.
 4. Preencher dataProva em cada modulo-N/modulo.js quando sair o cronograma de 2027.1.
 5. Opcional: verificação da marca no Google (Branding) para trocar o endereço do Supabase pelo nome do site na tela de login. Hoje há um aviso explicando o endereço na janela "Antes de entrar" e na página de privacidade.
 6. Antes de abrir para a turma: painel, "Apagar os dados do semestre".
@@ -112,3 +112,9 @@ Feita com o plugin ux-ui-audit (sondas de contraste, toque, títulos e heurísti
 - O botão de sessão curta se chama "Treinar 15 minutos" (estudar = trilha; treinar = questões).
 - O resumo da véspera ganhou um sumário com atalhos para cada parte.
 - Todas as páginas têm ícone, apple-touch-icon, manifest e theme-color.
+
+## Material de origem do Módulo 1
+
+Slides 01 (breve histórico da teoria atômica), 02 (configuração eletrônica), 03 (ligações covalentes em biomoléculas) e 04 (interações intermoleculares em sistemas aquosos); atividade de treino do tópico 1; provas P1 2022.1 (café), 2022.2 (frutas cítricas), 2023.1 (urina), 2023.2 (bebidas alcoólicas), 2024.1 (ácido hialurônico) e 2025.1 (ácido pantotênico). Convenções do professor seguidas no site: C–H, C–S e S–H são apolares; ordem de eletronegatividade HPSCNO; ligação de hidrogênio só com H ligado a N ou O; faixa de tampão pKa ± 1; nomes das interações (íon-dipolo, íon-dipolo induzido, dipolo-dipolo induzido, forças de dispersão).
+
+Recortes do M1 (fundo preto): /home/claude/tools/corte-m1.py. Recortes do M4 (fundo branco) feitos com o mesmo método, apagando título e rodapé.

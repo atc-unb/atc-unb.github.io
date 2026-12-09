@@ -29,6 +29,16 @@
   ],
   "shortcuts": [
     {
+      "name": "Módulo 1",
+      "url": "modulo-1/",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Módulo 2",
       "url": "modulo-2/",
       "icons": [
