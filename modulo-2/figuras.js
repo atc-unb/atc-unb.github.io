@@ -60,15 +60,6 @@ F.desnat=()=>{let s='';
  s+=T(210,246,'a sequência (estrutura primária) continua igual','xs');
  return svg('0 0 420 256',s,'Desnaturação');};
 
-F.fibrila=()=>{let s='';
- let d='M30 80';for(let i=0;i<7;i++)d+=' q8 -22 16 0 q8 22 16 0';s+=P(d,'cv cv1');
- s+=T(140,130,'α-sinucleína nativa','sm b')+T(140,146,'trechos em α-hélice','xs');
- s+=L(270,80,300,80,'ln','ak');
- for(let i=0;i<5;i++){s+=L(318,30+i*22,402,30+i*22,'cv cv3','ak');}
- s+=T(360,146,'fibrila','sm b')+T(360,162,'folhas β empilhadas','xs');
- s+=T(210,196,'mesma estrutura primária, outra dobra','xs');
- return svg('0 0 420 206',s,'α-sinucleína: α-hélice e folha β');};
-
 /* ---------- Ligantes ---------- */
 F.ajuste=()=>{let s='';
  s+=P('M20 70 h25 l10 20 l10 -20 h25 v44 h-70z','blob1')+T(55,140,'sítio livre','xs');
@@ -79,16 +70,6 @@ F.ajuste=()=>{let s='';
  s+=T(210,190,'ajuste induzido (Koshland, 1958): o sítio se molda ao ligante','xs');
  s+=T(210,206,'muitas interações fracas e não covalentes dão a especificidade','xs');
  return svg('0 0 420 216',s,'Ajuste induzido');};
-
-F.receptor=()=>{let s='';
- s+=R(0,92,420,52,'mbn',0)+T(410,88,'fora','xs','end')+T(410,162,'dentro (citosol)','xs','end');
- for(let i=0;i<7;i++){s+=R(118+i*22,70,16,96,'blob1',8);}
- s+=`<polygon points="180,40 200,40 190,58" class="blob3"/>`+T(222,44,'ligante (DMT, melatonina)','xs','start');
- s+=L(190,60,190,70,'ln','ak');
- s+=C(178,192,20,'blob2')+C(206,196,14,'blob4')+C(228,192,10,'blob3')+T(260,198,'proteína G','xs','start');
- s+=T(30,62,'sítio de ligação','xs','start')+T(30,196,'sinal dentro','xs','start');
- s+=T(210,236,'o ligante muda a conformação do receptor inteiro (alosteria)','xs');
- return svg('0 0 420 246',s,'Receptor transmembrana');};
 
 /* ---------- Hemoglobina ---------- */
 const hill=(p,p50,n)=>Math.pow(p,n)/(Math.pow(p50,n)+Math.pow(p,n));
@@ -140,18 +121,6 @@ F.es=()=>{let s='';const enz=(x,c='blob1')=>P(`M${x} 70 h60 v40 h-60 v-12 h14 v-
  s+=T(210,170,'a enzima sai igual: não é consumida','xs')+T(210,186,'o sítio ativo é onde o substrato se liga e reage','xs');
  return svg('0 0 420 196',s,'Complexos ES e EP');};
 
-F.triade=()=>{let s='';
- s+=R(20,60,90,44,'blob3',10)+T(65,88,'Asp','sm b');
- s+=R(165,60,90,44,'blob1',10)+T(210,88,'His','sm b');
- s+=R(310,60,90,44,'blob2',10)+T(355,88,'Ser','sm b');
- s+=L(110,82,160,82,'hb')+L(255,82,305,82,'hb');
- s+=T(355,140,'Ser vira nucleófilo','xs')+T(355,156,'e ataca a ligação','xs');
- s+=T(210,140,'His tira o H⁺ da Ser','xs')+T(210,156,'(catálise ácido-básica)','xs');
- s+=T(65,140,'Asp estabiliza','xs')+T(65,156,'a His','xs');
- s+=T(210,30,'tríade catalítica das serinaproteases','sm b');
- s+=T(210,196,'resultado: hidrólise, a água entra e quebra a ligação','xs');
- return svg('0 0 420 206',s,'Tríade catalítica');};
-
 const mmf=(km,vm)=>x=>vm*x/(km+x);
 F.mm=()=>{const ox=84,oy=210,w=314,h=170;let s=eixos(ox,oy,w,h,'[S]','velocidade (v₀)');
  s+=L(ox,oy-h*0.9,ox+w,oy-h*0.9,'gd')+T(ox-6,oy-h*0.9+4,'Vmax','xs b','end');
@@ -199,21 +168,6 @@ F.alost=()=>{const ox=84,oy=210,w=314,h=170;let s=eixos(ox,oy,w,h,'[S]','velocid
  s+=T(ox+w*0.45,oy-h*0.44+36,'ativador: curva vai à esquerda','xs','start')+T(ox+w*0.45,oy-h*0.44+50,'inibidor: curva vai à direita','xs','start');
  return svg('0 0 420 260',s,'Hipérbole e sigmoide');};
 
-F.feedback=()=>{let s='';const X=[20,110,200,290,380],N=['A','B','C','D','E'];
- N.forEach((n,i)=>{s+=C(X[i]+12,90,18,i===4?'blob3':'blob1')+T(X[i]+12,96,n,'sm b');if(i<4){s+=L(X[i]+32,90,X[i+1]-8,90,'ln','ak')+T((X[i]+X[i+1])/2+22,116,'E'+(i+1),'xs b');}});
- s+=P('M392 70 C392 30 76 30 76 76','cv cv3 dsh','ak')+T(230,20,'− o produto final inibe a primeira enzima','xs b b3t');
- s+=T(210,160,'alça de retroalimentação negativa (feedback negativo)','xs');
- s+=T(210,178,'isoleucina inibe a treonina desidratase','xs')+T(210,194,'colesterol inibe a HMG-CoA redutase','xs');
- return svg('0 0 420 204',s,'Retroalimentação negativa');};
-
-F.fosfo=()=>{let s='';
- s+=R(30,70,120,50,'blob1',12)+T(90,100,'enzima','sm b');
- s+=R(270,70,120,50,'blob3',12)+T(330,100,'enzima–P','sm b');
- s+=P('M150 80 C190 40 230 40 268 80','cv cv2','ak')+T(210,32,'cinase (ATP → ADP)','xs b b2t');
- s+=P('M268 112 C230 152 190 152 152 112','cv cv4','ak')+T(210,170,'fosfatase (sai Pi)','xs b wt');
- s+=T(210,200,'modificação covalente reversível: pode ativar ou inibir','xs');
- return svg('0 0 420 210',s,'Fosforilação e desfosforilação');};
-
 
 F.colar=()=>{const pf='cl';let s=`<defs>${defsFam(pf)}<linearGradient id="${pf}fio" x1="0" x2="1"><stop offset="0" stop-color="#b98b4e"/><stop offset=".5" stop-color="#f1d39b"/><stop offset="1" stop-color="#b98b4e"/></linearGradient><radialGradient id="${pf}tig" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#fff8ec"/><stop offset="1" stop-color="#e3cfae"/></radialGradient></defs>`;
  const P0=[34,46],P1=[210,300],P2=[386,46];const B=(t)=>[(1-t)*(1-t)*P0[0]+2*(1-t)*t*P1[0]+t*t*P2[0],(1-t)*(1-t)*P0[1]+2*(1-t)*t*P1[1]+t*t*P2[1]];
@@ -258,6 +212,56 @@ F.maos=()=>{const pf='mh';let s=`<defs><linearGradient id="${pf}pele" x1="0" y1=
  s+=T(110,252,'mão esquerda','h')+T(310,252,'mão direita','h')+T(210,14,'espelho','sm');
  return svg('0 0 420 264',s,'Mão esquerda e mão direita, uma reflexo da outra');};
 
+/* ---------- Ilustrações (trilhas 4 a 11) ---------- */
+F.fibrila=()=>{let s='';
+ s+=mola(70,34,170,20,4,'#8fb4ff','#2556b8',11);
+ s+=T(70,198,'α-sinucleína normal','sm b')+T(70,216,'trechos em α-hélice','sm');
+ s+=`<path d="M128 102 H176" stroke="#9aa3b1" stroke-width="5" stroke-linecap="round"/><path d="M176 102 l-12 -8 v16z" fill="#9aa3b1"/>`+T(152,88,'dobra errada','xs');
+ for(let k=0;k<5;k++){const y=40+k*30;s+=fitaHoriz(196,y,206,k%2?'#ffd27a':'#ffb25b','#b77400');}
+ s+=`<rect x="186" y="28" width="230" height="150" rx="10" fill="none" stroke="#e07b12" stroke-dasharray="5 4"/>`;
+ s+=T(300,198,'fibra (corpo de Lewy)','sm b')+T(300,216,'fitas β empilhadas','sm');
+ return svg('0 0 420 226',s,'À esquerda, a α-sinucleína normal em forma de mola; à direita, várias cópias em fitas beta empilhadas formando uma fibra');};
+
+F.receptor=()=>{const pf='rc';let s=`<defs>${defsAtom(pf)}<linearGradient id="${pf}mb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a8"/><stop offset=".5" stop-color="#fff1dc"/><stop offset="1" stop-color="#ffd9a8"/></linearGradient></defs>`;
+ s+=`<rect x="0" y="96" width="420" height="58" fill="url(#${pf}mb)" opacity=".85"/>`;for(let x=6;x<420;x+=14){s+=`<circle cx="${x}" cy="99" r="5" fill="#e0a85e"/><circle cx="${x}" cy="151" r="5" fill="#e0a85e"/>`;}
+ for(let i=0;i<7;i++){const x=128+i*24;s+=mola(x,78,172,7,3,i%2?'#8fb4ff':'#7fb8ff','#2556b8',7);}
+ s+=tubo('M128 78 C134 60 146 60 152 78 M176 78 C182 58 194 58 200 78 M224 78 C230 62 242 62 248 78','#8fb4ff','#2556b8',6);
+ s+=`<g transform="translate(212 44)">${atomo(0,0,13,'R',pf,'L')}</g>`+L(212,58,212,70,'ln','ak');
+ s+=T(236,38,'ligante','h','start')+T(236,56,'(DMT, melatonina)','sm','start');
+ const g=(x,y,r,c1,c2,t)=>`<ellipse cx="${x+2}" cy="${y+r*0.9}" rx="${r*0.85}" ry="${r*0.25}" fill="#000" opacity=".12"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c1}" stroke="${c2}" stroke-width="1.5"/><ellipse cx="${x-r*0.35}" cy="${y-r*0.4}" rx="${r*0.3}" ry="${r*0.17}" fill="#fff" opacity=".6"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font:800 14px system-ui,sans-serif;fill:#fff">${t}</text>`;
+ s+=g(190,198,19,'#e8618c','#a3125a','α')+g(220,204,14,'#5bbf8a','#1f7a4d','β')+g(242,198,11,'#8e7bd6','#4b3a9e','γ');
+ s+=T(262,202,'proteína G','h','start');
+ s+=T(410,92,'fora da célula','sm b','end')+T(410,172,'dentro (citosol)','sm b','end');
+ s+=`<text x="10" y="130" style="font:700 13px Lexend,system-ui,sans-serif;fill:#6b3d0b">membrana</text>`;
+ return svg('0 0 420 226',s,'Receptor com sete hélices atravessando a membrana; o ligante se prende do lado de fora e a proteína G, com as cadeias alfa, beta e gama, fica do lado de dentro');};
+
+F.triade=()=>{const pf='tri';let s=`<defs>${defsFam(pf)}</defs>`;
+ const res=(x,y,fam,l,nome)=>conta(x,y,24,fam,l,pf)+T(x,y+46,nome,'h');
+ s+=res(80,104,'neg','D','Asp')+res(210,104,'pos','H','His')+res(340,104,'po','S','Ser');
+ s+=`<line x1="106" y1="104" x2="184" y2="104" stroke="#3aa0ff" stroke-width="3" stroke-dasharray="5 4"/><line x1="236" y1="104" x2="314" y2="104" stroke="#3aa0ff" stroke-width="3" stroke-dasharray="5 4"/>`;
+ s+=`<path d="M318 82 C296 60 250 60 228 80" fill="none" stroke="#e8618c" stroke-width="3"/><path d="M228 80 l12 -2 l-6 10z" fill="#e8618c"/>`+T(273,56,'H⁺','h');
+ s+=T(80,176,'segura a His','sm')+T(210,176,'tira o H da Ser','sm')+T(340,176,'ataca a ligação','sm')+T(340,194,'peptídica','sm');
+ s+=T(210,24,'tríade catalítica das serinaproteases','h');
+ return svg('0 0 420 226',s,'Três resíduos lado a lado: aspartato segura a histidina, a histidina tira o H da serina, e a serina ataca a ligação peptídica');};
+
+F.feedback=()=>{const pf='fb';let s=`<defs>${defsFam(pf)}</defs>`;const X=[42,124,206,288,370],N=['A','B','C','D','E'];
+ N.forEach((n,i)=>{if(i<4){s+=`<path d="M${X[i]+24} 120 H${X[i+1]-28}" stroke="#9aa3b1" stroke-width="5"/><path d="M${X[i+1]-28} 120 l-10 -7 v14z" fill="#9aa3b1"/>`;
+   s+=`<rect x="${(X[i]+X[i+1])/2-18}" y="138" width="36" height="24" rx="12" fill="#5b4bd6"/>`+`<text x="${(X[i]+X[i+1])/2}" y="155" text-anchor="middle" style="font:800 13px system-ui,sans-serif;fill:#fff">E${i+1}</text>`;}
+  s+=conta(X[i],120,22,i===4?'neg':'ap',n,pf);});
+ s+=`<path d="M370 94 C370 30 83 30 83 88" fill="none" stroke="#e03131" stroke-width="3.5" stroke-dasharray="7 5"/>`;
+ s+=`<circle cx="83" cy="116" r="0" />`+`<g transform="translate(83 100)"><circle r="11" fill="#e03131"/><rect x="-6" y="-2" width="12" height="4" fill="#fff"/></g>`;
+ s+=T(226,26,'o produto final volta e freia a primeira enzima','sm b');
+ s+=T(210,190,'cada E é uma enzima; E é o produto final da via','sm');
+ return svg('0 0 420 200',s,'Via de A até E com quatro enzimas; uma seta vermelha tracejada sai do produto final E e volta para frear a primeira enzima');};
+
+F.fosfo=()=>{const pf='fs';let s=`<defs>${defsAtom(pf)}</defs>`;
+ const enz=(x,c1,c2,lbl)=>tubo(`M${x-40} 112 C${x-50} 70 ${x-10} 58 ${x+14} 74 C${x+40} 92 ${x+44} 130 ${x+16} 142 C${x-10} 152 ${x-44} 140 ${x-40} 112`,c1,c2,12)+T(x,182,lbl,'h');
+ s+=enz(80,'#7fe0a5','#1f9d55','enzima')+enz(340,'#7fe0a5','#1f9d55','enzima com fosfato');
+ s+=`<g transform="translate(372 70)">${atomo(0,0,15,'R',pf,'P')}</g>`;
+ s+=`<path d="M140 76 C190 30 240 30 286 70" fill="none" stroke="#2563c9" stroke-width="4"/><path d="M288 72 l-14 -2 l8 -11z" fill="#2563c9"/>`+T(212,30,'cinase (ATP vira ADP)','sm b b1t');
+ s+=`<path d="M286 140 C240 186 190 186 142 146" fill="none" stroke="#c93030" stroke-width="4"/><path d="M140 144 l14 1 l-7 11z" fill="#c93030"/>`+T(212,206,'fosfatase (sai o fosfato)','sm b b3t');
+ return svg('0 0 420 216',s,'Uma enzima recebe um fosfato pela cinase e o perde pela fosfatase');};
+
 /* ---------- Ilustrações (trilha 3) ---------- */
 /* Tubo com volume: traço grosso escuro, traço claro por cima e um brilho fino. */
 const tubo=(d,c1,c2,w=10)=>`<path d="${d}" fill="none" stroke="${c2}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c1}" stroke-width="${w*0.62}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="${w*0.18}" stroke-linecap="round" stroke-linejoin="round" transform="translate(-${w*0.12} -${w*0.14})"/>`;
@@ -272,6 +276,8 @@ function mola(cx,y0,y1,raio,voltas,c1,c2,w=11){const n=voltas*40;let tras='',fre
 function fitaB(x,y0,y1,w,c1,c2){const n=6,h=(y1-y0-16)/n;let g='';
  for(let i=0;i<n;i++){const ya=y1-i*h,yb=ya-h,dx=i%2?4:-4;g+=`<path d="M${x-w/2} ${ya} L${x+w/2} ${ya} L${x+w/2+dx} ${yb} L${x-w/2+dx} ${yb}Z" fill="${i%2?c2:c1}" stroke="${c2}" stroke-width=".8"/>`;}
  const yt=y1-n*h;g+=`<path d="M${x-w/2-6} ${yt} L${x+w/2+6} ${yt} L${x} ${yt-16}Z" fill="${c1}" stroke="${c2}" stroke-width=".8"/>`;return g;}
+function fitaHoriz(x0,y,w,c1,c2){const n=7,d=(w-18)/n;let g='';for(let i=0;i<n;i++){const xa=x0+i*d,dy=i%2?3:-3;g+=`<path d="M${xa} ${y-7} L${xa+d} ${y-7+dy} L${xa+d} ${y+7+dy} L${xa} ${y+7}Z" fill="${i%2?c2:c1}" stroke="${c2}" stroke-width=".8"/>`;}
+ const xe=x0+n*d;g+=`<path d="M${xe} ${y-12} L${xe+18} ${y} L${xe} ${y+12}Z" fill="${c1}" stroke="${c2}" stroke-width=".8"/>`;return g;}
 const painel=(x,y,w,h,n,t,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" style="fill:var(--bg2);stroke:var(--line)"/><circle cx="${x+20}" cy="${y+21}" r="12" fill="#5b4bd6"/><text x="${x+20}" y="${y+26}" text-anchor="middle" style="font:800 14px system-ui,sans-serif;fill:#fff">${n}</text>`+T(x+38,y+26,t,'h','start')+T(x+w/2,y+h-12,sub,'sm b');
 
 F.niveis=()=>{const pf='nv';let s=`<defs>${defsFam(pf)}</defs>`;
