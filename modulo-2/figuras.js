@@ -50,32 +50,6 @@ F.peptidica=()=>svg('0 0 440 250',
  'Ligação peptídica num dipeptídeo');
 
 /* ---------- Estrutura ---------- */
-F.niveis=()=>{let s='';
- s+=R(4,4,204,150,'b0 bx',12)+T(106,24,'Primária','sm b')+T(106,40,'a sequência','xs');
- ['M','D','V','F','M','K'].forEach((a,i)=>{const x=28+i*31;s+=(i?L(x-17,96,x-14,96,'bd'):'')+C(x,96,14,i%2?'blob1':'blob2')+T(x,101,a,'sm b');});
- s+=T(106,138,'ligações peptídicas','xs');
- s+=R(214,4,202,150,'b0 bx',12)+T(315,24,'Secundária','sm b')+T(315,40,'α-hélice e folha β','xs');
- let d='M244 72';for(let i=0;i<5;i++)d+=` q7 -18 14 0 q7 18 14 0`;s+=P(d,'cv cv1');
- s+=L(240,112,330,112,'cv cv3','ak')+L(330,126,240,126,'cv cv3','ak')+L(240,140,330,140,'cv cv3','ak');
- s+=T(372,124,'pontes H','xs')+T(372,138,'entre lig.','xs')+T(372,152,'peptídicas','xs');
- s+=R(4,160,204,156,'b0 bx',12)+T(106,180,'Terciária','sm b')+T(106,196,'a dobra da cadeia inteira','xs');
- s+=P('M40 280 C20 230 70 206 104 226 C140 246 176 212 178 252 C180 296 120 300 96 280 C78 266 62 300 40 280Z','blob1');
- let d2='M70 250';for(let i=0;i<3;i++)d2+=' q6 -12 12 0 q6 12 12 0';s+=P(d2,'cv cv1');s+=L(120,266,160,266,'cv cv3','ak');
- s+=R(214,160,202,156,'b0 bx',12)+T(315,180,'Quaternária','sm b')+T(315,196,'2 ou mais cadeias','xs');
- [[270,236,'blob1','α'],[330,236,'blob3','β'],[270,286,'blob3','β'],[330,286,'blob1','α']].forEach(b=>{s+=C(b[0],b[1],24,b[2])+T(b[0],b[1]+5,b[3],'sm b');});
- s+=T(372,262,'Hb:','xs','start')+T(372,276,'2α + 2β','xs','start');
- return svg('0 0 420 320',s,'Os quatro níveis de estrutura de proteínas');};
-
-F.forcas=()=>{let s='';
- s+=P('M60 40 C10 90 30 220 120 236 C220 254 300 230 360 196 C420 160 400 60 330 40 C260 20 200 70 160 60 C120 50 100 20 60 40Z','blob1');
- s+=C(190,150,46,'blob4')+T(190,146,'núcleo','sm b')+T(190,162,'hidrofóbico','xs');
- s+=T(170,124,'Phe','xs')+T(212,178,'Leu','xs');
- s+=T(78,90,'Cys','sm b')+T(78,140,'Cys','sm b')+L(78,96,78,126,'cv cv4')+T(56,116,'S–S','xs b wt','end');
- s+=T(300,74,'Lys–NH₃⁺','sm b b1t')+T(318,124,'COO⁻–Asp','sm b b3t')+L(306,82,316,108,'ln dsh');
- s+=T(300,180,'Ser–OH','sm')+T(278,214,'O=C','sm')+L(296,186,284,202,'hb');
- s+=T(56,268,'S–S: covalente (a mais forte)','xs','start')+T(56,284,'ponte salina: par iônico + com −','xs','start')+T(260,268,'ligação de H','xs','start')+T(260,284,'interação hidrofóbica','xs','start');
- return svg('0 0 420 292',s,'Forças que estabilizam a estrutura terciária');};
-
 F.desnat=()=>{let s='';
  s+=P('M30 120 C10 70 60 40 100 60 C140 80 150 40 170 80 C190 130 140 170 100 160 C70 152 46 162 30 120Z','blob1');
  let d='M54 100';for(let i=0;i<3;i++)d+=' q6 -12 12 0 q6 12 12 0';s+=P(d,'cv cv1');s+=L(70,134,130,134,'cv cv3','ak');
@@ -283,6 +257,81 @@ F.maos=()=>{const pf='mh';let s=`<defs><linearGradient id="${pf}pele" x1="0" y1=
  s+=mao(110,false)+mao(310,true);
  s+=T(110,252,'mão esquerda','h')+T(310,252,'mão direita','h')+T(210,14,'espelho','sm');
  return svg('0 0 420 264',s,'Mão esquerda e mão direita, uma reflexo da outra');};
+
+/* ---------- Ilustrações (trilha 3) ---------- */
+/* Tubo com volume: traço grosso escuro, traço claro por cima e um brilho fino. */
+const tubo=(d,c1,c2,w=10)=>`<path d="${d}" fill="none" stroke="${c2}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c1}" stroke-width="${w*0.62}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="${w*0.18}" stroke-linecap="round" stroke-linejoin="round" transform="translate(-${w*0.12} -${w*0.14})"/>`;
+/* Mola (α-hélice) vertical: parte de trás mais escura, parte da frente clara. */
+function mola(cx,y0,y1,raio,voltas,c1,c2,w=11){const n=voltas*40;let tras='',frente='';
+ for(let i=0;i<n;i++){const t0=i/n,t1=(i+1)/n,a0=t0*voltas*2*Math.PI,a1=t1*voltas*2*Math.PI;
+  const x0=cx+raio*Math.cos(a0),x1=cx+raio*Math.cos(a1),ya=y0+(y1-y0)*t0,yb=y0+(y1-y0)*t1;
+  const seg=`M${x0.toFixed(1)} ${ya.toFixed(1)}L${x1.toFixed(1)} ${yb.toFixed(1)}`;
+  if(Math.sin(a0)<0)tras+=seg;else frente+=seg;}
+ return `<path d="${tras}" fill="none" stroke="${c2}" stroke-width="${w*0.8}" stroke-linecap="round" opacity=".75"/><path d="${frente}" fill="none" stroke="${c2}" stroke-width="${w}" stroke-linecap="round"/><path d="${frente}" fill="none" stroke="${c1}" stroke-width="${w*0.6}" stroke-linecap="round"/><path d="${frente}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="${w*0.16}" stroke-linecap="round" transform="translate(-1.5 -1.5)"/>`;}
+/* Fita β em sanfona, apontando para cima. */
+function fitaB(x,y0,y1,w,c1,c2){const n=6,h=(y1-y0-16)/n;let g='';
+ for(let i=0;i<n;i++){const ya=y1-i*h,yb=ya-h,dx=i%2?4:-4;g+=`<path d="M${x-w/2} ${ya} L${x+w/2} ${ya} L${x+w/2+dx} ${yb} L${x-w/2+dx} ${yb}Z" fill="${i%2?c2:c1}" stroke="${c2}" stroke-width=".8"/>`;}
+ const yt=y1-n*h;g+=`<path d="M${x-w/2-6} ${yt} L${x+w/2+6} ${yt} L${x} ${yt-16}Z" fill="${c1}" stroke="${c2}" stroke-width=".8"/>`;return g;}
+const painel=(x,y,w,h,n,t,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" style="fill:var(--bg2);stroke:var(--line)"/><circle cx="${x+20}" cy="${y+21}" r="12" fill="#5b4bd6"/><text x="${x+20}" y="${y+26}" text-anchor="middle" style="font:800 14px system-ui,sans-serif;fill:#fff">${n}</text>`+T(x+38,y+26,t,'h','start')+T(x+w/2,y+h-12,sub,'sm b');
+
+F.niveis=()=>{const pf='nv';let s=`<defs>${defsFam(pf)}</defs>`;
+ s+=painel(4,4,204,170,1,'Primária','a ordem das contas');
+ const seq=[['M','ap'],['K','pos'],['F','ar'],['G','ap'],['S','po'],['E','neg']];
+ s+=`<path d="M26 96 H186" stroke="#9aa3b1" stroke-width="4"/>`;seq.forEach((b,i)=>{s+=conta(30+i*30,96,13,b[1],b[0],pf);});
+ s+=painel(212,4,204,170,2,'Secundária','trechos em mola ou sanfona');
+ s+=mola(262,52,140,18,3.5,'#8fb4ff','#2556b8',10)+fitaB(334,48,142,18,'#ffcf6b','#b77400')+fitaB(366,48,142,18,'#ffdc8f','#b77400');
+ s+=painel(4,178,204,170,3,'Terciária','a cadeia inteira dobrada');
+ s+=tubo('M40 300 C20 250 60 220 90 236 C120 252 70 280 100 296 C140 316 170 280 150 250 C130 222 180 210 176 248 C172 290 120 322 80 312 C60 306 52 330 36 318','#7fe0a5','#1f9d55',10);
+ s+=mola(122,232,268,8,2.5,'#8fb4ff','#2556b8',7);
+ s+=painel(212,178,204,170,4,'Quaternária','mais de uma cadeia');
+ const nov=(cx,cy,c1,c2,l)=>tubo(`M${cx-22} ${cy+6} C${cx-30} ${cy-20} ${cx} ${cy-30} ${cx+16} ${cy-14} C${cx+30} ${cy} ${cx+6} ${cy+10} ${cx+18} ${cy+22} C${cx+4} ${cy+34} ${cx-20} ${cy+28} ${cx-10} ${cy+8}`,c1,c2,9)+`<text x="${cx}" y="${cy+8}" text-anchor="middle" style="font:800 16px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:${c2};stroke-width:3px">${l}</text>`;
+ s+=nov(284,242,'#ff8f8f','#c93030','α')+nov(350,242,'#7fb8ff','#2563c9','β')+nov(284,290,'#7fb8ff','#2563c9','β')+nov(350,290,'#ff8f8f','#c93030','α');
+ return svg('0 0 420 352',s,'Os quatro níveis de estrutura: primária, uma fila de contas; secundária, trechos em mola e em sanfona; terciária, a cadeia inteira dobrada; quaternária, quatro cadeias juntas');};
+
+F.mola=()=>{const pf='ml';let s=`<defs>${defsAtom(pf)}</defs>`;
+ s+=mola(120,30,290,34,4,'#8fb4ff','#2556b8',13);
+ /* ligações de H entre uma volta e a seguinte, do lado da frente */
+ for(let k=0;k<3;k++){const y=30+(k+0.25)*65;s+=`<line x1="${120}" y1="${y+8}" x2="${120}" y2="${y+57}" stroke="#ffcf3f" stroke-width="3" stroke-dasharray="4 4"/>`;}
+ /* cadeias laterais para fora */
+ [[78,70],[164,104],[78,136],[164,168],[78,200],[164,234],[78,266]].forEach(([x,y],i)=>{const d=x<120?-26:26;s+=`<line x1="${x+(x<120?0:0)}" y1="${y}" x2="${x+d}" y2="${y}" stroke="#9aa3b1" stroke-width="4"/>`+atomo(x+d+(d<0?-6:6),y,10,'R',pf,'R');});
+ s+=T(214,96,'a cadeia enrola','h','start')+T(214,116,'como uma mola','h','start');
+ s+=T(214,164,'linhas amarelas:','sm b','start')+T(214,182,'ligações de H entre','sm','start')+T(214,198,'uma volta e a seguinte','sm','start');
+ s+=T(214,236,'as cadeias laterais (R)','sm b','start')+T(214,254,'ficam para fora','sm','start');
+ return svg('0 0 420 300',s,'α-hélice desenhada como uma mola azul, com linhas amarelas tracejadas ligando uma volta à seguinte e bolinhas R apontando para fora');};
+
+F.forcas=()=>{const pf='fo';let s=`<defs>${defsFam(pf)}${defsAtom(pf)}<radialGradient id="${pf}agua" cx="50%" cy="50%" r="60%"><stop offset=".55" stop-color="#3aa0ff" stop-opacity="0"/><stop offset="1" stop-color="#3aa0ff" stop-opacity=".16"/></radialGradient></defs>`;
+ s+=`<ellipse cx="200" cy="160" rx="196" ry="148" fill="url(#${pf}agua)"/>`;
+ s+=tubo('M70 160 C60 90 130 52 190 64 C250 76 320 70 336 130 C352 190 300 250 230 252 C160 254 92 236 80 196 C70 166 110 150 130 170','#c9ced6','#7a8494',12);
+ /* núcleo apolar */
+ s+=`<ellipse cx="196" cy="158" rx="62" ry="44" fill="#ffb25b" fill-opacity=".14" stroke="#e07b12" stroke-dasharray="5 4"/>`;
+ [[170,146,'L'],[200,136,'F'],[226,158,'V'],[184,176,'I'],[214,180,'A']].forEach(([x,y,l])=>{s+=conta(x,y,11,'ap',l,pf);});
+ /* ponte salina */
+ s+=conta(318,98,12,'pos','K',pf)+conta(344,124,12,'neg','D',pf)+`<line x1="326" y1="107" x2="336" y2="116" stroke="#ffcf3f" stroke-width="3" stroke-dasharray="3 3"/>`;
+ /* ligação de hidrogênio */
+ s+=conta(108,90,12,'po','S',pf)+conta(86,120,12,'po','N',pf)+`<line x1="101" y1="100" x2="93" y2="110" stroke="#3aa0ff" stroke-width="3" stroke-dasharray="3 3"/>`;
+ /* ponte dissulfeto */
+ s+=`<line x1="292" y1="230" x2="312" y2="220" stroke="#c9a400" stroke-width="5"/>`+atomo(292,230,10,'S',pf,'S')+atomo(312,220,10,'S',pf,'S');
+ /* rótulos */
+ s+=T(196,118,'núcleo apolar','sm b')+T(196,212,'longe da água','sm');
+ s+=T(410,74,'ponte salina','sm b','end')+T(410,90,'(+ com −)','sm','end');
+ s+=T(14,36,'ligação de H','sm b','start')+T(14,52,'(polar com polar)','sm','start');
+ s+=T(410,262,'ponte dissulfeto','sm b','end')+T(410,278,'(S–S, covalente)','sm','end');
+ s+=T(16,300,'água em volta','sm b b1t','start');
+ return svg('0 0 420 306',s,'Cadeia dobrada com núcleo de aminoácidos apolares no meio, uma ponte salina entre lisina e aspartato, uma ligação de hidrogênio entre serina e asparagina e uma ponte dissulfeto entre dois enxofres');};
+
+F.dissulf=()=>{const pf='ds';let s=`<defs>${defsAtom(pf)}</defs>`;
+ const cys=(x,y,lado,comH)=>{let g='';g+=bast(x,y,x,y+38)+bast(x,y+38,x+lado*26,y+38);if(comH)g+=bast(x+lado*26,y+38,x+lado*46,y+38);
+  g+=atomo(x,y,13,'C',pf,'Cα').replace(/font:800 \d+px/,'font:800 10px')+atomo(x,y+38,12,'C',pf)+atomo(x+lado*26,y+38,12,'S',pf);
+  if(comH)g+=atomo(x+lado*46,y+38,8,'H',pf);return g;};
+ s+=tubo('M24 40 H136','#c9ced6','#7a8494',10)+tubo('M284 40 H396','#c9ced6','#7a8494',10);
+ s+=cys(80,40,1,true)+cys(340,40,-1,true);
+ s+=T(80,22,'cisteína 1','sm b')+T(340,22,'cisteína 2','sm b')+T(118,104,'grupo SH','sm','middle')+T(302,104,'grupo SH','sm','middle');
+ s+=L(210,112,210,146,'ln','ak')+T(222,134,'saem os 2 H','sm b','start');
+ s+=tubo('M100 172 H196','#c9ced6','#7a8494',10)+tubo('M224 172 H320','#c9ced6','#7a8494',10);
+ s+=`<line x1="186" y1="210" x2="234" y2="210" stroke="#ffcf3f" stroke-width="22" stroke-linecap="round" opacity=".8"/>`+bast(186,210,234,210);
+ s+=cys(160,172,1,false)+cys(260,172,-1,false);
+ s+=T(210,250,'ponte dissulfeto (S–S)','h')+T(210,270,'ligação covalente e forte; o par se chama cistina','sm');
+ return svg('0 0 420 280',s,'Duas cisteínas com o grupo SH; saem dois hidrogênios e os dois enxofres ficam ligados, formando a ponte dissulfeto');};
 
 /* ---------- Ilustrações (trilha 2) ---------- */
 /* Átomos em bolinha com volume. pf = prefixo dos gradientes, para não repetir ids entre figuras. */

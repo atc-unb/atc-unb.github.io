@@ -17,7 +17,7 @@ Site de estudo da monitoria de "Do Átomo à Célula" (UnB Ceilândia, prof. Lu�
 | Módulo | Prova | Situação |
 |---|---|---|
 | 1 Química da vida | P1 | falta material |
-| 2 Proteínas e enzimas | P2 | publicado; trilhas 1 e 2 no estilo didático novo, trilhas 3 a 11 no estilo antigo |
+| 2 Proteínas e enzimas | P2 | publicado; trilhas 1 e 2 no estilo didático novo (trilha 3 pronta, aguardando aprovação), trilhas 4 a 11 no estilo antigo |
 | 3 Carboidratos, lipídeos e membranas | P3 | falta material |
 | 4 Ácidos nucleicos e célula | P4 | publicado; todas as trilhas no estilo antigo |
 
