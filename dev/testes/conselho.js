@@ -1,6 +1,6 @@
-const {chromium}=require('/opt/npm-tools/node_modules/playwright');const fs=require('fs');
-const MOCK=fs.readFileSync('mock-supabase.js','utf8');
-const CFG=fs.readFileSync('/home/claude/work/atc/core/config.js','utf8').replace("supabaseUrl:''","supabaseUrl:'https://x.supabase.co'").replace("supabaseKey:''","supabaseKey:'anon'");
+const {chromium}=require('/opt/node-tools/node_modules/playwright');const fs=require('fs');
+const MOCK=fs.readFileSync(__dirname+'/mock-supabase.js','utf8');
+const CFG=fs.readFileSync(__dirname+'/../../core/config.js','utf8').replace("supabaseUrl:''","supabaseUrl:'https://x.supabase.co'").replace("supabaseKey:''","supabaseKey:'anon'");
 const U='http://localhost:8765';const F=[];const note=(who,s)=>{F.push(who+': '+s);console.log(who+': '+s);};
 async function ctxFor(b,opt,login){const c=await b.newContext(opt);
   await c.route('https://fonts.googleapis.com/**',r=>r.abort());

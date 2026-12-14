@@ -1,4 +1,4 @@
-const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+const {chromium}=require('/opt/node-tools/node_modules/playwright');
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-proxy-server']});
 const p=await b.newPage({viewport:{width:1280,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push('console:'+m.text())});
 await p.route('https://cdn.jsdelivr.net/**',r=>r.abort());await p.route('https://fonts.googleapis.com/**',r=>r.abort());

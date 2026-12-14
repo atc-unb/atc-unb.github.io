@@ -1,4 +1,4 @@
-const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+const {chromium}=require('/opt/node-tools/node_modules/playwright');
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-proxy-server']});const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto('http://localhost:8765/modulo-4/#licao-t1');await p.waitForTimeout(500);
 let n=0;while(!(await p.$('#qslot'))&&n<30){await p.click('#lnext');n++;}

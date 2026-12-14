@@ -1,7 +1,7 @@
 // Teste 2: login simulado, sincronização e painel
-const {chromium}=require('/opt/npm-tools/node_modules/playwright');const fs=require('fs');
-const MOCK=fs.readFileSync('/home/claude/work/atctest/mock-supabase.js','utf8');
-const CFG=fs.readFileSync('/home/claude/work/atc/core/config.js','utf8').replace("supabaseUrl:''","supabaseUrl:'https://x.supabase.co'").replace("supabaseKey:''","supabaseKey:'anon'");
+const {chromium}=require('/opt/node-tools/node_modules/playwright');const fs=require('fs');
+const MOCK=fs.readFileSync(__dirname+'/mock-supabase.js','utf8');
+const CFG=fs.readFileSync(__dirname+'/../../core/config.js','utf8').replace("supabaseUrl:''","supabaseUrl:'https://x.supabase.co'").replace("supabaseKey:''","supabaseKey:'anon'");
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-proxy-server']});
 const ctx=await b.newContext({viewport:{width:1280,height:900}});
 await ctx.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({body:MOCK,contentType:'text/javascript'}));

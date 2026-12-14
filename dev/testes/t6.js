@@ -1,5 +1,5 @@
-const {chromium}=require('/opt/npm-tools/node_modules/playwright');const fs=require('fs');
-const MOCK=fs.readFileSync('/home/claude/work/atctest/mock-supabase.js','utf8');
+const {chromium}=require('/opt/node-tools/node_modules/playwright');const fs=require('fs');
+const MOCK=fs.readFileSync(__dirname+'/mock-supabase.js','utf8');
 const CFG=`window.ATC_CONFIG=${JSON.stringify({supabaseUrl:'https://x.supabase.co',supabaseKey:'anon',semestre:'2027.1',modulos:[{n:1,nome:'Química da vida',resumo:'a',cor:'#b0479f',pronto:false},{n:2,nome:'Proteínas e enzimas',resumo:'b',cor:'#a3127f',pronto:false},{n:3,nome:'Carboidratos, lipídeos e membranas',resumo:'c',cor:'#6a2c91',pronto:false},{n:4,nome:'Ácidos nucleicos e célula',resumo:'d',cor:'#4b2373',pronto:true}]})};`;
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-proxy-server']});
 for(const vp of [{width:1280,height:860,n:'d'},{width:390,height:844,n:'m'}]){
@@ -21,7 +21,7 @@ await p.screenshot({path:`/tmp/m_${vp.n}_head.png`,clip:{x:0,y:0,width:vp.width,
 await p.click('#brand');await p.waitForTimeout(300);
 console.log(vp.n,'menu itens:',await p.$$eval('#amenu a, #amenu button',x=>x.map(e=>e.innerText.replace(/\n/g,' ').trim()).filter(Boolean)));
 await p.screenshot({path:`/tmp/m_${vp.n}_menu.png`});
-await p.click('#amenu [data-tema=dark]');await p.waitForTimeout(300);
+await p.click('[data-menu=a11y]');await p.waitForTimeout(150);await p.click('#amenu [data-tema=dark]');await p.waitForTimeout(300);
 console.log('tema',await p.evaluate(()=>document.documentElement.dataset.theme+' '+localStorage.getItem('atc-tema')));
 await p.screenshot({path:`/tmp/m_${vp.n}_menu_dark.png`});
 await p.keyboard.press('Escape');console.log('fechou',await p.$eval('#amenu',e=>e.hidden));
