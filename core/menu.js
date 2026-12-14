@@ -49,7 +49,13 @@ function resumoLocal(n){try{const s=JSON.parse(localStorage.getItem('atc-m'+n+'-
   if(!h.querySelector('link[rel=manifest]'))add('link',{rel:'manifest',href:RAIZ+'manifest.webmanifest'});
   if(!h.querySelector('meta[name=theme-color]'))add('meta',{name:'theme-color',content:'#4b2373'});
   if(!h.querySelector('link[rel=apple-touch-icon]'))add('link',{rel:'apple-touch-icon',href:RAIZ+'icons/apple-180.png'});
-  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register(RAIZ+'sw.js').catch(()=>{}));})();
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){const tinha=!!navigator.serviceWorker.controller;
+    window.addEventListener('load',()=>navigator.serviceWorker.register(RAIZ+'sw.js').then(r=>{try{r.update()}catch(e){}}).catch(()=>{}));
+    /* quando chega uma versão nova do site, avisa e oferece atualizar (sem recarregar no meio de uma resposta) */
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!tinha||document.getElementById('novaver'))return;
+      const d=document.createElement('div');d.id='novaver';d.className='novaver';d.setAttribute('role','status');
+      d.innerHTML='<span>Tem uma versão nova do site.</span><button class="btn sm pri" type="button">Atualizar</button>';
+      d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d);});}})();
 let pedidoInstalar=null;
 const instalado=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 const ehIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;

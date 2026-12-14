@@ -679,3 +679,5 @@ html.a11y-contraste .top,html.a11y-contraste .amenu,html.a11y-contraste .cmenu{b
 .zop input{width:20px;height:20px;accent-color:var(--bad);flex:none}
 .zop:has(input:checked){border-color:color-mix(in srgb,var(--bad) 60%,transparent)}
 .ztodos{box-shadow:none}
+.novaver{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:95;display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--gline);border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 12px 30px rgba(0,0,0,.35);font-size:14px;white-space:nowrap}
+@media(min-width:761px){.novaver{bottom:20px}}

@@ -1,6 +1,6 @@
 /* Deixa o site abrir sem internet. Arquivos do site: tenta a rede primeiro (para pegar a versão nova)
    e usa a cópia guardada se a rede falhar ou demorar. Login e banco (Supabase) nunca passam por aqui. */
-const VERSAO='atc-2026-12-14atlas8';
+const VERSAO='atc-2026-12-14atlas9';
 const BASE=[
   './','index.html','privacidade.html','manifest.webmanifest',
   'core/style.css','core/app.js','core/menu.js','core/nuvem.js','core/config.js',
@@ -19,7 +19,8 @@ self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET')retu
   if(url.origin===self.location.origin){e.respondWith(redePrimeiro(req));return;}
   if(DE_FORA.includes(url.hostname)){e.respondWith(guardadoPrimeiro(req));}});
 async function redePrimeiro(req){const cache=await caches.open(VERSAO);
-  const rede=fetch(req).then(r=>{if(r&&r.ok&&r.type==='basic')cache.put(req,r.clone());return r;});
+  /* cache:'no-cache' faz o navegador conferir com o servidor se o arquivo mudou (sem isso ele podia usar a cópia de até 10 min do GitHub Pages) */
+  const rede=(req.mode==='navigate'?fetch(req.url,{cache:'no-cache',credentials:'same-origin'}):fetch(new Request(req,{cache:'no-cache'}))).then(r=>{if(r&&r.ok&&r.type==='basic')cache.put(req,r.clone());return r;});
   const guardado=await cache.match(req,{ignoreSearch:true});
   if(!guardado)return rede.catch(()=>req.mode==='navigate'?cache.match('./'):Response.error());
   const lento=new Promise(ok=>setTimeout(()=>ok(guardado),3500));

@@ -137,6 +137,10 @@ O Gabriel recusou uma primeira proposta de redesign e, entre três alternativas 
 - Flashcard gira ao virar (animação vira).
 - Acessibilidade: ficaram alto contraste, texto ampliado e foco reforçado. "Fonte de leitura facilitada" e "Reduzir movimento" foram retiradas a pedido do Gabriel; quem tinha ligado perde a opção sozinho (menu.js apaga as chaves). Quem tem "reduzir movimento" ligado no aparelho continua sem animações (prefers-reduced-motion).
 
+## Atualização do site no celular (14/12/2026)
+
+O sw.js busca os arquivos do site com cache:'no-cache' (confere com o servidor se mudou), porque o GitHub Pages deixa o navegador guardar cada arquivo por até 10 minutos e o aluno via a versão velha logo depois de publicar. Quando uma versão nova do sw.js assume uma página já aberta, o menu.js mostra o aviso "Tem uma versão nova do site" com o botão Atualizar (não recarrega sozinho, para não interromper uma resposta). Continua valendo: a cada publicação, subir a VERSAO do sw.js.
+
 ## Flashcards (14/12/2026)
 
 Os 224 flashcards dos quatro módulos (CARDS em modulo-N/questoes.js) foram reescritos a pedido do Gabriel: a frente é sempre uma pergunta completa (nada de palavra solta) e o verso responde em frase, com exemplo quando ajuda. A ordem e a trilha de cada cartão não mudaram, porque o progresso da repetição espaçada fica guardado pela posição (c0, c1…). Cartão novo entra no fim da lista. Na tela, a pergunta aparece na cor do texto e a resposta abaixo de uma linha, alinhada à esquerda.
