@@ -122,9 +122,28 @@ function desenhar(u,perfil,resp,mods,erroNuvem){
       <p class="xs mut" style="margin-bottom:0">Quanto mais forte a cor, mais questões você respondeu no dia. No computador, passe o mouse sobre um dia para ver o número.</p></div></div>`;}
   else h+=`<p class="mut sm">${u?'Não foi possível carregar o histórico agora.':'Com login, aparece aqui um calendário com os dias em que você estudou.'}</p>`;
 
+  /* apagar o próprio progresso */
+  h+=`<h2>Começar do zero</h2><div class="card zerar" id="zerar"><p style="margin-top:0">Apaga todo o seu progresso nos 4 módulos: trilhas, respostas, XP, dias de estudo, simulados, flashcards e caderno de erros.${u?' Some da sua conta e dos números que a monitoria vê no painel.':' Some deste navegador.'}</p>
+    <button class="btn perigo" data-zerar="1">Apagar meu progresso</button></div>`;
   h+=`<p class="pgfoot">${u?'Esses números juntam o que está salvo na sua conta e neste navegador. ':''}<a href="../privacidade.html">Como seus dados são usados</a>.</p>`;
   main.innerHTML=h;
-  const b=main.querySelector('[data-entrar]');if(b)b.onclick=()=>{const e=document.getElementById('btnEntrar');e&&e.click();};}
+  const b=main.querySelector('[data-entrar]');if(b)b.onclick=()=>{const e=document.getElementById('btnEntrar');e&&e.click();};
+  const z=main.querySelector('#zerar');
+  z.addEventListener('click',async e=>{const t=e.target.closest('[data-zerar]');if(!t)return;const v=t.dataset.zerar;
+    if(v==='1'){z.innerHTML=`<p style="margin-top:0"><b>Você realmente quer apagar todo o seu progresso?</b></p><p class="sm">Isso não tem volta. Você vai começar todos os módulos do zero${u?', neste aparelho e na sua conta':''}.</p>
+      <div class="row"><button class="btn perigo" data-zerar="sim">Sim, apagar tudo</button><button class="btn" data-zerar="nao">Cancelar</button></div>`;z.querySelector('[data-zerar=nao]').focus();return;}
+    if(v==='nao'){iniciar();return;}
+    if(v==='sim'){z.querySelectorAll('button').forEach(x=>x.disabled=true);z.insertAdjacentHTML('beforeend','<p class="sm mut" style="margin-bottom:0">Apagando…</p>');
+      const erro=await apagarTudo(u);
+      if(erro){z.innerHTML=`<p style="margin-top:0"><b>Não deu certo apagar na sua conta.</b> ${esc(erro)}</p><p class="sm">Nada foi apagado. Confira a internet e tente de novo.</p><button class="btn" data-zerar="nao">Voltar</button>`;return;}
+      await iniciar();const zz=main.querySelector('#zerar');if(zz)zz.innerHTML='<p style="margin:0"><b>Pronto, seu progresso foi apagado.</b> Você pode começar de novo pela trilha 1 de qualquer módulo.</p>';}});}
+
+async function apagarTudo(u){
+  if(u&&NUVEM.sb){try{
+    let r=await NUVEM.sb.from('respostas').delete().eq('user_id',u.id);if(r.error)return r.error.message;
+    r=await NUVEM.sb.from('progresso').delete().eq('user_id',u.id);if(r.error)return r.error.message;}catch(e){return e.message||String(e);}}
+  try{for(let n=1;n<=4;n++)localStorage.removeItem('atc-m'+n+'-v1');['atc-onde','atc-fila'].forEach(k=>localStorage.removeItem(k));}catch(e){}
+  return null;}
 
 /* espera o login terminar de carregar e redesenha se a pessoa entrar ou sair */
 let ultimo=null;

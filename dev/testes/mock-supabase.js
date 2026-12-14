@@ -9,6 +9,7 @@ function isAdmin(){const s=sess();return !!(s&&db().admins.some(a=>a.email===s.u
 function q(table){const st={f:[],r:null,single:false,op:'select',rows:null};
   const exec=()=>{const d=db();d.reportes=d.reportes||[];const s=sess();if(table==='reportes'&&st.op==='insert'){st.rows.forEach(o=>d.reportes.push(Object.assign({id:d.reportes.length+1,criado_em:new Date().toISOString(),user_id:s?s.user.id:null,resolvido:false},o)));put(d);return {data:null,error:null};}
     if(!s)return {data:null,error:{message:'sem login'}};const uid=s.user.id;
+    if(st.op==='del'&&!isAdmin()){const m=r=>st.f.every(([k,v])=>r[k]==v);const n0=d[table].length;d[table]=d[table].filter(r=>!(m(r)&&(r.user_id===uid||r.id===uid)));put(d);return {data:null,error:null,count:n0-d[table].length};}
     if(st.op==='update'||st.op==='del'){if(!isAdmin())return {data:null,error:{message:'RLS'}};d[table]=d[table].flatMap(r=>st.f.every(([k,v])=>r[k]==v)?(st.op==='del'?[]:[Object.assign(r,st.rows)]):[r]);put(d);return {data:null,error:null};}
     if(st.op==='select'){let rows=(d[table]||[]).filter(r=>isAdmin()||r.user_id===uid||r.id===uid);
       st.f.forEach(([k,v])=>rows=rows.filter(r=>r[k]==v));if(st.r)rows=rows.slice(st.r[0],st.r[1]+1);
