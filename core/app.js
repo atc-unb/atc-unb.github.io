@@ -183,8 +183,24 @@ function nextStep(){
   if(weak[1]<.85)return {txt:`Treinar o ponto mais fraco: ${TR[weak[0]].titulo}`,act:'treinoT',t:weak[0]};
   return {txt:'Fazer um simulado completo',href:'#simulado'};}
 function ring(v){const r=80,c=2*Math.PI*r;return `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--bg3)" stroke-width="18"/><circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--p1)" stroke-width="18" stroke-linecap="round" stroke-dasharray="${c*v} ${c}" opacity="${v>0?1:0}" transform="rotate(-90 100 100)"/></svg><div class="ringtxt"><b>${pct(v)}%</b><span class="mut sm">domínio geral</span></div>`;}
-function helix(){if(MOD.n===2){let s='',d='';const C=['var(--p1)','var(--p2)','var(--p3)','var(--warn)'];for(let i=0;i<58;i++){const x=i*14.5+8,y=23+13*Math.sin(i*.38);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);s+=`<circle cx="${x}" cy="${y}" r="5" fill="${C[(i*7)%4]}" opacity=".8"/>`;}return `<svg class="helix" viewBox="0 0 840 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--mut)" stroke-width="2" opacity=".5"/>${s}</svg>`;}
-  let s='';for(let i=0;i<60;i++){const x=i*14+7,y1=23+16*Math.sin(i*.45),y2=23-16*Math.sin(i*.45);s+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${['#2e9e5b','#d9534f','#3b6fd8','#8e5bd8'][i%4]}" stroke-width="3" opacity=".55"/><circle cx="${x}" cy="${y1}" r="3.5" fill="var(--p1)"/><circle cx="${x}" cy="${y2}" r="3.5" fill="var(--p3)"/>`}return `<svg class="helix" viewBox="0 0 840 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;}
+/* arte do topo de cada módulo: algo que lembre o conteúdo dele */
+function helix(){const W=840,H=46,svg=c=>`<svg class="helix" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${c}</svg>`;
+  if(MOD.n===1){/* moléculas de água ligadas por ligações de hidrogênio, com um átomo de vez em quando */
+    let s='';for(let i=0;i<20;i++){const x=24+i*42,up=i%2===0,y=up?17:29,f=up?1:-1;
+      if(i%5===2){s+=`<ellipse cx="${x}" cy="23" rx="15" ry="6" fill="none" stroke="var(--p1)" stroke-width="1.2" opacity=".7"/><ellipse cx="${x}" cy="23" rx="15" ry="6" fill="none" stroke="var(--p3)" stroke-width="1.2" opacity=".7" transform="rotate(60 ${x} 23)"/><ellipse cx="${x}" cy="23" rx="15" ry="6" fill="none" stroke="var(--p2)" stroke-width="1.2" opacity=".7" transform="rotate(-60 ${x} 23)"/><circle cx="${x}" cy="23" r="3.5" fill="var(--warn)"/>`;continue;}
+      const h1x=x-9,h2x=x+9,hy=y+8*f;
+      s+=`<line x1="${x}" y1="${y}" x2="${h1x}" y2="${hy}" stroke="var(--mut)" stroke-width="2.5" opacity=".7"/><line x1="${x}" y1="${y}" x2="${h2x}" y2="${hy}" stroke="var(--mut)" stroke-width="2.5" opacity=".7"/><circle cx="${x}" cy="${y}" r="6.5" fill="#e0565b"/><circle cx="${h1x}" cy="${hy}" r="4" fill="#e9edf7" stroke="var(--mut)" stroke-width=".8"/><circle cx="${h2x}" cy="${hy}" r="4" fill="#e9edf7" stroke="var(--mut)" stroke-width=".8"/>`;
+      if(i%5!==1&&i%5!==4&&i<19)s+=`<line x1="${h2x+4}" y1="${hy}" x2="${x+42-6}" y2="${up?29:17}" stroke="var(--p1)" stroke-width="1.5" stroke-dasharray="2 3" opacity=".8"/>`;}
+    return svg(s);}
+  if(MOD.n===2){/* cadeia de aminoácidos: contas no colar, cada uma com sua cadeia lateral */
+    let s='',d='';const C=['#f08c2e','#8e5bd8','#2e9e5b','#3b6fd8','#d9534f'];for(let i=0;i<58;i++){const x=i*14.5+8,y=23+13*Math.sin(i*.38);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);s+=`<circle cx="${x}" cy="${y}" r="5" fill="${C[(i*7)%5]}" opacity=".85"/>`;}
+    return svg(`<path d="${d}" fill="none" stroke="var(--mut)" stroke-width="2" opacity=".5"/>${s}`);}
+  if(MOD.n===3){/* bicamada lipídica com proteínas e açúcares */
+    let s='';for(let i=0;i<60;i++){const x=i*14+7;if(i%12===5||i%12===6)continue;
+      s+=`<path d="M${x-2} 10 q2 5 0 11 M${x+2} 10 q-2 5 0 11 M${x-2} 36 q2 -5 0 -11 M${x+2} 36 q-2 -5 0 -11" stroke="#c9a46a" stroke-width="1.4" fill="none" opacity=".75"/><circle cx="${x}" cy="7" r="4.2" fill="#6f8fe8"/><circle cx="${x}" cy="39" r="4.2" fill="#6f8fe8"/>`;}
+    for(let k=0;k<5;k++){const x=12*14*k+5.5*14+7;s+=`<rect x="${x-12}" y="3" width="24" height="40" rx="11" fill="#3fbf7f" opacity=".85"/><polygon points="${[0,1,2,3,4,5].map(j=>((x+18)+5*Math.cos(j*Math.PI/3)).toFixed(1)+','+(8+5*Math.sin(j*Math.PI/3)).toFixed(1)).join(' ')}" fill="#f2c14e" stroke="#b9882a" stroke-width=".8"/>`;}
+    return svg(s);}
+  let s='';for(let i=0;i<60;i++){const x=i*14+7,y1=23+16*Math.sin(i*.45),y2=23-16*Math.sin(i*.45);s+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${['#2e9e5b','#d9534f','#3b6fd8','#8e5bd8'][i%4]}" stroke-width="3" opacity=".55"/><circle cx="${x}" cy="${y1}" r="3.5" fill="var(--p1)"/><circle cx="${x}" cy="${y2}" r="3.5" fill="var(--p3)"/>`}return svg(s);}
 function progTable(){
   return `<div class="tw"><table class="ptab"><thead><tr><th>Trilha</th><th class="hide">Lição</th><th>Domínio</th><th class="n hide">Acertos</th><th class="n hide">Revisar</th><th></th></tr></thead><tbody>${TRILHAS.map(t=>{
    const m=mastery(t.id),lv=LV(m),s=topicStats(t.id),L=ST.lic[t.id]||{};const steps=t.cards.length;
@@ -204,8 +220,8 @@ function vHome(){
    <h1>${esc(MOD.titulo)}</h1>
    <p class="lead">${examInfo()}. Aprenda passo a passo e treine com as afirmações reais das provas antigas.</p>
    <div class="row">${comecou?b15('pri')+bNx(''):bNx('pri')+b15('')}</div>${metaHTML()}</div>
-   ${comecou?`<div class="ringbox">${ring(o)}</div>`:''}</section>
-  ${comecou?`<div class="stats"><div class="stat"><b>${done}/${TRILHAS.length}</b><span>trilhas concluídas</span></div><div class="stat"><b>${seen}</b><span>questões já respondidas</span></div><div class="stat"><b>${due}</b><span>para revisar agora</span></div><div class="stat"><b>${ST.days||0} ${ST.days===1?'dia':'dias'}</b><span>seguidos · recorde ${ST.best} acertos</span></div></div>`:`<div class="card comoest"><h2 class="csub" style="margin-top:0">Como estudar aqui</h2><ol><li><b>Estude a trilha 1.</b> Cada passo explica uma ideia e termina com uma pergunta fácil.</li><li><b>Treine.</b> Depois de cada trilha, faça as questões dela, que vêm das provas antigas.</li><li><b>Revise.</b> O que você errar volta nos dias seguintes até ficar na cabeça.</li></ol></div>`}
+   <div class="ringbox">${ring(o)}</div></section>
+  <div class="stats"><div class="stat"><b>${done}/${TRILHAS.length}</b><span>trilhas concluídas</span></div><div class="stat"><b>${seen}</b><span>questões já respondidas</span></div><div class="stat"><b>${due}</b><span>para revisar agora</span></div><div class="stat"><b>${ST.days||0} ${ST.days===1?'dia':'dias'}</b><span>seguidos · recorde ${ST.best} acertos</span></div></div>${comecou?'':`<div class="card comoest"><h2 class="csub" style="margin-top:0">Como estudar aqui</h2><ol><li><b>Estude a trilha 1.</b> Cada passo explica uma ideia e termina com uma pergunta fácil.</li><li><b>Treine.</b> Depois de cada trilha, faça as questões dela, que vêm das provas antigas.</li><li><b>Revise.</b> O que você errar volta nos dias seguintes até ficar na cabeça.</li></ol></div>`}
   <h2>Mapa de progresso</h2><p class="mut sm">A barra de cada trilha enche quando você acerta as questões dela em dias diferentes. Se errar, a questão volta mais cedo para você revisar.</p>
   ${progTable()}
   ${due?`<p><button class="btn g" data-act="revisar">Revisar as ${due} questões vencidas</button></p>`:''}

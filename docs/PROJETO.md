@@ -133,6 +133,8 @@ O Gabriel recusou uma primeira proposta de redesign e, entre três alternativas 
 - Perfil: cartões dos módulos sem a faixa colorida grossa à esquerda (a cor do módulo fica numa linha fina no topo). O calendário de "Dias de estudo" ocupa a largura do cartão no celular; no computador fica ao lado do texto (.diasbox).
 - Menu da conta (.cmenu): fundo opaco, largura até 320 px e botões do mesmo tamanho, centralizados e sem quebrar linha.
 - Perfil > "Começar do zero" (14/12/2026): botão "Apagar meu progresso": o aluno escolhe os módulos (um, alguns ou todos) e depois confirma, na própria página. Apaga, só desses módulos, as respostas e o progresso do aluno no Supabase (as regras já deixam cada um apagar o que é seu) e as chaves atc-mN-v1 desses módulos (mais atc-onde e a fila atc-fila, quando são deles) no navegador. O cadastro (perfis) fica. Já o "Apagar os dados do semestre" do painel (função limpar_semestre) apaga respostas, progresso e cadastros de TODOS os alunos; o que está salvo no navegador de cada um não é apagado.
+- Arte do topo de cada módulo (helix() no core/app.js), uma por conteúdo: M1 moléculas de água com ligações de hidrogênio e átomos; M2 cadeia de aminoácidos; M3 bicamada lipídica com proteínas e açúcares; M4 dupla hélice.
+- Início do módulo: o anel "domínio geral" e os números aparecem sempre, mesmo para quem ainda não começou; "Como estudar aqui" aparece embaixo deles enquanto o aluno não começou.
 - Fim da trilha: três caminhos, "Treinar esta trilha", "Rever a trilha do começo" (ACT.rever) e "Próxima". No mapa de progresso, trilha concluída tem o botão ↺ (rever) ao lado de "Treinar".
 - Flashcard gira ao virar (animação vira).
 - Acessibilidade: ficaram alto contraste, texto ampliado e foco reforçado. "Fonte de leitura facilitada" e "Reduzir movimento" foram retiradas a pedido do Gabriel; quem tinha ligado perde a opção sozinho (menu.js apaga as chaves). Quem tem "reduzir movimento" ligado no aparelho continua sem animações (prefers-reduced-motion).
@@ -156,7 +158,7 @@ Feita com o plugin ux-ui-audit (sondas de contraste, toque, títulos e heurísti
 - Cores do ranking "O que mais cai" vêm das variáveis --heat1 e --heat2 do style.css (contraste de pelo menos 4,5:1 nos dois temas). Não usar cor fixa em texto.
 - A página de uma trilha tem h1 (o título da trilha, com cara de etiqueta, classe lh1). Subtítulos dentro de cartão usam h2.csub, nunca h3 solto.
 - Dentro das trilhas, o tutor só aparece quando a pergunta casa com um conceito específico (rx do tutor.js). Sem casamento, a explicação do próprio passo basta.
-- Quem ainda não começou (nenhuma trilha concluída e menos de 10 respostas) vê "Como estudar aqui" no lugar dos números zerados e do anel de domínio.
+- Quem ainda não começou (nenhuma trilha concluída e menos de 10 respostas) vê "Como estudar aqui" abaixo dos números e do anel de domínio (desde 14/12/2026 o anel aparece sempre, a pedido do Gabriel).
 - O botão de sessão curta se chama "Treinar 15 minutos" (estudar = trilha; treinar = questões).
 - O resumo da véspera ganhou um sumário com atalhos para cada parte.
 - Todas as páginas têm ícone, apple-touch-icon, manifest e theme-color.
