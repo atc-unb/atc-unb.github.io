@@ -192,7 +192,7 @@ function progTable(){
    return `<tr><td><span class="dot" style="background:${tcol(t.id)}"></span>${esc(t.titulo)}</td><td class="hide sm">${lic}</td>
     <td><div class="bar"><i style="width:${pct(m)}%;background:${lv[1]}"></i></div><span class="lvl" style="color:${lv[1]}">${lv[0]} · ${pct(m)}%</span></td>
     <td class="n hide sm">${s.seen?pct(s.acc)+'%':'–'}<div class="xs mut">${s.seen}/${s.n} vistas</div></td><td class="n sm hide">${s.due||'–'}</td>
-    <td class="n"><a class="btn sm pbtn" href="${L.done?'#treino':'#licao-'+t.id}" ${L.done?`data-act="treinoT" data-t="${t.id}"`:''}>${L.done?'Treinar':'Estudar'}</a></td></tr>`;}).join('')}</tbody></table></div>`;}
+    <td class="n"><span class="pacts">${L.done?`<a class="btn sm pbtn prever" href="#licao-${t.id}" aria-label="Rever a trilha ${esc(t.titulo)}" title="Rever a trilha">↺</a>`:''}<a class="btn sm pbtn" href="${L.done?'#treino':'#licao-'+t.id}" ${L.done?`data-act="treinoT" data-t="${t.id}"`:''}>${L.done?'Treinar':'Estudar'}</a></span></td></tr>`;}).join('')}</tbody></table></div>`;}
 function vHome(){
   const o=overall(),nx=nextStep(),done=TRILHAS.filter(t=>ST.lic[t.id]&&ST.lic[t.id].done).length;
   const seen=Object.keys(ST.q).length,due=ITEMS.filter(i=>{const s=qs(i.id);return s.s&&s.d<=NOW()&&s.b<5}).length;
@@ -230,7 +230,7 @@ function vTrilhas(){
   <p class="xs mut">A porcentagem é a parte das questões das provas antigas que caiu em cada trilha. "6/6 provas" quer dizer que o assunto apareceu em todas. Use para decidir onde gastar o tempo que sobra, sem pular nenhuma trilha.</p></details>
   ${PARTES.map(p=>`<h2 style="color:${PCOL[p.n]}">Parte ${p.n} · ${p.nome}</h2><div class="tgrid">${TRILHAS.filter(t=>t.parte===p.n).map(t=>{const L=ST.lic[t.id]||{},m=mastery(t.id),lv=LV(m);
    return `<a class="tcard" href="#licao-${t.id}" style="--pc:${PCOL[p.n]}"><span class="xs mut">Trilha ${t.id.slice(1)} · ${t.cards.length} passos · ~${t.min} min</span><b>${esc(t.titulo)}</b><span class="mut">${esc(t.sub)}</span>${freqChip(t.id)}
-   <div class="bar"><i style="width:${pct(m)}%;background:${lv[1]}"></i></div><div class="foot"><span>${L.done?'Concluída':L.step?'Parou no passo '+(L.step+1):'Começar'}</span><span style="color:${lv[1]}">${lv[0]}</span></div></a>`}).join('')}</div>`).join('')}`;}
+   <div class="bar"><i style="width:${pct(m)}%;background:${lv[1]}"></i></div><div class="foot"><span>${L.done?'Concluída · toque para rever':L.step?'Parou no passo '+(L.step+1):'Começar'}</span><span style="color:${lv[1]}">${lv[0]}</span></div></a>`}).join('')}</div>`).join('')}`;}
 
 function cardHTML(c,tr){
   const kinds={dia:'NO DIA A DIA',pega:'PEGADINHA DO PROFESSOR',prof:'COMO CAIU NA PROVA'};
@@ -275,7 +275,7 @@ function lessonDone(){
   const nx=TRILHAS[TRILHAS.indexOf(tr)+1];document.body.classList.remove('foco');
   main.innerHTML=`<div class="qwrap fim" style="text-align:center"><div class="endbig" style="color:${PCOL[tr.parte]}">✓</div><h1>Trilha concluída</h1><p class="lead mut">${esc(tr.titulo)}${first?' · +50 XP':''}</p>
   <p>Agora fixe com recuperação ativa: 10 questões só desta trilha, incluindo as da prova.</p>
-  <div class="row" style="justify-content:center"><button class="btn pri big" data-act="treinoT" data-t="${tr.id}">Treinar esta trilha</button>${nx?`<a class="btn big" href="#licao-${nx.id}">Próxima: ${esc(nx.titulo)}</a>`:'<a class="btn big" href="#simulado">Ir para o simulado</a>'}</div></div>`;
+  <div class="fimops"><button class="btn pri big" data-act="treinoT" data-t="${tr.id}">Treinar esta trilha</button><button class="btn big" data-act="rever" data-t="${tr.id}">↺ Rever a trilha do começo</button>${nx?`<a class="btn big" href="#licao-${nx.id}">Próxima: ${esc(nx.titulo)} →</a>`:'<a class="btn big" href="#simulado">Ir para o simulado →</a>'}</div></div>`;
   LS=null;}
 
 /* ================= Renderização de questões ================= */
@@ -605,6 +605,7 @@ function vVespera(){main.innerHTML=window.VESPERA?VESPERA():'<h1>Resumo</h1><p c
 
 /* ================= Ações ================= */
 const ACT={
+ rever(b){document.body.classList.add('foco');vLicao(b.dataset.t);window.scrollTo(0,0);},
  lprev(){if(LS.step>0){LS.step--;drawLicao();}},
  lnext(){const n=TR[LS.id].cards.length;if(LS.step<n-1){LS.step++;drawLicao();window.scrollTo(0,0);}else lessonDone();},
  treinoT(b){const t=b.dataset.t;startSession(pick([t],['vf','fix','mc','mol','open'],10),{title:'Treino: '+TR[t].titulo,again:()=>ACT.treinoT(b)});},

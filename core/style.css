@@ -628,9 +628,9 @@ html.a11y-contraste .top,html.a11y-contraste .amenu,html.a11y-contraste .cmenu{b
 .zoomin.zsvg .molrow figcaption{font-size:15px}
 @media(min-width:900px){.zoomin.zsvg .molrow{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:1000px}}
 .zoom{background:color-mix(in srgb,var(--bg) 94%,#000)}
-/* trilha ocupa a altura da tela: o cartão cresce e os botões ficam no pé */
+/* trilha ocupa a altura da tela: o cartão fica do tamanho do conteúdo, o degradê do fundo aparece e os botões ficam no pé */
 .licao{display:flex;flex-direction:column;min-height:calc(100dvh - 140px)}
-.licao .lcard{flex:1 0 auto}
+.licao .lcard{flex:0 0 auto}
 .licao .lnav{margin-top:auto;padding-top:16px}
 @media(max-width:760px){body.foco .licao{min-height:calc(100dvh - 36px)}}
 /* ampliar: primeiro a figura inteira cabendo na tela; "Ampliar" dobra o tamanho para arrastar */
@@ -644,3 +644,15 @@ html.a11y-contraste .top,html.a11y-contraste .amenu,html.a11y-contraste .cmenu{b
 .zoomin:not(.cabe).zsvg{max-height:calc(100dvh - 170px)}
 .zoomin:not(.cabe) .molrow{grid-template-columns:1fr;width:max(160%,620px);max-width:none}
 .zoombt{justify-content:center}
+/* cartão da trilha com o degradê do site em vez de cor chapada */
+.lcard.k-t,.lcard.k-tab,.lcard.k-fig,.lcard.k-img,.lcard.k-q{background:linear-gradient(165deg,color-mix(in srgb,var(--mod,#6a2c91) 16%,var(--bg2)) 0%,var(--bg2) 45%,color-mix(in srgb,#7d9bff 8%,var(--bg2)) 100%)}
+:root[data-theme=light] .lcard.k-t,:root[data-theme=light] .lcard.k-tab,:root[data-theme=light] .lcard.k-fig,:root[data-theme=light] .lcard.k-img,:root[data-theme=light] .lcard.k-q{background:linear-gradient(165deg,color-mix(in srgb,var(--mod,#6a2c91) 7%,var(--bg2)) 0%,var(--bg2) 45%,color-mix(in srgb,#2350d6 4%,var(--bg2)) 100%)}
+.zoom{background:radial-gradient(900px 600px at 50% -10%,color-mix(in srgb,var(--mod,#6a2c91) 30%,transparent),transparent 70%),radial-gradient(700px 500px at 100% 90%,rgba(125,155,255,.12),transparent 70%),color-mix(in srgb,var(--bg) 94%,#000)}
+:root[data-theme=light] .zoom{background:radial-gradient(900px 600px at 50% -10%,color-mix(in srgb,var(--mod,#6a2c91) 12%,transparent),transparent 70%),var(--bg)}
+:root[data-theme=light] .zoomdica{color:var(--ink)}
+.zoomin.zsvg{background:linear-gradient(165deg,color-mix(in srgb,var(--mod,#6a2c91) 12%,var(--bg2)),var(--bg2) 50%)}
+.zoomin img{border-radius:12px}
+/* fim da trilha: três caminhos */
+.fimops{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:18px auto 0}
+.pacts{display:inline-flex;gap:6px;justify-content:flex-end}
+.prever{padding:6px 0;width:40px;font-size:18px}
