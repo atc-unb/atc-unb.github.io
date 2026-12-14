@@ -117,9 +117,9 @@ function desenhar(u,perfil,resp,mods,erroNuvem){
       const l=n===0?'':n<10?'l1':n<30?'l2':'l3';
       cel+=`<i class="${l}${k===dk(hoje)?' hoje':''}" title="${d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}: ${n} ${n===1?'resposta':'respostas'}"></i>`;}
     const dias=Object.keys(porDia).length;const ult=resp.length?resp.map(r=>r.criado_em).sort().pop():null;
-    h+=`<div class="card"><div class="heatlbl"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div><div class="heat">${cel}</div>
-      <p class="sm" style="margin-bottom:0">Últimas 5 semanas. ${dias} ${dias===1?'dia':'dias'} com estudo e ${resp.length} ${resp.length===1?'resposta':'respostas'} salvas na conta${ult?`. Última vez: ${new Date(ult).toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}`:''}.</p>
-      <p class="xs mut" style="margin-bottom:0">Quanto mais forte a cor, mais questões você respondeu no dia. No computador, passe o mouse sobre um dia para ver o número.</p></div>`;}
+    h+=`<div class="card diasbox"><div class="heatwrap"><div class="heatlbl"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div><div class="heat">${cel}</div></div><div class="diastx">
+      <p class="sm" style="margin-top:0">Últimas 5 semanas. ${dias} ${dias===1?'dia':'dias'} com estudo e ${resp.length} ${resp.length===1?'resposta':'respostas'} salvas na conta${ult?`. Última vez: ${new Date(ult).toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}`:''}.</p>
+      <p class="xs mut" style="margin-bottom:0">Quanto mais forte a cor, mais questões você respondeu no dia. No computador, passe o mouse sobre um dia para ver o número.</p></div></div>`;}
   else h+=`<p class="mut sm">${u?'Não foi possível carregar o histórico agora.':'Com login, aparece aqui um calendário com os dias em que você estudou.'}</p>`;
 
   h+=`<p class="pgfoot">${u?'Esses números juntam o que está salvo na sua conta e neste navegador. ':''}<a href="../privacidade.html">Como seus dados são usados</a>.</p>`;

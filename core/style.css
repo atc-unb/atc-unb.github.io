@@ -656,3 +656,13 @@ html.a11y-contraste .top,html.a11y-contraste .amenu,html.a11y-contraste .cmenu{b
 .fimops{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:18px auto 0}
 .pacts{display:inline-flex;gap:6px;justify-content:flex-end}
 .prever{padding:6px 0;width:40px;font-size:18px}
+/* perfil: sem faixa colorida sobrando e calendário ocupando a largura */
+.pmod{border-left-width:1px;border-color:var(--gline);background:var(--glass);box-shadow:var(--sh),inset 0 4px 0 var(--mc);border-radius:20px}
+.pmod.off{box-shadow:none}
+.phead .big{background:var(--grad);color:var(--ongrad);border:0;box-shadow:0 0 22px light-dark(rgba(109,40,217,.3),rgba(185,140,255,.45))}
+.diasbox{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.heatwrap{width:100%}
+.heat,.heatlbl{max-width:none;width:100%;gap:6px}
+.heat i{border-radius:8px;background:var(--glass2);box-shadow:inset 0 0 0 1px var(--gline)}
+.heat i.l1,.heat i.l2,.heat i.l3{box-shadow:0 0 10px color-mix(in srgb,var(--p2) 40%,transparent)}
+@media(min-width:700px){.diasbox{grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:center;gap:24px}}
