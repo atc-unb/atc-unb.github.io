@@ -12,18 +12,18 @@ Site de estudo da monitoria de "Do Átomo à Célula" (UnB Ceilândia, prof. Lu�
 - Login com Google pelo Supabase (projeto lmnkducdizmefwgmkhyz). Tabelas: admins, perfis, progresso, respostas, reportes. As regras de acesso (RLS) estão em supabase/schema.sql e supabase/reportes.sql, já aplicadas.
 - Chaves: o config.js só pode ter a chave publicável do Supabase. Nunca colocar chave secret, service_role ou o segredo do OAuth do Google em arquivo do site nem no chat. Quem digita senha e segredo é o Gabriel.
 
-## Situação em 09/12/2026 (atualizada)
+## Situação em 14/12/2026 (atualizada)
 
 | Módulo | Prova | Situação |
 |---|---|---|
 | 1 Química da vida | P1 | publicado em 09/12/2026: 11 trilhas, 132 V/F das provas 2022.1 a 2025.1 e da atividade de treino, tutor, véspera, 21 figuras dos slides 01 a 04 e laboratório (modulo-1/lab.js) |
 | 2 Proteínas e enzimas | P2 | publicado; trilhas 1 e 2 no ar no estilo novo; trilhas 1 a 11 no estilo novo, publicadas em 09/12/2026 |
-| 3 Carboidratos, lipídeos e membranas | P3 | falta material |
+| 3 Carboidratos, lipídeos e membranas | P3 | publicado em 14/12/2026: 12 trilhas no estilo novo (carboidratos t1 a t5, lipídeos t6 a t9, membranas e transporte t10 a t12), 180 V/F das provas 2022.1, 2022.2, 2023.2, 2024.1 e 2025.2 e dos slides, 20 de completar, 27 de múltipla escolha, 17 abertas, 36 cartões, tutor, véspera, 14 figuras dos slides do professor e 20 ilustrações próprias (modulo-3/figuras.js). Aguardando o feedback geral do Gabriel |
 | 4 Ácidos nucleicos e célula | P4 | publicado; as 12 trilhas no estilo novo, publicadas em 09/12/2026; 12 figuras do slide de ácidos nucleicos. As figuras do Alberts ficaram fora do site público (direitos da editora). No lugar delas entraram 11 ilustrações próprias em modulo-4/figuras2.js (célula com organelas numeradas, RE rugoso e liso, proteassomo, vesícula, exocitose e endocitose, lisossomo, cadeia transportadora, microtúbulo e motores, actina T e D, filamento intermediário, desmossomo) |
 
 Pendências:
 
-1. Módulo 3 quando o Gabriel mandar provas antigas, slides e listas.
+1. Módulo 3: ajustar as trilhas conforme o feedback geral do Gabriel (prints em /mnt/project-files/modulo-3-prints/).
 2. Módulo 1: os slides recebidos vão até interações intermoleculares (aulas 01 a 04). Ácidos e bases, pH, pKa, tampões e oxirredução (trilhas 7 a 10) foram montados só com ilustrações próprias e com as provas; se chegarem os slides dessas aulas, recortar as figuras do professor e conferir as definições.
 3. Módulo 1: as provas não têm gabarito. As respostas foram resolvidas a partir dos slides; um item ambíguo da P1 2022.1 ("A trigonelina é um íon", zwitterion) ficou fora do banco.
 4. Preencher dataProva em cada modulo-N/modulo.js quando sair o cronograma de 2027.1.
@@ -88,7 +88,18 @@ Se mudar a lista de arquivos de um módulo, atualizar a lista BASE e a VERSAO do
 
 ## Como testar
 
-Os testes estão em dev/testes/. Eles usam Playwright com o Chrome e um servidor local na raiz do site (python3 -m http.server 8765). O mock-supabase.js imita o banco para testar login, painel e avisos de erro sem tocar no Supabase de verdade. O m2.js percorre todas as trilhas, abas, treino e simulado do Módulo 2. Os caminhos do Playwright e do Chrome no começo dos arquivos são os do ambiente do Claude; ajustar se mudar.
+Os testes estão em dev/testes/. Eles usam Playwright com o Chrome e um servidor local na raiz do site (python3 -m http.server 8765). O mock-supabase.js imita o banco para testar login, painel e avisos de erro sem tocar no Supabase de verdade. O m2.js percorre todas as trilhas, abas, treino e simulado do Módulo 2; o m3.js faz o mesmo no Módulo 3. Os caminhos do Playwright e do Chrome no começo dos arquivos são os do ambiente do Claude; ajustar se mudar.
+
+## Material de origem do Módulo 3
+
+Slides Carboidratos (37 p.), Lipídeos (52 p.), Biomembranas (53 p.) e História da D-Glicose; provas P3 2022.1 (açúcares, lipídeos e transporte), 2022.2 (cevada e cerveja), 2023.1 (sistema ABO, só questões abertas e de desenho), 2023.2 (câncer), 2024.1 (sêmen humano) e 2025.2 (pão com manteiga). Ficam com o Gabriel em C:\Users\gabri\Downloads\mod3. Não há lista de exercícios do Módulo 3. Figuras do Alberts e do Lehninger nos slides ficaram fora; no lugar, ilustrações próprias (Haworth, Fischer, maltose, colar de glicose para amido e celulose, mosaico fluido, FRAP, permeabilidade, canal e transportador, bomba Na⁺/K⁺, enterócito, gradiente eletroquímico e outras).
+
+Convenções do professor seguidas: carbono anomérico é o C1 nas aldoses e o C2 nas cetoses; açúcar redutor tem carbono anomérico livre; epímeros diferem em um carbono quiral que não é o último; oligossacarídeo de 2 a 20 unidades, polissacarídeo acima de 20; TAG rende cerca de 9 kcal/g contra 4 de carboidrato; proteína presa por âncora de GPI conta como periférica (sai com fosfolipase, sem detergente). As figuras do Módulo 3 usam a classe svg.fg.g3 (textos sm e xs maiores, em core/style.css).
+
+## Gabaritos que podem gerar discussão (Módulo 3)
+
+- Ficaram fora do banco: 2023.2 "Esta âncora de GPI possui dois radicais acil graxos, um poli-insaturado e outro saturado" (a figura da prova mostra três cadeias) e 2024.1 "flip-flop ... catalisado por enzimas denominadas flopases" (a resposta esperada pode ser escramblase).
+- CD55 presa por GPI tratada como periférica, pela definição do professor.
 
 ## Material de origem do Módulo 2
 

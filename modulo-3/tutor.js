@@ -1,0 +1,137 @@
+/* Tutor: cada conceito explica o ponto em linguagem simples, mostra como o professor cobra e aponta o passo da trilha.
+   rx: palavras que ligam uma questão ao conceito. s: índice do passo na trilha (achado pelo texto do passo).
+   def: conceito padrão da trilha. A ordem importa: dentro de uma trilha vale o primeiro rx que casar. */
+(function(){
+const P=(t,txt)=>{const tr=TRILHAS.find(x=>x.id===t);if(!tr)return 0;const i=tr.cards.findIndex(c=>c.f===txt||(c.h||'').includes(txt)||(c.w||'').includes(txt)||(c.b||'').includes(txt));return i<0?0:i;};
+window.CONCEITOS = [
+/* ---------- t1 ---------- */
+{id:"tam",t:"t1",s:P("t1","Peças, correntes curtas"),titulo:"Mono, oligo e polissacarídeo",rx:"oligossac|polissac|monossac|unidades|(CH₂O)",
+ txt:"Monossacarídeo é uma peça (glicose). Oligossacarídeo tem de 2 a 20 peças (maltose, sacarose). Polissacarídeo tem mais de 20 (amido, glicogênio). E nem todo carboidrato segue a fórmula (CH₂O)ₙ.",
+ arm:"Ele troca os limites (\"12 unidades é polissacarídeo\") ou diz que todos seguem (CH₂O)ₙ."},
+{id:"aldcet",t:"t1",s:P("t1","Aldose e cetose"),def:true,titulo:"Aldose e cetose",rx:"aldo|ceto|hexose|pentose|cetona|aldeído|carbonila",
+ txt:"Carboidrato é uma corrente com muitos OH e uma carbonila (C=O). Carbonila na ponta (C1) é aldeído: aldose (glicose). No meio (C2) é cetona: cetose (frutose). Depois conte os carbonos: 5 é pentose, 6 é hexose. Glicose é aldo-hexose; frutose, ceto-hexose.",
+ arm:"Ele chama a frutose de cetopentose ou pede para marcar o tipo de açúcar numa estrutura numerada."},
+/* ---------- t2 ---------- */
+{id:"epi",t:"t2",s:P("t2","Epímeros"),titulo:"Epímeros",rx:"epímer",
+ txt:"Epímeros diferem no lado de um único OH, num centro quiral que não é o último. Manose é epímera da glicose no C2; galactose, no C4. Aldose e cetose (glicose e frutose) não são epímeras, e manose e galactose também não (diferem em dois carbonos).",
+ arm:"\"A e B são epímeras no carbono 2\" com A = glicose e B = frutose: falso."},
+{id:"enan",t:"t2",s:P("t2","Enantiômeros"),titulo:"Enantiômeros",rx:"enantiôm|espelho",
+ txt:"Enantiômero é o reflexo no espelho. Em Fischer, troque de lado todos os OH dos centros quirais. O nome muda de D para L. Trocar só um OH dá outro açúcar, não o enantiômero.",
+ arm:"Ele pede para desenhar o enantiômero da glicose ou da fucose, com o nome (L-...)."},
+{id:"dl",t:"t2",s:P("t2","D e L"),def:true,titulo:"D e L",rx:"tipo L|tipo D|isômera|quiral|Fischer",
+ txt:"Olhe o último centro quiral em Fischer (C5 na glicose e na frutose). OH à direita: D. OH à esquerda: L. Com n centros quirais há 2ⁿ estereoisômeros.",
+ arm:"Ele desenha um açúcar D e afirma que é \"isômero do tipo L\"."},
+/* ---------- t3 ---------- */
+{id:"anom",t:"t3",s:P("t3","Carbono anomérico"),titulo:"Carbono anomérico",rx:"anomér|carbono 1|carbono 5|hemiacetal|hemicetal",
+ txt:"O carbono anomérico é o que tinha a carbonila: C1 na glicose, C2 na frutose. No anel ele fica ligado a dois oxigênios. Não confunda com o carbono que cedeu o oxigênio (C5).",
+ arm:"\"O carbono 1 da frutofuranose é anomérico\" e \"o carbono 5 da glicopiranose é anomérico\": os dois falsos."},
+{id:"mutar",t:"t3",s:P("t3","Mutarrotação"),titulo:"Mutarrotação e forma cíclica",rx:"mutarrota|linear|cíclic|aquoso",
+ txt:"Na água predomina o anel. O anel abre e fecha, e o OH do carbono anomérico cai para cima (β) ou para baixo (α): é a mutarrotação, que só acontece com carbono anomérico livre.",
+ arm:"\"A glicose no suco duodenal fica predominantemente linear\": falso."},
+{id:"ciclo",t:"t3",s:P("t3","Quem se liga com quem"),def:true,titulo:"Ciclização",rx:"cicliza|anel|piranose|furanose|α|β|alfa|beta",
+ txt:"Na glicose, o OH do C5 se liga ao C1 e fecha um anel de 6 átomos (piranose). Na frutose, o OH do C5 se liga ao C2 e fecha um anel de 5 (furanose). No açúcar D, α tem o OH anomérico para baixo e β para cima.",
+ arm:"Ele mostra uma ciclização e pergunta de qual açúcar linear o anel veio."},
+/* ---------- t4 ---------- */
+{id:"redu",t:"t4",s:P("t4","Extremidade redutora"),titulo:"Açúcar redutor",rx:"redutor",
+ txt:"Redutor = carbono anomérico livre. Se o anel pode abrir, aparece o aldeído, que doa elétrons. Maltose e lactose são redutoras; sacarose não. Carga negativa não tem nada a ver.",
+ arm:"\"É redutor, pois tem carga negativa\": falso. E sempre pede o porquê."},
+{id:"glic",t:"t4",s:P("t4","Ligação O-glicosídica"),def:true,titulo:"Ligação glicosídica",rx:"glicosídic|α1→|β1→|maltose|lactose|sacarose|dissacar",
+ txt:"A ligação O-glicosídica prende o carbono anomérico de um açúcar ao OH de outro, saindo água. O nome diz α ou β (posição do OH anomérico), o carbono de um e o carbono do outro: α1→4 é o C1 em α ligado ao C4.",
+ arm:"Ele pede para desenhar um dissacarídeo com a ligação dada ou para nomear as ligações de um oligossacarídeo."},
+/* ---------- t5 ---------- */
+{id:"cel",t:"t5",s:P("t5","Celulose"),titulo:"Celulose e quitina",rx:"celulose|quitina|β1→4",
+ txt:"Celulose: glicoses em β1→4, fios retos presos por ligações de hidrogênio; nós não digerimos. Quitina: N-acetilglicosamina em β1→4, exoesqueleto e fungos.",
+ arm:"Ele pergunta em que polissacarídeo está a N-acetilglicosamina (quitina)."},
+{id:"glicog",t:"t5",s:P("t5","Glicogênio"),def:true,titulo:"Amido e glicogênio",rx:"glicogên|amido|amilo|ramific|α1→6|reserva",
+ txt:"Amido (plantas) = amilose (α1→4) + amilopectina (α1→4 com ramos α1→6). Glicogênio (fígado e músculo) é como a amilopectina, mais ramificado. Uma ponta redutora, muitas não redutoras.",
+ arm:"Ele pede a reserva dos animais com a estrutura, ou as extremidades redutora e não redutoras numa figura."},
+/* ---------- t6 ---------- */
+{id:"omega",t:"t6",s:P("t6","O ômega conta"),titulo:"Ômega e delta",rx:"ω|ômega|Δ|delta",
+ txt:"Delta conta da carboxila: 18:2(Δ⁹,¹²). Ômega conta do CH₃ e dá a primeira dupla. Atalho: ω = número de carbonos − última posição Δ. Linolênico 18 − 15 = ω-3; linoleico 18 − 12 = ω-6; oleico 18 − 9 = ω-9.",
+ arm:"Ele lista ácidos graxos e afirma que há ω-9 onde não há, ou que falta ω-3."},
+{id:"essen",t:"t6",s:P("t6","Essenciais"),titulo:"Ácidos graxos essenciais",rx:"essenci",
+ txt:"Essenciais são os ω-3 e ω-6: o corpo não põe duplas perto do metil. Saturados e o oleico (ω-9) são fabricados pelo corpo. Ser monoinsaturado não torna essencial.",
+ arm:"\"O oleoil é essencial, pois é monoinsaturado\"; \"palmítico e esteárico são essenciais\": falsos."},
+{id:"fusao",t:"t6",s:P("t6","As duas regras"),titulo:"Ponto de fusão",rx:"fusão|sólid|líquid",
+ txt:"Cadeia mais longa: ponto de fusão maior. Mais duplas cis: ponto de fusão menor, porque as dobras atrapalham o encaixe. Esteárico (18:0) 70 °C, oleico 13 °C, linolênico −11 °C.",
+ arm:"\"O oleico funde a temperatura maior que o esteárico\": falso."},
+{id:"satur",t:"t6",s:P("t6","Saturado e insaturado"),def:true,titulo:"Saturado e insaturado",rx:"saturad|insaturad|mono|poli|cis|trans|palmít|esteár|oleic|mirís",
+ txt:"Saturado: só ligações simples C–C (palmítico 16:0, esteárico 18:0, mirístico 14:0). Monoinsaturado: uma dupla (oleico). Poli-insaturado: duas ou mais (linoleico, linolênico). Duplas naturais são cis.",
+ arm:"Ele chama o esteárico de monoinsaturado ou o mirístico de poli-insaturado."},
+/* ---------- t7 ---------- */
+{id:"tagloc",t:"t7",s:P("t7","Onde a gordura fica"),titulo:"Onde fica o triacilglicerídeo",rx:"bicamada|adipó|adipos|estrutural|óleos e manteigas",
+ txt:"Triacilglicerídeos ficam em gotículas dentro dos adipócitos (tecido adiposo). A membrana é feita de fosfolipídeos, esfingolipídeos e colesterol. Óleos e manteigas são triacilglicerídeos, não ácidos graxos livres.",
+ arm:"\"Triacilglicerídeos são armazenados na bicamada\" e \"a bicamada é composta por triacilglicerídeos\": falsos."},
+{id:"tag",t:"t7",s:P("t7","A molécula da gordura"),def:true,titulo:"Triacilglicerídeo",rx:"triacil|glicerol|éster|lipase|hidrólise|reserva|kcal|emulsifica",
+ txt:"Triacilglicerídeo = glicerol + 3 ácidos graxos por 3 ligações éster. É todo hidrofóbico, anidro e rende 9 kcal/g: a reserva de longo prazo. A lipase hidrolisa os ésteres e libera ácidos graxos e glicerol.",
+ arm:"Ele pede para desenhar um triacilglicerídeo com três radicais dados."},
+/* ---------- t8 ---------- */
+{id:"esfingo",t:"t8",s:P("t8","Esfingolipídeos"),titulo:"Esfingolipídeos",rx:"esfing|ceramida|amida|antígeno|trans",
+ txt:"Esfingolipídeo usa esfingosina no lugar do glicerol. O ácido graxo entra por amida (ceramida) e a cabeça varia: fosfocolina na esfingomielina, açúcares nos glicolipídeos (como os antígenos ABO). Só um acil graxo; a outra cauda é da esfingosina, com dupla trans.",
+ arm:"Ele compara esfingomielina e fosfatidilcolina: quem tem amida, quem tem esfingosina, quantos acil graxos."},
+{id:"semino",t:"t8",s:P("t8","seminolipídeo"),titulo:"Seminolipídeo",rx:"seminolip",
+ txt:"Glicerol com um acil (éster) e um alquil (éter), saturados, e galactose sulfatada como cabeça, em ligação O-glicosídica β. Sem fosfato e sem esfingosina.",
+ arm:"Ele pergunta se é glicerofosfolipídeo, se tem fósforo e se o açúcar é redutor."},
+{id:"glicerof",t:"t8",s:P("t8","Glicerofosfolipídeos"),def:true,titulo:"Glicerofosfolipídeos",rx:"glicerofosfo|fosfatidil|fosfolip|anfif|anfip|cabeça|colina|serina|etanolamina",
+ txt:"Glicerol + 2 ácidos graxos (éster) + fosfato + cabeça (colina, etanolamina, serina, inositol). Cabeça polar, com as cargas; caudas apolares. São anfifílicos e formam a bicamada.",
+ arm:"Ele põe as cargas \"nos radicais acil graxos\" (estão na cabeça) ou chama fosfolipídeo de lipídeo de reserva."},
+/* ---------- t9 ---------- */
+{id:"colato",t:"t9",s:P("t9","O que se fabrica"),titulo:"Derivados do colesterol",rx:"colato|bile|hormôn|estradiol|testosterona",
+ txt:"Do colesterol saem os hormônios esteroides (testosterona, estradiol, cortisol), os sais biliares como o colato (com COO⁻, anfifílico, emulsifica a gordura) e a vitamina D. O colesterol em si não tem carga.",
+ arm:"\"O colato tem carga negativa, assim como o colesterol\"; \"o colato é um glicerofosfolipídeo\": falsos."},
+{id:"col",t:"t9",s:P("t9","Esteroide"),def:true,titulo:"Colesterol",rx:"colesterol|esteroi|esterol|rigidez|vegeta",
+ txt:"Colesterol é um esteroide: quatro anéis rígidos, um OH (cabeça polar, voltada para a água) e uma cauda. Enrijece a membrana. É só de animais, o fígado o fabrica (não é essencial) e não serve de reserva.",
+ arm:"Ele o chama de triacilglicerídeo, glicerofosfolipídeo, reserva de energia ou de nutriente essencial; ou diz que óleo vegetal tem colesterol."},
+/* ---------- t10 ---------- */
+{id:"flip",t:"t10",s:P("t10","Trocar de lado"),titulo:"Flip-flop e assimetria",rx:"flip|flop|scramb|assimetr|face extracelular",
+ txt:"Passar de uma camada para a outra (flip-flop) é raro e é acelerado por flipases, flopases e scramblases. Por isso as camadas são diferentes: fosfatidilserina dentro, glicolipídeos fora.",
+ arm:"Ele pergunta o que move lipídeos entre as faces e cita a exposição de fosfatidilserina."},
+{id:"fluido",t:"t10",s:P("t10","Um mosaico que se mexe"),def:true,titulo:"Mosaico fluido",rx:"lateral|fluidez|fluid|bicamada|descolor|redistribu",
+ txt:"Lipídeos e proteínas deslizam pela própria camada (difusão lateral): a membrana é um mosaico fluido. O experimento do quadrado apagado que volta a ter cor mostra isso. Mais insaturações e menos colesterol deixam a membrana mais fluida.",
+ arm:"Ele pede para explicar o experimento do laser ou para desenhar a membrana."},
+/* ---------- t11 ---------- */
+{id:"gpi",t:"t11",s:P("t11","A âncora de GPI"),titulo:"Âncora de GPI",rx:"GPI|PLC|PLD|fosfolipase",
+ txt:"A GPI é um fosfatidilinositol com açúcares e etanolamina, que prende a proteína do lado de fora. As caudas ficam na bicamada; os açúcares, na água. A fosfolipase C libera diacilglicerídeo; a D, ácido fosfatídico.",
+ arm:"Ele pergunta onde ficam os açúcares da âncora e o que cada fosfolipase libera."},
+{id:"face",t:"t11",s:P("t11","Os açúcares ficam do lado de fora"),titulo:"Face dos açúcares",rx:"glicosilad|citosol|não citosól|sítio",
+ txt:"Açúcares de glicoproteínas e glicolipídeos ficam na face não citosólica (fora). Enzimas que digerem o alimento na luz do intestino têm o sítio ativo voltado para fora.",
+ arm:"\"A porção glicosilada é voltada ao citosol\": falso."},
+{id:"integ",t:"t11",s:P("t11","Proteína integral e periférica"),def:true,titulo:"Integral e periférica",rx:"integra|periféric|transmembran|detergente",
+ txt:"Integral entra na parte hidrofóbica e só sai com detergente; se atravessa a membrana é transmembranar, com domínios dos dois lados. Periférica não entra ela mesma na parte hidrofóbica e sai com mudança de pH, sal ou fosfolipase.",
+ arm:"Ele chama transportadores (GLUT, SGLT, bomba) de periféricos, ou pergunta se uma proteína com âncora de GPI é integral."},
+/* ---------- t12 ---------- */
+{id:"canal",t:"t12",s:P("t12","Duas portas"),titulo:"Canal e transportador",rx:"canal|canais|CatSper|SLO3|Hv1",
+ txt:"Canal é túnel: só transporte passivo, rápido. Transportador prende e muda de forma: pode ser passivo (difusão facilitada) ou ativo. Canal fazendo transporte ativo ou simporte é sempre falso.",
+ arm:"\"O canal X realiza transporte ativo\"; \"a bomba é um canal, pois faz transporte ativo\": falsos."},
+{id:"bomba",t:"t12",s:P("t12","Bomba de sódio"),titulo:"Bomba de Na⁺/K⁺ e acoplados",rx:"ATPase|SGLT|GLUT|bomba|ATP|simporte|antiporte|acoplad|ABC|PMCA",
+ txt:"A Na⁺/K⁺ ATPase gasta ATP para tirar 3 Na⁺ e pôr 2 K⁺, deixando dentro negativo. O gradiente de Na⁺ que ela cria move transportadores acoplados como o SGLT1 (simporte Na⁺/glicose). Sem ATP, a bomba para e o acoplado também.",
+ arm:"Ele pergunta se a falta de ATP afeta o SGLT1 (afeta) e quem é simporte ou antiporte numa figura."},
+{id:"difus",t:"t12",s:P("t12","Difusão simples"),titulo:"Difusão simples",rx:"difusão simples|bicamada lipídica|íon|CO₂|H₂O|hidrofób|indol",
+ txt:"Pela bicamada, sem proteína, passam moléculas pequenas e hidrofóbicas (O₂, CO₂) e, devagar, polares pequenas (água). Glicose e íons não passam: precisam de proteína.",
+ arm:"\"O fármaco pode ser iônico, pois atravessa por difusão simples\"; \"a glicose atravessa por difusão simples\": falsos."},
+{id:"pasat",t:"t12",s:P("t12","Descer ou subir"),def:true,titulo:"Passivo e ativo",rx:"passiv|ativo|gradiente|concentra|energia|favor|contra",
+ txt:"Passivo: a favor do gradiente, do mais para o menos concentrado, sem energia. Ativo: contra o gradiente, com ATP ou acoplado a outro soluto. Para íons, some concentração e voltagem (gradiente eletroquímico); dentro da célula é negativo.",
+ arm:"Ele inverte o sentido do passivo ou diz que ativo é só para hidrofóbicos."}
+];
+})();
+
+/* Explicação de cada palavra-chave das dissertativas (mesma ordem das palavras-chave) */
+window.CHAVES = [
+ ["O glicogênio é a reserva dos animais.","É feito só de glicose.","Cadeias com ligações α1→4.","Ramos presos por α1→6.","É bem ramificado (ramo a cada 8 a 12)."],
+ ["Sim, tem extremidade redutora.","O carbono anomérico da segunda glicose…","…está livre.","O anel abre e expõe o aldeído."],
+ ["O triptofano tem cargas.","Grupo α-amino protonado (NH₃⁺).","Grupo α-carboxil desprotonado (COO⁻).","O indol é hidrofóbico.","Passa por difusão simples."],
+ ["Os lipídeos fazem difusão lateral.","A membrana é um mosaico fluido.","Eles se movem dentro da camada.","Lipídeos marcados entram no quadrado."],
+ ["A maltose é um dissacarídeo.","Formada por duas glicoses.","Unidas por α1→4.","Tem carbono anomérico livre: é redutora."],
+ ["O triacilglicerídeo aumenta a turbidez.","Ele é todo hidrofóbico.","Fosfolipídeos são anfifílicos e formam espuma.","A esfingomielina é um deles.","A fosfatidilcolina também."],
+ ["Não são redutores.","Olhe o carbono anomérico.","Ele está preso à ceramida.","Por ligação glicosídica."],
+ ["O polissacarídeo é a quitina.","Ligações β1→4.","Forma o exoesqueleto (e a parede dos fungos).","É linear."],
+ ["Tem aldeído no C1 (aldose).","Tem 6 carbonos (hexose).","No C6 há CH₃ em vez de CH₂OH.","É um desoxiaçúcar."],
+ ["É lipídeo de membrana.","É anfifílico.","Tem esfingosina.","A cabeça de açúcar é hidrofílica.","Esfingosina + ácido graxo = ceramida."],
+ ["O soluto vai contra o gradiente.","Por isso é transporte ativo.","Precisa de um transportador.","Pode gastar ATP.","Ou ser acoplado a outro soluto."],
+ ["Pela definição do professor, é periférica.","Presa por uma âncora de lipídeo.","A âncora é de GPI.","Sai com fosfolipase, sem detergente."],
+ ["Os poros furam a membrana.","Íons passam livremente.","Os gradientes se desfazem.","Entra água por osmose.","A célula incha e sofre lise."],
+ ["Curto prazo: glicogênio.","Longo prazo: triacilglicerídeos.","Ficam nos adipócitos.","O glicogênio fica no fígado e no músculo.","Triacilglicerídeo = glicerol + 3 ácidos graxos."],
+ ["O principal é o triacilglicerídeo.","Tem três ácidos graxos.","O diacilglicerídeo tem dois.","Os dois têm glicerol.","Presos por ligação éster."],
+ ["O glicerol com os ésteres fica perto das cabeças.","O OH livre é polar.","As caudas ficam submersas.","Elas são apolares.","A parte polar fica na superfície."],
+ ["Bicamada de fosfolipídeos.","Colesterol entre eles.","Proteínas integrais.","Proteínas periféricas.","Açúcares na face não citosólica.","Mosaico fluido: difusão lateral."]
+];

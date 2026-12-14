@@ -120,6 +120,7 @@ table.t tr:nth-child(even) td{background:var(--bg2)}
 svg.fg{width:100%;height:auto;max-height:420px;display:block;font-family:Lexend,system-ui,sans-serif}
 svg.fg text{fill:var(--ink);font-size:13px}
 svg.fg .sm{font-size:13px}svg.fg .xs{font-size:11.5px;fill:var(--mut)}svg.fg .h{font-size:16px;font-weight:700}svg.fg .b{font-weight:600;fill:var(--ink)}
+svg.fg.g3 .sm{font-size:14.5px}svg.fg.g3 .xs{font-size:12.5px}
 svg.fg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
 svg.fg .lbl{fill:var(--ink);font-weight:600}
 .ln{stroke:var(--ink);stroke-width:2;fill:none}.dsh{stroke-dasharray:5 4}.lead{stroke:var(--mut);stroke-width:1;stroke-dasharray:2 3}
