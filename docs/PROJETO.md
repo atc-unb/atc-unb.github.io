@@ -131,6 +131,7 @@ O Gabriel recusou uma primeira proposta de redesign e, entre três alternativas 
 - Figura ampliada (abreZoom no core/app.js): abre inteira, cabendo na tela; o botão "Ampliar" dobra o tamanho para arrastar e "Ver inteira" volta. Vale para todas as figuras e slides.
 - O cartão da trilha fica do tamanho do conteúdo, com um degradê leve (nada de cor chapada); o resto da tela mostra o degradê do fundo e os botões ficam no pé. Os slides mantêm a moldura escura justa em volta (figure.slide).
 - Perfil: cartões dos módulos sem a faixa colorida grossa à esquerda (a cor do módulo fica numa linha fina no topo). O calendário de "Dias de estudo" ocupa a largura do cartão no celular; no computador fica ao lado do texto (.diasbox).
+- Menu da conta (.cmenu): fundo opaco, largura até 320 px e botões do mesmo tamanho, centralizados e sem quebrar linha.
 - Fim da trilha: três caminhos, "Treinar esta trilha", "Rever a trilha do começo" (ACT.rever) e "Próxima". No mapa de progresso, trilha concluída tem o botão ↺ (rever) ao lado de "Treinar".
 - Flashcard gira ao virar (animação vira).
 - Acessibilidade: ficaram alto contraste, texto ampliado e foco reforçado. "Fonte de leitura facilitada" e "Reduzir movimento" foram retiradas a pedido do Gabriel; quem tinha ligado perde a opção sozinho (menu.js apaga as chaves). Quem tem "reduzir movimento" ligado no aparelho continua sem animações (prefers-reduced-motion).

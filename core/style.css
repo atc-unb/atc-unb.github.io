@@ -666,3 +666,7 @@ html.a11y-contraste .top,html.a11y-contraste .amenu,html.a11y-contraste .cmenu{b
 .heat i{border-radius:8px;background:var(--glass2);box-shadow:inset 0 0 0 1px var(--gline)}
 .heat i.l1,.heat i.l2,.heat i.l3{box-shadow:0 0 10px color-mix(in srgb,var(--p2) 40%,transparent)}
 @media(min-width:700px){.diasbox{grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:center;gap:24px}}
+/* menu da conta: fundo opaco, botões iguais e centralizados */
+.cmenu{background:var(--bg2);backdrop-filter:none;-webkit-backdrop-filter:none;width:min(320px,calc(100vw - 24px));min-width:0;padding:14px}
+.cmenu .btn{width:100%;justify-content:center;text-align:center;white-space:nowrap;padding-inline:14px}
+.cmenu>b,.cmenu>span{overflow-wrap:anywhere}
