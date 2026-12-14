@@ -684,3 +684,6 @@ html.a11y-contraste .top,html.a11y-contraste .amenu,html.a11y-contraste .cmenu{b
 @media(min-width:761px){.novaver{bottom:20px}}
 /* computador: trilha numa coluna de leitura, botões logo abaixo do cartão */
 @media(min-width:761px){.licao{max-width:760px;margin-inline:auto;min-height:0}.licao .lnav{position:static;margin:16px 0 0;padding:0;background:none}}
+.ofere{list-style:none;margin:4px 0 20px;padding:0;display:grid;gap:8px;max-width:640px;color:var(--mut);font-size:16px;line-height:1.45}
+.ofere li{position:relative;padding-left:22px}.ofere li::before{content:"";position:absolute;left:4px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--acc,#8b7bff)}
+.ofere b{color:var(--ink)}
