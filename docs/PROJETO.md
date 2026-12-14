@@ -29,7 +29,7 @@ Pendências:
 4. Preencher dataProva em cada modulo-N/modulo.js quando sair o cronograma de 2027.1.
 5. Opcional: verificação da marca no Google (Branding) para trocar o endereço do Supabase pelo nome do site na tela de login. Hoje há um aviso explicando o endereço na janela "Antes de entrar" e na página de privacidade.
 6. Antes de abrir para a turma: painel, "Apagar os dados do semestre".
-7. Redesign "Atlas da célula": aguardando o feedback geral do Gabriel (telas em /mnt/project-files/redesign/atlas/).
+7. Redesign "Atlas da célula": ajustes do primeiro feedback publicados; aguardando nova revisão do Gabriel (telas em /mnt/project-files/redesign/atlas/).
 
 ## Estilo didático aprovado (trilha 1 do Módulo 2 é o modelo)
 
@@ -125,10 +125,12 @@ O Gabriel recusou uma primeira proposta de redesign e, entre três alternativas 
 
 - Tema escuro é o padrão quando o aluno não escolheu nada. A opção "Sistema" do menu agora fica guardada como 'auto' em atc-tema (core/menu.js e o script do head de cada página HTML).
 - A camada "ATLAS DA CÉLULA" fica no fim de core/style.css: fundo noite azul com brilho na cor do módulo (--mod), cartões de vidro (--glass, --gline), botão principal em degradê azul→violeta (--grad), acento violeta (--acc), barra de progresso com brilho, resposta certa com brilho verde. O tema claro segue a mesma ideia com fundo lavanda.
-- Início (index.html): "Explore a célula". A célula tem 4 partes clicáveis, uma por módulo (1 Química da vida, 2 Proteínas, 3 Membranas como faixa listrada, 4 DNA e núcleo), cada uma com o progresso local. Embaixo, o "Continuar de onde parei" e a lista de módulos (.modc, usada pelos testes).
-- Trilha em modo foco (body.foco, ligado em go() do core/app.js): sem a barra de baixo; no celular some também o topo. Cabeçalho com ✕ (volta às trilhas), barra e contador; botões ← e Continuar fixos embaixo (sticky).
+- Início (index.html): título, "Continuar de onde parei" logo no topo e a lista dos 4 módulos (.modc, usada pelos testes). A célula clicável da primeira versão foi retirada a pedido do Gabriel (achou confusa para quem entra e repetia a lista).
+- Trilha em modo foco (body.foco, ligado em go() do core/app.js): sem a barra de baixo; no celular some também o topo. Cabeçalho com ✕ (volta às trilhas), barra e contador. A trilha ocupa a altura da tela: o cartão cresce e os botões ← e Continuar ficam no pé, sem espaço vazio embaixo.
+- O cartão da trilha é sólido (--bg2) e redefine --bg, para o contorno dos rótulos das figuras ter a mesma cor do fundo. Quadros de moléculas (.molrow) não têm fundo próprio. Assim nenhuma figura fica com dois tons de fundo.
+- Figura ampliada (abreZoom no core/app.js): abre inteira, cabendo na tela; o botão "Ampliar" dobra o tamanho para arrastar e "Ver inteira" volta. Vale para todas as figuras e slides.
 - Flashcard gira ao virar (animação vira).
-- Alto contraste tira brilho, vidro e degradê; reduzir movimento tira as animações.
+- Acessibilidade: ficaram alto contraste, texto ampliado e foco reforçado. "Fonte de leitura facilitada" e "Reduzir movimento" foram retiradas a pedido do Gabriel; quem tinha ligado perde a opção sozinho (menu.js apaga as chaves). Quem tem "reduzir movimento" ligado no aparelho continua sem animações (prefers-reduced-motion).
 
 ## Flashcards (14/12/2026)
 

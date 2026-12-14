@@ -245,10 +245,12 @@ function cardHTML(c,tr){
 /* toque numa figura (slide ou desenho) abre em tela cheia, maior que no cartão; dá para arrastar e usar o zoom do celular */
 function abreZoom(alvo){const ehImg=alvo.tagName==='IMG';const d=document.createElement('div');d.className='zoom';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Figura ampliada');
  const miolo=ehImg?`<img src="${alvo.getAttribute('src')}" alt="${esc(alvo.alt)}">`:alvo.innerHTML;
- d.innerHTML=`<div class="zoomin${ehImg?'':' zsvg'}">${miolo}</div><p class="zoomdica">Arraste para ver as partes. Toque em Fechar para voltar.</p><button class="btn sm">Fechar</button>`;
+ d.innerHTML=`<div class="zoomin cabe${ehImg?'':' zsvg'}">${miolo}</div><p class="zoomdica">Para ver maior, vire o celular de lado ou toque em Ampliar e arraste.</p><div class="row zoombt"><button class="btn sm" data-z="mais">Ampliar</button><button class="btn sm pri" data-z="fechar">Fechar</button></div>`;
  const fecha=()=>{d.remove();document.removeEventListener('keydown',esc_);try{alvo.focus()}catch(e){}};const esc_=e=>{if(e.key==='Escape')fecha();};
- d.querySelector('button').onclick=fecha;d.addEventListener('click',e=>{if(e.target===d)fecha();});document.addEventListener('keydown',esc_);
- document.body.appendChild(d);d.querySelector('button').focus();}
+ const zi=d.querySelector('.zoomin'),bm=d.querySelector('[data-z=mais]');
+ bm.onclick=()=>{const g=zi.classList.toggle('cabe');bm.textContent=g?'Ampliar':'Ver inteira';d.querySelector('.zoomdica').textContent=g?'Para ver maior, vire o celular de lado ou toque em Ampliar e arraste.':'Arraste para ver as partes.';zi.scrollTo(0,0);};
+ d.querySelector('[data-z=fechar]').onclick=fecha;d.addEventListener('click',e=>{if(e.target===d)fecha();});document.addEventListener('keydown',esc_);
+ document.body.appendChild(d);d.querySelector('[data-z=fechar]').focus();}
 document.addEventListener('click',e=>{if(!e.target.closest)return;const im=e.target.closest('figure.slide img');if(im){abreZoom(im);return;}const fb=e.target.closest('.figbox');if(fb&&!e.target.closest('.zoom'))abreZoom(fb);});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&(e.target.classList.contains('figbox')||e.target.matches('figure.slide img'))){e.preventDefault();abreZoom(e.target);}});
 function tableHTML(cols,rows){return `<div class="tw"><table class="t stack"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<td data-l="${esc(cols[i]||'')}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}

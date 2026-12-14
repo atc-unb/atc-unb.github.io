@@ -379,12 +379,6 @@ html.a11y-contraste .btn,html.a11y-contraste .mi,html.a11y-contraste .mmod,html.
 html.a11y-contraste .top{background:var(--bg);backdrop-filter:none}
 /* Texto ampliado */
 html.a11y-texto body{zoom:1.15}
-/* Fonte de leitura facilitada */
-html.a11y-fonte body,html.a11y-fonte button,html.a11y-fonte input,html.a11y-fonte select,html.a11y-fonte textarea{font-family:"Atkinson Hyperlegible",Verdana,Tahoma,sans-serif}
-html.a11y-fonte body{letter-spacing:.02em;word-spacing:.08em;line-height:1.75}
-html.a11y-fonte p,html.a11y-fonte li{max-width:68ch}
-/* Reduzir movimento */
-html.a11y-movimento *,html.a11y-movimento *::before,html.a11y-movimento *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 /* Foco reforçado */
 html.a11y-foco :focus-visible{outline:4px solid #ffbf00!important;outline-offset:2px!important;box-shadow:0 0 0 7px #000!important;border-radius:8px}
 html.a11y-foco a:hover,html.a11y-foco button:hover{outline:2px dashed var(--p1);outline-offset:2px}
@@ -488,8 +482,8 @@ h2.csub{font-size:18px;margin:16px 0 8px}
    ATLAS DA CÉLULA (redesign de 14/12/2026)
    Noite azul com brilho na cor do módulo, cartões de vidro, botão principal
    em degradê azul→violeta, trilha em modo foco. O tema claro segue a mesma
-   ideia com fundo lavanda. Alto contraste e "reduzir movimento" desligam
-   brilhos, vidro e animações.
+   ideia com fundo lavanda. Alto contraste desliga brilhos,
+   vidro e degradê.
    ===================================================================== */
 :root{
  --bg:light-dark(#f6f5fc,#0a0f1f);--bg2:light-dark(#ffffff,#111933);--bg3:light-dark(#ebe8f6,#1a2445);--line:light-dark(#dcd7ee,#26335a);
@@ -521,8 +515,8 @@ a{color:light-dark(var(--p1),#9db4ff)}
 .nav a.on{background:var(--glass2);box-shadow:inset 0 0 0 1px var(--gline)}
 .nav a:hover{background:var(--glass)}
 /* cartões de vidro */
-.card,.stat,.kpi,.mode,.tcard,.modc,.plan div,.li,.pmod,.cont,.freqbox,details,.qcard,.molrow figure,.slot,.seq,.codons div{background:var(--glass);border-color:var(--gline);box-shadow:var(--sh)}
-.lcard.k-t,.lcard.k-tab,.lcard.k-fig,.lcard.k-img,.lcard.k-q{background:var(--glass);border-color:var(--gline)}
+.card,.stat,.kpi,.mode,.tcard,.modc,.plan div,.li,.pmod,.cont,.freqbox,details,.qcard,.slot,.seq,.codons div{background:var(--glass);border-color:var(--gline);box-shadow:var(--sh)}
+.lcard.k-t,.lcard.k-tab,.lcard.k-fig,.lcard.k-img,.lcard.k-q{--bg:var(--bg2);background:var(--bg2);border-color:var(--gline)}
 .lcard{border-width:1px;box-shadow:var(--sh);border-radius:22px}
 .qcard{border-width:1px;border-radius:22px}
 .card,.modc,.mode,.tcard{border-radius:20px}
@@ -606,44 +600,47 @@ h1.lh1{font-size:clamp(23px,4.2vw,32px);line-height:1.15;margin:0 0 6px;letter-s
 .flash.virado{animation:vira .42s cubic-bezier(.2,.7,.2,1)}
 @keyframes vira{from{transform:perspective(900px) rotateY(-80deg);opacity:.3}to{transform:perspective(900px) rotateY(0);opacity:1}}
 
-/* ---------- Página inicial: a célula ---------- */
-.atlas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:'txt cel' 'cont cel';column-gap:28px;align-items:center;margin:6px 0 10px}
-.atxt{grid-area:txt;align-self:end}.acel{grid-area:cel}.acont{grid-area:cont;align-self:start}
-.atlas .akick{display:block;margin-bottom:4px}
-.atlas h1{font-size:clamp(34px,6vw,54px);margin:0 0 10px}
-.atlas .lead{color:var(--mut);max-width:30em}
-.celula{position:relative;width:min(440px,92vw);aspect-ratio:1;margin:auto;border-radius:48% 52% 50% 50%/50% 48% 52% 50%;
- background:radial-gradient(circle at 40% 35%,light-dark(#ffffff,#24407a99),light-dark(#e6e0fa,#0f1a3a) 72%);
- box-shadow:0 0 0 3px light-dark(#c9bdf0,rgba(91,123,214,.45)),0 0 0 9px light-dark(rgba(185,140,255,.18),rgba(91,123,214,.12)),0 0 70px light-dark(rgba(109,40,217,.18),rgba(59,91,214,.42))}
-.celula::before{content:"";position:absolute;inset:5%;border-radius:inherit;border:1.5px dashed light-dark(rgba(109,40,217,.18),rgba(160,180,255,.16));pointer-events:none}
-.reg{position:absolute;display:grid;place-items:center;text-align:center;text-decoration:none;color:#fff;font-weight:700;font-size:15px;line-height:1.2;padding:6px;
- transition:transform .2s,box-shadow .2s,filter .2s;box-shadow:0 0 26px color-mix(in srgb,var(--rc) 75%,transparent),inset 0 -8px 18px rgba(0,0,0,.25)}
-.reg span{display:block;font-size:12px;font-weight:500;opacity:.92;margin-top:2px}
-.reg:hover,.reg:focus-visible{transform:scale(1.05);box-shadow:0 0 44px color-mix(in srgb,var(--rc) 95%,transparent),inset 0 -8px 18px rgba(0,0,0,.25);z-index:2}
-.reg:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.reg.blob{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.38) 0 10%,transparent 42%),var(--rc);border-radius:50%}
-.reg.r1{left:7%;top:13%;width:37%;height:26%}
-.reg.r2{left:53%;top:10%;width:38%;height:29%;border-radius:40% 60% 50% 50%}
-.reg.r3{left:6%;top:46%;width:88%;height:17%;border-radius:40px;background:repeating-linear-gradient(90deg,#d7b6ff 0 9px,#8f5ad6 9px 11px);box-shadow:0 0 30px rgba(185,140,255,.6)}
-.reg.r3 b{background:#fff;color:#1b0f33;padding:4px 14px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.reg.r3 b span{color:#5b2386}
-.reg.r4{left:31%;top:69%;width:38%;height:25%}
-.reg.off{filter:grayscale(.7) brightness(.8);cursor:default}
-.dica{display:block;text-align:center;margin:12px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+/* ---------- Página inicial ---------- */
+.inicio{max-width:760px;margin:6px 0 4px}
+.inicio .akick{display:block;margin-bottom:4px}
+.inicio h1{font-size:clamp(32px,6vw,50px);margin:0 0 8px}
+.inicio .lead{color:var(--mut);max-width:34em;margin-bottom:14px}
 .cont .cseta{width:46px;height:46px;border-radius:50%;background:var(--grad);color:var(--ongrad);display:grid;place-items:center;font-size:18px;box-shadow:0 0 18px light-dark(rgba(109,40,217,.3),rgba(185,140,255,.5))}
 .cont{border-left-width:1px;box-shadow:var(--sh),inset 4px 0 0 var(--mc)}
 .mods.lista{margin-top:8px}
-@media(max-width:760px){.atlas{grid-template-columns:1fr;grid-template-areas:'txt' 'cel' 'cont';row-gap:10px}.atlas h1{font-size:34px}.atlas .lead{font-size:16px;margin-bottom:4px}.celula{width:min(400px,88vw)}.reg{font-size:13.5px}.reg span{font-size:11.5px}}
-@media(max-width:380px){.reg{font-size:12.5px}.reg span{font-size:11px}}
 
 /* ---------- Acessibilidade: sem brilho, sem vidro, sem animação ---------- */
 html.a11y-contraste body{background:var(--bg)}
 html.a11y-contraste{--glass:var(--bg2);--glass2:var(--bg2);--gline:var(--line);--grad:linear-gradient(var(--p1),var(--p1));--ongrad:var(--onp);--sh:none;--acc:var(--p1)}
-html.a11y-contraste .btn.pri,html.a11y-contraste .pbar i,html.a11y-contraste .reg,html.a11y-contraste .flash,html.a11y-contraste .opt.right,html.a11y-contraste .btn.right,html.a11y-contraste .cont .cseta,html.a11y-contraste .modc .num,html.a11y-contraste .cont .num,html.a11y-contraste .brand i,html.a11y-contraste .celula{box-shadow:none}
+html.a11y-contraste .btn.pri,html.a11y-contraste .pbar i,html.a11y-contraste .flash,html.a11y-contraste .opt.right,html.a11y-contraste .btn.right,html.a11y-contraste .cont .cseta,html.a11y-contraste .modc .num,html.a11y-contraste .cont .num,html.a11y-contraste .brand i{box-shadow:none}
 html.a11y-contraste .opt.right,html.a11y-contraste .btn.right{outline:3px solid var(--ok)}
 html.a11y-contraste .ringbox svg,html.a11y-contraste .helix{filter:none}
 html.a11y-contraste .endbig{text-shadow:none}
-html.a11y-contraste .celula{border:3px solid var(--line)}
 html.a11y-contraste .top,html.a11y-contraste .amenu,html.a11y-contraste .cmenu{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
-html.a11y-movimento .reg:hover,html.a11y-movimento .mode:hover,html.a11y-movimento .tcard:hover,html.a11y-movimento a.modc:hover,html.a11y-movimento .cont:hover,html.a11y-movimento .flash:hover{transform:none}
-@media (prefers-reduced-motion:reduce){.reg:hover,.mode:hover,.tcard:hover,a.modc:hover,.cont:hover,.flash:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.mode:hover,.tcard:hover,a.modc:hover,.cont:hover,.flash:hover{transform:none}}
+
+/* figuras: um fundo só (sem quadro de outra cor atrás das moléculas) e ampliação sem sobrepor */
+.molrow figure{background:transparent;border:1px solid var(--gline);box-shadow:none}
+.molbox{background:transparent}
+.zoomin.zsvg{--bg:var(--bg2);background:var(--bg2);border:1px solid var(--gline)}
+.zoomin.zsvg .molrow{display:grid;grid-template-columns:1fr;gap:14px;width:100%;max-width:620px;margin:auto}
+.zoomin.zsvg .molrow svg,.zoomin.zsvg .molbox svg{width:100%;max-width:none;max-height:none}
+.zoomin.zsvg .molrow figcaption{font-size:15px}
+@media(min-width:900px){.zoomin.zsvg .molrow{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:1000px}}
+.zoom{background:color-mix(in srgb,var(--bg) 94%,#000)}
+/* trilha ocupa a altura da tela: o cartão cresce e os botões ficam no pé */
+.licao{display:flex;flex-direction:column;min-height:calc(100dvh - 140px)}
+.licao .lcard{flex:1 0 auto}
+.licao .lnav{margin-top:auto;padding-top:16px}
+@media(max-width:760px){body.foco .licao{min-height:calc(100dvh - 36px)}}
+/* ampliar: primeiro a figura inteira cabendo na tela; "Ampliar" dobra o tamanho para arrastar */
+.zoom{justify-content:center}
+.zoomin.cabe{overflow:hidden;display:flex;justify-content:center;align-items:center}
+.zoomin.cabe img,.zoomin.cabe.zsvg > svg{width:100%;max-width:100%;height:auto;max-height:calc(100dvh - 170px);object-fit:contain}
+.zoomin.cabe.zsvg > svg{max-height:calc(100dvh - 190px)}
+.zoomin.cabe.zsvg .molrow{max-height:calc(100dvh - 190px);overflow:auto}
+.zoomin:not(.cabe) img{width:max(200%,860px)}
+.zoomin:not(.cabe).zsvg > svg{width:max(200%,820px)}
+.zoomin:not(.cabe).zsvg{max-height:calc(100dvh - 170px)}
+.zoomin:not(.cabe) .molrow{grid-template-columns:1fr;width:max(160%,620px);max-width:none}
+.zoombt{justify-content:center}

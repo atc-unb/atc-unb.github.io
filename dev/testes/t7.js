@@ -12,7 +12,7 @@ await p.click('#brand');await p.waitForTimeout(150);
 console.log(vp.n,'resumo:',await p.$eval('[data-menu=a11y]',e=>e.innerText.replace(/\n/g,' | ')),'aberto?',await p.$eval('#a11ybox',e=>!e.hidden));
 await p.click('[data-menu=a11y]');await p.waitForTimeout(150);
 await p.screenshot({path:`/tmp/a_${vp.n}_menu.png`});
-for(const k of ['contraste','texto','fonte','movimento','foco']){await p.click(`[data-a11y=${k}]`);await p.waitForTimeout(100);}
+for(const k of ['contraste','texto','foco']){await p.click(`[data-a11y=${k}]`);await p.waitForTimeout(100);}
 console.log('classes',await p.evaluate(()=>document.documentElement.className),'| store',await p.evaluate(()=>localStorage.getItem('atc-a11y')));
 console.log('resumo:',await p.$eval('[data-menu=a11y]',e=>e.innerText.replace(/\n/g,' | ')),'| foco em',await p.evaluate(()=>document.activeElement.dataset.a11y));
 const w=await p.evaluate(()=>{const r=document.getElementById('amenu').getBoundingClientRect();return [Math.round(r.left),Math.round(r.right),innerWidth,document.documentElement.scrollWidth]});console.log('menu x',w);

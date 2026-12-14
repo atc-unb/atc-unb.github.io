@@ -21,12 +21,11 @@ function aplicarTema(t){const r=document.documentElement;
 /* ---------- Acessibilidade ---------- */
 const AK='atc-a11y';
 const AJ=[['contraste','Alto contraste','Cores mais fortes e bordas bem marcadas'],['texto','Texto ampliado','Aumenta letras e botões em 15%'],
-  ['fonte','Fonte de leitura facilitada','Letra mais aberta e espaçada'],['movimento','Reduzir movimento','Desliga animações e transições'],
   ['foco','Foco reforçado','Contorno forte em volta do que está selecionado, para quem navega pelo teclado']];
-function lerA11y(){try{const a=JSON.parse(localStorage.getItem(AK)||'{}');return a&&typeof a==='object'?a:{};}catch(e){return {}}}
-function aplicarA11y(a){const r=document.documentElement;AJ.forEach(([k])=>r.classList.toggle('a11y-'+k,!!a[k]));
-  if(a.fonte&&!document.getElementById('fonteFacil')){const l=document.createElement('link');l.id='fonteFacil';l.rel='stylesheet';
-    l.href='https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap';document.head.appendChild(l);}}
+const FORA=['fonte','movimento']; /* opções retiradas em 14/12/2026 a pedido do Gabriel */
+function lerA11y(){try{const a=JSON.parse(localStorage.getItem(AK)||'{}');if(!a||typeof a!=='object')return {};
+  if(FORA.some(k=>k in a)){FORA.forEach(k=>delete a[k]);localStorage.setItem(AK,JSON.stringify(a));}return a;}catch(e){return {}}}
+function aplicarA11y(a){const r=document.documentElement;AJ.forEach(([k])=>r.classList.toggle('a11y-'+k,!!a[k]));FORA.forEach(k=>r.classList.remove('a11y-'+k));}
 function trocarA11y(k){const a=lerA11y();a[k]=!a[k];if(!a[k])delete a[k];try{localStorage.setItem(AK,JSON.stringify(a))}catch(e){}aplicarA11y(a);redesenhar();}
 function limparA11y(){try{localStorage.removeItem(AK)}catch(e){}aplicarA11y({});redesenhar();}
 aplicarA11y(lerA11y());
@@ -83,7 +82,7 @@ function item(href,icone,txt,atual){return `<a class="mi${atual?' atual':''}" hr
 function desenharMenu(){const m=document.getElementById('amenu');if(!m)return;
   const N=window.NUVEM||{};
   const mods=(C.modulos||[]).map(x=>{const aqui=MOD&&MOD.n===x.n;const l=x.pronto&&resumoLocal(x.n);
-    const info=aqui?'Você está aqui':x.pronto?(l?`${l.lic} trilhas · ${l.q} questões`:'Disponível'):'Em breve';
+    const info=aqui?'Você está aqui':x.pronto?(l?`${l.lic} ${l.lic===1?"trilha":"trilhas"} · ${l.q} ${l.q===1?"questão":"questões"}`:'Disponível'):'Em breve';
     const corpo=`<span class="mnum" style="--mc:${esc(x.cor)}">${x.n}</span><span class="mtx"><b>Módulo ${x.n} · P${x.n}</b><span>${esc(x.nome)}</span></span><span class="mst">${info}</span>`;
     return x.pronto?`<a class="mmod${aqui?' atual':''}" href="${RAIZ}modulo-${x.n}/"${aqui?' aria-current="page"':''}>${corpo}</a>`:`<div class="mmod off" aria-disabled="true">${corpo}</div>`;}).join('');
   m.innerHTML=`<div class="msec">
