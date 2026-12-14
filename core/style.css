@@ -234,8 +234,8 @@ select{min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding
 .cz button.sel{background:var(--p1);color:var(--onp)}
 .cz.ok{border-color:var(--ok)}.cz.ok button.sel{background:var(--ok)}.cz.no{border-color:var(--bad)}.cz.no button.sel{background:var(--bad)}
 .flash{min-height:230px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer}
-.flash .fr{font-size:clamp(20px,3vw,26px);font-weight:600}
-.flash .bk{font-size:18px;margin-top:14px;color:var(--ink)}
+.flash .fr{font-size:clamp(19px,2.6vw,23px);font-weight:600;color:var(--ink);line-height:1.35}
+.flash .bk{font-size:17px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink);line-height:1.5;text-align:start}
 .tutor{margin-top:12px;border:1.5px solid color-mix(in srgb,var(--p1) 45%,transparent);background:var(--p1s);border-radius:14px;padding:14px 16px;animation:in .2s ease}
 .tuth{display:flex;align-items:center;gap:8px}.tuth svg{width:22px;height:22px}.tuth b{color:var(--p1)}
 .tutor h4{margin:8px 0 4px;font-size:17px}.tutor p{margin:.3em 0 .7em;font-size:16px}.tutor .arm{font-size:15px;background:var(--bg);border-radius:10px;padding:8px 10px}

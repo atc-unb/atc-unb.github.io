@@ -118,6 +118,10 @@ Provas P2 2022.1, 2022.2, 2023.1, 2023.2 e 2024.1; slides S01 a S06 (aminoácido
 - Laboratório por módulo: se o módulo carrega um lab.js que define window.LABMOD {desc, render(main, api)}, a tela #lab usa esse laboratório; sem LABMOD, fica o laboratório de sequências do Módulo 4. O do Módulo 1 tem régua do pKa (ácidos das provas), perguntas geradas (quem predomina, faixa de tampão, tampona ou não, ácido mais forte, pH = pKa) e "toque na molécula" (δ−, δ+ e doadores de ligação de hidrogênio, com a convenção do professor de que C–H é apolar). Não usar o atributo data-l1 no elemento main: ele colide com os seletores do laboratório.
 - Tutor do Módulo 4 acha o passo pelo título ou texto, com P(trilha, texto), igual aos Módulos 1 e 2 (dentro de uma função para não criar variável global).
 
+## Flashcards (14/12/2026)
+
+Os 224 flashcards dos quatro módulos (CARDS em modulo-N/questoes.js) foram reescritos a pedido do Gabriel: a frente é sempre uma pergunta completa (nada de palavra solta) e o verso responde em frase, com exemplo quando ajuda. A ordem e a trilha de cada cartão não mudaram, porque o progresso da repetição espaçada fica guardado pela posição (c0, c1…). Cartão novo entra no fim da lista. Na tela, a pergunta aparece na cor do texto e a resposta abaixo de uma linha, alinhada à esquerda.
+
 ## Quadros no celular (14/12/2026)
 
 No celular (até 600 px), as tabelas das trilhas (classe stack, em core/style.css) viram uma ficha por linha: a primeira coluna vira o título da ficha, em negrito, e as outras aparecem como "Rótulo: valor", uma por linha. Antes o rótulo ficava numa coluna fixa de 7em e se sobrepunha ao valor quando era longo (ex.: "Glicerofosfolipídeo"). Vale para todos os módulos.
