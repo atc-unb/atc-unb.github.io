@@ -139,7 +139,7 @@ O Gabriel recusou uma primeira proposta de redesign e, entre três alternativas 
 
 ## Atualização do site no celular (14/12/2026)
 
-O sw.js busca os arquivos do site com cache:'no-cache' (confere com o servidor se mudou), porque o GitHub Pages deixa o navegador guardar cada arquivo por até 10 minutos e o aluno via a versão velha logo depois de publicar. Quando uma versão nova do sw.js assume uma página já aberta, o menu.js mostra o aviso "Tem uma versão nova do site" com o botão Atualizar (não recarrega sozinho, para não interromper uma resposta). Continua valendo: a cada publicação, subir a VERSAO do sw.js.
+O sw.js busca os arquivos do site com cache:'no-cache' (confere com o servidor se mudou), porque o GitHub Pages deixa o navegador guardar cada arquivo por até 10 minutos e o aluno via a versão velha logo depois de publicar. Quando uma versão nova do sw.js assume uma página já aberta, o menu.js mostra o aviso "Tem uma versão nova do site" com o botão Atualizar (não recarrega sozinho, para não interromper uma resposta). Continua valendo: a cada publicação, subir a VERSAO do sw.js. O repositório tem .nojekyll: o GitHub Pages publica os arquivos como estão, sem passar pelo Jekyll (em 14/12/2026 uma publicação falhou porque o Jekyll consulta a API do GitHub, que deu erro 503 naquela hora). Se chegar e-mail de "pages build and deployment" com falha, conferir em Actions se a execução mais recente passou.
 
 ## Flashcards (14/12/2026)
 
