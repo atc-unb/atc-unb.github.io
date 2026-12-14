@@ -239,13 +239,11 @@ const PROVAS=[...new Set(ITEMS.filter(i=>!i.les&&i.src).flatMap(i=>i.src.match(/
 const FREQ=(()=>{const ex=ITEMS.filter(i=>!i.les&&i.k!=='fix'&&i.src&&/20\d\d\.\d/.test(i.src));const f={};
   TRILHAS.forEach(t=>{const its=ex.filter(i=>i.t===t.id);const ps=new Set(its.flatMap(i=>i.src.match(/20\d\d\.\d/g)));f[t.id]={n:its.length,p:Math.round(1000*its.length/ex.length)/10,provas:ps.size};});
   const ord=TRILHAS.map(t=>t.id).sort((a,b)=>f[b].n-f[a].n);ord.forEach((id,i)=>f[id].rank=i+1);f._total=ex.length;return f;})();
-const HEAT=id=>{const r=FREQ[id].rank;return r<=4?['Muito cobrado','var(--heat1)','\u{1F525}']:r<=8?['Cobrado','var(--heat2)','⚡']:['Pouco cobrado','var(--mut)','·'];};
-const freqChip=id=>{const f=FREQ[id],h=HEAT(id);return `<span class="fchip" style="--hc:${h[1]}" title="${f.n} de ${FREQ._total} itens das provas antigas">${h[2]} ${String(f.p).replace('.',',')}% das questões · caiu em ${f.provas} de ${PROVAS.length} provas</span>`;};
+/* sinal só positivo: nunca marcar um assunto como pouco cobrado (decisão do Gabriel, 14/12/2026) */
+const freqChip=id=>{const f=FREQ[id];return PROVAS.length>=3&&f.provas===PROVAS.length?`<span class="fchip">Caiu em todas as provas</span>`:'';};
+const pqBox=t=>t.pq?`<p class="pqbox"><b>Por que isso importa</b>${esc(t.pq)}</p>`:'';
 function vTrilhas(){
   main.innerHTML=`<h1>Trilhas</h1><p class="mut">Cada trilha é uma sequência curta: explica, mostra o desenho, traz o exemplo do dia a dia, a pegadinha do professor e uma pergunta para você responder antes de seguir.</p>
-  <details class="freqbox" open><summary><b>O que mais cai na prova?</b> <span class="mut sm">Ranking feito com ${FREQ._total} itens das ${PROVAS.length} provas antigas (${PROVAS.join(', ')})</span></summary>
-  <div class="frank">${TRILHAS.map(t=>t.id).sort((a,b)=>FREQ[a].rank-FREQ[b].rank).map(id=>{const t=TR[id],f=FREQ[id],h=HEAT(id),mx=Math.max(...TRILHAS.map(x=>FREQ[x.id].p));return `<a href="#licao-${id}" class="frow"><span class="fr">${f.rank}º</span><span class="fn">${esc(t.titulo)}</span><span class="fbar"><i style="width:${100*f.p/mx}%;background:${h[1]}"></i></span><span class="fp" style="color:${h[1]}">${String(f.p).replace('.',',')}%</span><span class="fv mut xs">${f.provas}/${PROVAS.length} provas</span></a>`}).join('')}</div>
-  <p class="xs mut">A porcentagem é a parte das questões das provas antigas que caiu em cada trilha. "6/6 provas" quer dizer que o assunto apareceu em todas. Use para decidir onde gastar o tempo que sobra, sem pular nenhuma trilha.</p></details>
   ${PARTES.map(p=>`<h2 style="color:${PCOL[p.n]}">Parte ${p.n} · ${p.nome}</h2><div class="tgrid">${TRILHAS.filter(t=>t.parte===p.n).map(t=>{const L=ST.lic[t.id]||{},m=mastery(t.id),lv=LV(m);
    return `<a class="tcard" href="#licao-${t.id}" style="--pc:${PCOL[p.n]}"><span class="xs mut">Trilha ${t.id.slice(1)} · ${t.cards.length} passos · ~${t.min} min</span><b>${esc(t.titulo)}</b><span class="mut">${esc(t.sub)}</span>${freqChip(t.id)}
    <div class="bar"><i style="width:${pct(m)}%;background:${lv[1]}"></i></div><div class="foot"><span>${L.done?'Concluída · toque para rever':L.step?'Parou no passo '+(L.step+1):'Começar'}</span><span style="color:${lv[1]}">${lv[0]}</span></div></a>`}).join('')}</div>`).join('')}`;}
@@ -282,7 +280,7 @@ function drawLicao(){
   const PN=(PARTES.find(p=>p.n===tr.parte)||{}).nome;
   main.innerHTML=`<div class="licao" style="--pc:${PCOL[tr.parte]}"><div class="lhead"><a href="#trilhas" class="lx" aria-label="Sair da trilha. Seu lugar fica salvo" title="Sair (seu lugar fica salvo)">✕</a>
   <div class="pbar" role="progressbar" aria-label="Progresso na trilha" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${LS.step+1}"><i style="width:${pct((LS.step+1)/n)}%"></i></div><span class="lcont" aria-hidden="true">${LS.step+1}/${n}</span></div>
-  <span class="lkick">Trilha ${tr.id.slice(1)}${PN?' · '+esc(PN):''}${LS.step<n-1?` · faltam ~${Math.max(1,Math.ceil((tr.min||10)*(n-LS.step-1)/n))} min`:' · último passo'}</span><h1 class="lh1">${esc(tr.titulo)}</h1>${LS.step===0?freqChip(tr.id):''}
+  <span class="lkick">Trilha ${tr.id.slice(1)}${PN?' · '+esc(PN):''}${LS.step<n-1?` · faltam ~${Math.max(1,Math.ceil((tr.min||10)*(n-LS.step-1)/n))} min`:' · último passo'}</span><h1 class="lh1">${esc(tr.titulo)}</h1>${LS.step===0?freqChip(tr.id)+pqBox(tr):''}
   <div class="lcard k-${c.k}">${cardHTML(c,tr)}</div>
   <div class="lnav"><button class="btn lprev" data-act="lprev" ${LS.step===0?'disabled':''} aria-label="Voltar ao passo anterior">←</button><span class="mut sm lnum">Passo ${LS.step+1} de ${n}</span>
   <button class="btn pri" data-act="lnext" id="lnext" ${isQ&&!ans?'disabled':''}>${LS.step===n-1?'Concluir trilha':'Continuar →'}</button></div></div>`;

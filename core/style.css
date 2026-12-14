@@ -687,3 +687,6 @@ html.a11y-contraste .top,html.a11y-contraste .amenu,html.a11y-contraste .cmenu{b
 .ofere{list-style:none;margin:4px 0 20px;padding:0;display:grid;gap:8px;max-width:640px;color:var(--mut);font-size:16px;line-height:1.45}
 .ofere li{position:relative;padding-left:22px}.ofere li::before{content:"";position:absolute;left:4px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--acc,#8b7bff)}
 .ofere b{color:var(--ink)}
+.fchip{--hc:var(--acc)}
+.pqbox{margin:2px 0 10px;padding:10px 14px;border-radius:14px;background:var(--accs);color:var(--ink);font-size:15px;line-height:1.5}
+.pqbox b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}

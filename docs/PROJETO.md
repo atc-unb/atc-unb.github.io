@@ -2,6 +2,10 @@
 
 Documento para retomar o trabalho numa conversa nova. Leia antes de mexer em qualquer arquivo. O README.md da raiz tem a estrutura de pastas e as regras para não quebrar o histórico de respostas.
 
+## Regra de trabalho: simulação antes de toda mudança visível (Gabriel, 14/12/2026)
+
+Toda mudança que o aluno vê passa antes por uma simulação com 5 alunos diferentes (por exemplo: calouro na primeira semana, quem tem prova amanhã, repetente, quem usa só o celular com pressa, aluno de outro curso) e com o professor da disciplina olhando a plataforma. O consenso entre eles define a versão final. Na resposta ao Gabriel, mandar um resumo curto do que cada um achou, o consenso e as telas que mudaram.
+
 ## O que é
 
 Site de estudo da monitoria de "Do Átomo à Célula" (UnB Ceilândia, prof. Luís Alexandre Muehlmann), semestre 2027.1.
@@ -152,7 +156,11 @@ Mudanças que saíram disso:
 - Correções: perfil sem rolagem lateral em celular pequeno com texto ampliado; seletor do laboratório do Módulo 1 cabe na tela; seletor de assunto dos flashcards com nome para leitor de tela; aviso (toast) mais largo.
 - Conferido sem problema: modo offline (páginas, trilhas e imagens abrem), clique duplo no Continuar do treino não pula questão, quem erra tudo vê o caderno de erros e a revisão preenchidos.
 
-## Atualização do site no celular (14/12/2026)
+## Sem porcentagem de cobrança; "Por que isso importa" (14/12/2026)
+
+A pedido do Gabriel saíram de todos os módulos o ranking "O que mais cai na prova?" e as porcentagens por trilha (levavam o aluno a pular assunto). Regra: nunca marcar um assunto como pouco cobrado. O único sinal das provas que ficou é positivo: o selo "Caiu em todas as provas", quando a trilha aparece em todas as provas antigas do banco (freqChip em core/app.js). Cada trilha tem o campo pq no modulo-N/licoes.js, mostrado no primeiro passo como "Por que isso importa": uma ou duas frases ligando o tema ao resto da matéria. Trilha nova precisa ganhar o seu pq. Na simulação, o professor pediu frases exatas (ficou "mantém a água líquida em temperatura ambiente" e saiu "febre alta" da desnaturação) e os alunos preferiram o texto só dentro da trilha, sem alongar os cartões da lista.
+
+## Atualização do site no celular (14/12/2026)## Atualização do site no celular (14/12/2026)
 
 O sw.js busca os arquivos do site com cache:'no-cache' (confere com o servidor se mudou), porque o GitHub Pages deixa o navegador guardar cada arquivo por até 10 minutos e o aluno via a versão velha logo depois de publicar. Quando uma versão nova do sw.js assume uma página já aberta, o menu.js mostra o aviso "Tem uma versão nova do site" com o botão Atualizar (não recarrega sozinho, para não interromper uma resposta). Continua valendo: a cada publicação, subir a VERSAO do sw.js. O repositório tem .nojekyll: o GitHub Pages publica os arquivos como estão, sem passar pelo Jekyll (em 14/12/2026 uma publicação falhou porque o Jekyll consulta a API do GitHub, que deu erro 503 naquela hora). Se chegar e-mail de "pages build and deployment" com falha, conferir em Actions se a execução mais recente passou.
 
@@ -180,7 +188,7 @@ No celular (até 600 px), as tabelas das trilhas (classe stack, em core/style.cs
 
 Feita com o plugin ux-ui-audit (sondas de contraste, toque, títulos e heurísticas em 15 rotas, celular e computador, claro e escuro) e com cinco perfis de estudante navegando: caloura no celular, aluno na véspera fazendo simulado, aluna com zoom de 200% e teclado no tema escuro, aluno sem internet no ônibus e aluna revisando no computador. Decisões que ficam valendo:
 
-- Cores do ranking "O que mais cai" vêm das variáveis --heat1 e --heat2 do style.css (contraste de pelo menos 4,5:1 nos dois temas). Não usar cor fixa em texto.
+- Texto colorido usa variáveis do style.css (contraste de pelo menos 4,5:1 nos dois temas). Não usar cor fixa em texto.
 - A página de uma trilha tem h1 (o título da trilha, com cara de etiqueta, classe lh1). Subtítulos dentro de cartão usam h2.csub, nunca h3 solto.
 - Dentro das trilhas, o tutor só aparece quando a pergunta casa com um conceito específico (rx do tutor.js). Sem casamento, a explicação do próprio passo basta.
 - Quem ainda não começou (nenhuma trilha concluída e menos de 10 respostas) vê "Como estudar aqui" abaixo dos números e do anel de domínio (desde 14/12/2026 o anel aparece sempre, a pedido do Gabriel).

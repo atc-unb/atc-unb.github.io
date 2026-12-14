@@ -9,7 +9,7 @@ window.PARTES = [
 
 window.TRILHAS = [
 /* ============ T1 ============ */
-{id:"t1", parte:1, titulo:"Aminoácidos: as peças", sub:"Do que as proteínas são feitas, como é um aminoácido por dentro e as cinco famílias.", min:20, cards:[
+{id:"t1", parte:1, titulo:"Aminoácidos: as peças", sub:"Do que as proteínas são feitas, como é um aminoácido por dentro e as cinco famílias.", pq:"As proteínas fazem quase todo o trabalho da célula, e tudo começa nas cadeias laterais dos 20 aminoácidos. A família de cada um explica como a proteína se dobra.", min:20, cards:[
  {k:"t", h:"Comece por aqui", b:"A clara do ovo, o seu cabelo, a insulina e a hemoglobina do sangue têm uma coisa em comum: todos são <b>proteínas</b>.<br><br>Parecem coisas muito diferentes. Mesmo assim, todas são montadas com as <b>mesmas peças pequenas</b>. Essas peças se chamam <b>aminoácidos</b>, e esta trilha é sobre elas."},
  {k:"fig", f:"colar", cap:"Pense num colar de contas. Cada conta é um aminoácido. O colar inteiro é a proteína."},
  {k:"t", h:"Por que a ordem importa", b:"Existem <b>20 tipos</b> de aminoácido nas nossas proteínas, como se fossem 20 cores de conta.<br><br>Com as mesmas letras dá para escrever palavras diferentes: AMOR e ROMA usam as mesmas quatro letras, só que em outra ordem. Com as proteínas acontece o mesmo. Uma proteína é como uma palavra muito comprida, com centenas de \"letras\". A <b>ordem</b> dos aminoácidos decide que proteína ela é e o que ela faz.<br><br>Se trocar uma única letra, a palavra pode mudar de sentido. Na anemia falciforme, a hemoglobina tem um aminoácido trocado, e isso basta para causar a doença."},
@@ -58,7 +58,7 @@ window.TRILHAS = [
 
 
 /* ============ T2 ============ */
-{id:"t2", parte:1, titulo:"Ligação peptídica e peptídeos", sub:"Como um aminoácido se prende no outro, as pontas N e C, como contar ligações, encefalinas e insulina.", min:18, cards:[
+{id:"t2", parte:1, titulo:"Ligação peptídica e peptídeos", sub:"Como um aminoácido se prende no outro, as pontas N e C, como contar ligações, encefalinas e insulina.", pq:"A ligação peptídica forma a corrente que vira proteína. Saber as pontas N e C ajuda a ler sequências, hormônios e a tradução no Módulo 4.", min:18, cards:[
  {k:"t", h:"Comece por aqui", b:"Na trilha 1, os aminoácidos eram as contas de um colar. Num colar de verdade, as contas ficam presas num <b>fio</b>.<br><br>Na proteína não existe fio. Cada aminoácido se prende <b>direto no vizinho</b>. Esta trilha mostra como essa ligação acontece e o que dá para contar e ler numa corrente de aminoácidos."},
  {k:"fig", f:"trem", cap:"Pense num trem. Cada vagão tem um engate na frente e outro atrás. O engate de trás de um vagão prende no engate da frente do vagão seguinte."},
  {k:"t", h:"Como as contas se prendem", b:"O aminoácido também tem duas pontas, como o vagão:<ul><li>na frente, o <b>grupo α-amino</b> (o que tem nitrogênio);</li><li>atrás, o <b>grupo α-carboxil</b> (a parte ácida).</li></ul>Para dois aminoácidos se ligarem, o α-carboxil do primeiro encosta no α-amino do segundo. O carboxil perde um <b>OH</b>, o amino perde um <b>H</b>, e esses pedaços saem juntos formando uma molécula de <b>água</b>. O carbono do primeiro fica preso ao nitrogênio do segundo."},
@@ -96,7 +96,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T3 ============ */
-{id:"t3", parte:1, titulo:"Os quatro níveis de estrutura", sub:"Primária, secundária, terciária e quaternária, e o que segura cada uma.", min:20, cards:[
+{id:"t3", parte:1, titulo:"Os quatro níveis de estrutura", sub:"Primária, secundária, terciária e quaternária, e o que segura cada uma.", pq:"A forma da proteína decide o que ela faz. Os quatro níveis mostram como uma fila de aminoácidos vira uma máquina.", min:20, cards:[
  {k:"t", h:"Comece por aqui", b:"Um fio de lã solto não aquece ninguém. Quando alguém tricota esse fio, ele vira uma blusa, com um formato que serve para alguma coisa.<br><br>A corrente de aminoácidos é parecida. Esticada, ela não faz nada. Ela precisa se <b>dobrar</b> num formato exato para funcionar, como uma chave precisa do formato certo para abrir a fechadura."},
  {k:"novo", w:"Forma nativa", b:"É o formato dobrado em que a proteína funciona. \"Nativa\" quer dizer \"de origem\": é o jeito natural daquela proteína.<br><br>Se a forma muda, a função se perde. O professor resume assim: <b>forma é função</b>."},
  {k:"t", h:"A dobra acontece em quatro níveis", b:"Para estudar essa dobra, o professor separa quatro níveis, do mais simples ao mais completo:<ul><li><b>primária</b>: a ordem das contas na corrente;</li><li><b>secundária</b>: pequenos trechos que se enrolam como mola ou se dobram como sanfona;</li><li><b>terciária</b>: a corrente inteira dobrada, como um novelo;</li><li><b>quaternária</b>: dois ou mais novelos juntos, quando a proteína tem mais de uma corrente.</li></ul>"},
@@ -147,7 +147,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T4 ============ */
-{id:"t4", parte:1, titulo:"Desnaturação, príons e agregados", sub:"O que desfaz a forma de uma proteína, por que o calor mata a enzima e o que acontece no Parkinson.", min:14, cards:[
+{id:"t4", parte:1, titulo:"Desnaturação, príons e agregados", sub:"O que desfaz a forma de uma proteína, por que o calor mata a enzima e o que acontece no Parkinson.", pq:"Quando a forma se perde, a função vai junto. Isso explica o ovo cozido e doenças como o Parkinson.", min:14, cards:[
  {k:"t", h:"Comece por aqui", b:"Quebre um ovo na frigideira quente. A clara, que era transparente e mole, fica <b>branca e firme</b> em poucos segundos. Depois de frita, ela não volta a ser transparente.<br><br>A clara é quase só proteína. O calor desfez a forma dessas proteínas, e elas grudaram umas nas outras. Esta trilha é sobre isso."},
  {k:"t", h:"A forma nativa é frágil", b:"Na trilha 3 você viu que a forma da proteína é segura por muitas atrações <b>fracas</b>: ligações de hidrogênio, pontes salinas, interações hidrofóbicas.<br><br>Quando essas atrações se soltam, a proteína se desenrola e perde a forma. Sem a forma, perde a função. As ligações peptídicas continuam inteiras, então a sequência (<b>estrutura primária</b>) não muda. O que se perde são a secundária, a terciária e a quaternária."},
  {k:"novo", w:"Desnaturação", b:"É a perda da forma nativa de uma proteína. \"Desnaturar\" quer dizer tirar do estado natural.<br><br>A proteína desnaturada tem a mesma sequência de antes, mas não funciona."},
@@ -177,7 +177,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T5 ============ */
-{id:"t5", parte:2, titulo:"Ligantes, receptores e alosteria", sub:"Como uma proteína reconhece a molécula certa e como um sinal atravessa a membrana.", min:14, cards:[
+{id:"t5", parte:2, titulo:"Ligantes, receptores e alosteria", sub:"Como uma proteína reconhece a molécula certa e como um sinal atravessa a membrana.", pq:"Hormônios, remédios e sinais só agem quando encaixam na proteína certa. É a mesma ideia de encaixe que volta nas enzimas.", min:14, cards:[
  {k:"t", h:"Comece por aqui", b:"Numa estação de metrô lotada, você reconhece seu amigo no meio de centenas de pessoas pelo rosto dele.<br><br>As proteínas fazem algo parecido. Dentro e fora das células existem milhares de moléculas diferentes, e cada proteína se prende <b>só a uma ou poucas</b> delas. Esta trilha mostra como esse reconhecimento funciona."},
  {k:"novo", w:"Ligante e sítio de ligação", b:"<b>Ligante</b> é a molécula que se prende a uma proteína. O oxigênio é o ligante da hemoglobina; a melatonina é o ligante do receptor MT1.<br><br>O ligante se encaixa num lugar próprio da proteína, uma cavidade chamada <b>sítio de ligação</b>. A forma e a química do sítio combinam com as do ligante."},
  {k:"img", src:"img/s03-sitio-ligacao.webp", alt:"Ligante amarelo e uma proteína verde com uma cavidade do mesmo formato; depois o ligante encaixado na cavidade", cap:"O ligante (amarelo) e o sítio de ligação (a cavidade da proteína verde) têm formas que combinam. As linhas finas são as interações fracas que seguram o encaixe.", cred:"Slide do prof. Luís Alexandre Muehlmann"},
@@ -203,7 +203,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T6 ============ */
-{id:"t6", parte:2, titulo:"Hemoglobina", sub:"Heme, estados T e R, ligação cooperativa, efeito Bohr, 2,3-BPG e anemia falciforme.", min:18, cards:[
+{id:"t6", parte:2, titulo:"Hemoglobina", sub:"Heme, estados T e R, ligação cooperativa, efeito Bohr, 2,3-BPG e anemia falciforme.", pq:"A hemoglobina mostra na prática como a forma de uma proteína muda com o que se liga a ela. É o exemplo que liga estrutura à função.", min:18, cards:[
  {k:"t", h:"Comece por aqui", b:"A cada respiração, o oxigênio entra no pulmão. Mas quem precisa dele são as células do corpo inteiro, até a ponta do dedão do pé.<br><br>Quem leva o oxigênio nessa viagem é a <b>hemoglobina</b>, a proteína que deixa o sangue vermelho. Ela tem uma tarefa difícil: <b>pegar</b> o O₂ no pulmão e <b>soltar</b> nos tecidos."},
  {k:"t", h:"O transporte de O₂", b:"A hemoglobina (Hb) fica dentro das hemácias, as células vermelhas do sangue. Ela é cerca de 34% da massa de cada hemácia.<ul><li>Tem <b>quatro cadeias</b>: duas α e duas β (estrutura quaternária).</li><li>Cada cadeia carrega um <b>heme</b>, e cada heme segura um O₂. Uma Hb leva até <b>4 O₂</b>.</li></ul>A <b>mioglobina</b> é parecida, mas tem <b>uma cadeia</b> só. Ela fica no músculo e guarda O₂."},
  {k:"img", src:"img/s03-quatro-hemes.webp", alt:"Hemoglobina em fitas coloridas com quatro grupos heme destacados em esferas cinza e vermelhas", cap:"As setas apontam os quatro grupos heme da hemoglobina, um em cada cadeia.", cred:"Slide do prof. Luís Alexandre Muehlmann"},
@@ -231,7 +231,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T7 ============ */
-{id:"t7", parte:3, titulo:"O que são enzimas", sub:"Energia de ativação, o que a enzima muda e o que não muda, vias metabólicas e as seis classes.", min:16, cards:[
+{id:"t7", parte:3, titulo:"O que são enzimas", sub:"Energia de ativação, o que a enzima muda e o que não muda, vias metabólicas e as seis classes.", pq:"Sem enzimas, as reações do corpo seriam lentas demais para manter a vida. É a base da cinética, dos inibidores e do metabolismo.", min:16, cards:[
  {k:"t", h:"Comece por aqui", b:"Você come um pão e, em poucas horas, ele já foi digerido. Fora do corpo, as mesmas reações levariam milhares ou milhões de anos para acontecer.<br><br>Quem faz essa diferença são as <b>enzimas</b>. Elas também estão no pão (o fermento), no queijo, na cerveja e no sabão em pó, que tira manchas com enzimas."},
  {k:"novo", w:"Catalisador e enzima", b:"<b>Catalisador</b> é algo que deixa uma reação mais rápida e sai dela do mesmo jeito que entrou.<br><br><b>Enzima</b> é o catalisador produzido pelos seres vivos. Ela acelera a reação milhões ou bilhões de vezes, é <b>específica</b> (só trabalha com uma ou poucas reações) e <b>não é gasta</b>: termina a reação pronta para a próxima."},
  {k:"t", h:"Catalisadores da vida", b:"Quase todas as enzimas são <b>proteínas</b>. A exceção são as <b>ribozimas</b>, que são moléculas de RNA capazes de catalisar reações.<br><br>Nenhuma enzima é lipídeo ou carboidrato."},
@@ -263,7 +263,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T8 ============ */
-{id:"t8", parte:3, titulo:"Como as enzimas catalisam", sub:"Sítio ativo, complexos ES e EP, cofatores, coenzimas, hidrólise e a tríade catalítica.", min:14, cards:[
+{id:"t8", parte:3, titulo:"Como as enzimas catalisam", sub:"Sítio ativo, complexos ES e EP, cofatores, coenzimas, hidrólise e a tríade catalítica.", pq:"Mostra o que acontece dentro do sítio ativo. Ajuda a entender por que as vitaminas viram coenzimas e como os remédios bloqueiam uma enzima.", min:14, cards:[
  {k:"t", h:"Comece por aqui", b:"Uma tesoura corta uma folha, depois outra, depois outra. Ela não se gasta a cada corte.<br><br>A enzima é parecida: pega o substrato, faz a reação, solta o produto e fica livre para a próxima molécula. Esta trilha mostra o que acontece em cada uma dessas etapas."},
  {k:"t", h:"Sítio ativo", b:"O <b>sítio ativo</b> é a cavidade da enzima onde o substrato se encaixa e a reação acontece. É o sítio de ligação de uma enzima.<br><br>Ele é formado por poucos resíduos que podem estar longe na sequência, mas ficam lado a lado por causa da dobra da proteína. A forma e a química do sítio combinam com as do substrato, e por isso a enzima é específica."},
  {k:"img", src:"img/e03-sitio-ativo.webp", alt:"Enzima verde com uma cavidade indicada por uma seta como sítio ativo", cap:"O sítio ativo é a parte da enzima onde a reação é catalisada.", cred:"Slide do prof. Luís Alexandre Muehlmann"},
@@ -290,7 +290,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T9 ============ */
-{id:"t9", parte:3, titulo:"Cinética: Vmax, KM e kcat", sub:"Velocidade da reação, afinidade, rapidez de cada enzima e o gráfico duplo-recíproco.", min:18, cards:[
+{id:"t9", parte:3, titulo:"Cinética: Vmax, KM e kcat", sub:"Velocidade da reação, afinidade, rapidez de cada enzima e o gráfico duplo-recíproco.", pq:"Vmax e KM dizem quanto uma enzima trabalha e quanto ela gosta do substrato. Com isso você lê o gráfico e compara enzimas e inibidores.", min:18, cards:[
  {k:"t", h:"Comece por aqui", b:"Pense num supermercado com cinco caixas. Quando chegam poucos clientes, cada cliente a mais aumenta o número de compras passadas por minuto. Quando a fila é enorme, os cinco caixas já estão ocupados o tempo todo: mais gente na fila não aumenta a velocidade.<br><br>As enzimas se comportam do mesmo jeito. O substrato é o cliente, e cada molécula de enzima é um caixa."},
  {k:"t", h:"A velocidade depende do substrato", b:"Com pouco substrato, quase todas as enzimas estão livres, e cada molécula a mais de substrato aumenta bastante a velocidade.<br><br>Com muito substrato, todos os sítios ativos estão ocupados ao mesmo tempo. A enzima está <b>saturada</b>, e a velocidade para de subir. A curva da velocidade contra a concentração de substrato fica em forma de arco (hipérbole). Ela é descrita pela equação de <b>Michaelis-Menten</b>."},
  {k:"img", src:"img/e04-michaelis.webp", alt:"Gráfico da velocidade de reação pela concentração de substrato: a curva sobe e se aproxima de Vmax; KM é a concentração em que a velocidade é Vmax/2", cap:"A curva sobe e se aproxima de um teto, a Vmax. O KM fica embaixo da metade do teto (Vmax/2).", cred:"Slide do prof. Luís Alexandre Muehlmann"},
@@ -323,7 +323,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T10 ============ */
-{id:"t10", parte:3, titulo:"Inibidores de enzimas", sub:"Competitivo, não competitivo, incompetitivo e irreversível, com harmina, selegilina e aspirina.", min:18, cards:[
+{id:"t10", parte:3, titulo:"Inibidores de enzimas", sub:"Competitivo, não competitivo, incompetitivo e irreversível, com harmina, selegilina e aspirina.", pq:"Boa parte dos remédios funciona inibindo uma enzima, como a aspirina. Saber o tipo de inibidor explica o efeito no gráfico e no corpo.", min:18, cards:[
  {k:"t", h:"Comece por aqui", b:"Muitos remédios funcionam <b>freando uma enzima</b>. A aspirina freia a enzima que produz moléculas da inflamação. As estatinas freiam uma enzima que fabrica colesterol. A amoxicilina com clavulanato freia enzimas de bactérias.<br><br>Uma molécula que diminui a atividade de uma enzima se chama <b>inibidor</b>. Esta trilha mostra os tipos de inibidor e como reconhecer cada um num gráfico."},
  {k:"t", h:"Os tipos", b:"<b>Inespecíficos</b>: calor, ácidos, bases e solventes. Eles desnaturam qualquer proteína (trilha 4).<br><b>Específicos</b>: moléculas que se prendem a uma enzima determinada. Dividem-se em:<ul><li><b>irreversíveis</b>: fazem ligação <b>covalente</b> com a enzima, que fica estragada;</li><li><b>reversíveis</b>: prendem por interações fracas e podem se soltar. São <b>competitivos</b>, <b>não competitivos</b> ou <b>incompetitivos</b>.</li></ul>"},
  {k:"img", src:"img/e05-tipos.webp", alt:"Diagrama: inibição não específica (desnaturação) e específica, que se divide em irreversível e reversível; a reversível em competitiva, não competitiva e incompetitiva", cap:"O mapa dos tipos de inibição, como o professor organiza.", cred:"Slide do prof. Luís Alexandre Muehlmann"},
@@ -354,7 +354,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T11 ============ */
-{id:"t11", parte:3, titulo:"Regulação e vias metabólicas", sub:"Alosteria homo e heterotrópica, retroalimentação negativa, fosforilação, zimogênios e a glicólise.", min:18, cards:[
+{id:"t11", parte:3, titulo:"Regulação e vias metabólicas", sub:"Alosteria homo e heterotrópica, retroalimentação negativa, fosforilação, zimogênios e a glicólise.", pq:"A célula liga e desliga suas vias conforme a necessidade. Fecha o módulo juntando forma, encaixe e controle.", min:18, cards:[
  {k:"t", h:"Comece por aqui", b:"Uma máquina de lavar tem botões para ligar, desligar, encher mais ou menos de água. Sem controle, ela inundaria a lavanderia.<br><br>A célula também precisa controlar suas enzimas: acelerar uma via quando falta um produto e frear quando já tem o bastante. Ela faz isso controlando algumas enzimas, em geral as do começo da via."},
  {k:"t", h:"Por que controlar", b:"O professor cobra quatro formas de controle:<ul><li><b>alosterismo</b>: moléculas que se prendem à enzima e mudam a forma dela;</li><li><b>modificação covalente</b>: colocar ou tirar um grupo químico da enzima (fosforilação, corte do zimogênio);</li><li><b>acesso ao substrato</b>: a enzima só trabalha se o substrato chegar até ela;</li><li><b>síntese e degradação</b> da enzima: fabricar mais ou destruir (no proteassomo).</li></ul>"},
  {k:"img", src:"img/e06-tipos-regulacao.webp", alt:"Esquema: como a atividade enzimática é regulada? Alosterismo, modificação covalente, acesso ao substrato, síntese ou degradação da própria enzima", cap:"As quatro formas de regular uma enzima.", cred:"Slide do prof. Luís Alexandre Muehlmann"},

@@ -9,7 +9,7 @@ window.PARTES = [
 
 window.TRILHAS = [
 /* ============ T1 ============ */
-{id:"t1", parte:1, titulo:"Nucleotídeos: os tijolos", sub:"O dogma central, as três partes do nucleotídeo, purinas, pirimidinas e os nomes.", min:16, cards:[
+{id:"t1", parte:1, titulo:"Nucleotídeos: os tijolos", sub:"O dogma central, as três partes do nucleotídeo, purinas, pirimidinas e os nomes.", pq:"O DNA guarda a receita de todas as proteínas que você estudou. Os nucleotídeos são as letras dessa receita.", min:16, cards:[
  {k:"t", h:"Comece por aqui", b:"Pense numa biblioteca com um livro de receitas raro. O livro original nunca sai de lá. Quem quer cozinhar tira uma <b>xerox</b> da página certa e leva para a cozinha.<br><br>Na célula, o livro é o <b>DNA</b>, guardado no núcleo. A xerox é o <b>RNA</b>. O bolo pronto é a <b>proteína</b>. Este módulo inteiro é sobre esse caminho."},
  {k:"novo", w:"Dogma central", b:"É o nome do caminho da informação na célula: <b>DNA → RNA → proteína</b>.<ul><li>Copiar o DNA inteiro é a <b>replicação</b>.</li><li>Copiar um trecho do DNA em RNA é a <b>transcrição</b>.</li><li>Ler o RNA e montar a proteína é a <b>tradução</b>.</li></ul>"},
  {k:"fig", f:"dogma", cap:"Setas cheias: o caminho de toda célula. Tracejada: caso especial de alguns vírus, como o HIV, que fazem DNA a partir de RNA."},
@@ -54,7 +54,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T2 ============ */
-{id:"t2", parte:1, titulo:"Dupla hélice, RNA e cromossomos", sub:"Fosfodiéster, pontas 5′ e 3′, pareamento, tipos de RNA, gene e cromossomo.", min:16, cards:[
+{id:"t2", parte:1, titulo:"Dupla hélice, RNA e cromossomos", sub:"Fosfodiéster, pontas 5′ e 3′, pareamento, tipos de RNA, gene e cromossomo.", pq:"O pareamento das bases é o que permite copiar o DNA e ler um gene. Explica também os tipos de RNA usados na tradução.", min:16, cards:[
  {k:"t", h:"Comece por aqui", b:"Um zíper tem dois lados. Cada dente de um lado se encaixa num dente do outro lado, e o zíper fecha.<br><br>O DNA é parecido: duas fitas de nucleotídeos, encaixadas pelas bases, como os dentes de um zíper. E depois o conjunto se enrola, formando a famosa <b>dupla hélice</b>."},
  {k:"t", h:"A fita: ligação 3′,5′-fosfodiéster", b:"Numa fita, os nucleotídeos se prendem assim: o fosfato de um nucleotídeo faz uma ponte entre o <b>C3′</b> do açúcar anterior e o <b>C5′</b> do seu próprio açúcar. O resultado é um corrimão de açúcar e fosfato, açúcar e fosfato…, com as bases para o lado."},
  {k:"novo", w:"Ligação fosfodiéster", b:"É essa ponte de fosfato entre dois açúcares. \"Di-éster\" porque o fosfato faz <b>duas</b> ligações éster: uma com o C3′ de um açúcar e outra com o C5′ do açúcar seguinte."},
@@ -90,7 +90,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T3 ============ */
-{id:"t3", parte:1, titulo:"Replicação do DNA", sub:"Semiconservativa, origem, forquilha, enzimas, fita líder e fita atrasada.", min:16, cards:[
+{id:"t3", parte:1, titulo:"Replicação do DNA", sub:"Semiconservativa, origem, forquilha, enzimas, fita líder e fita atrasada.", pq:"Antes de se dividir, a célula precisa copiar todo o DNA sem erro. Muitos remédios contra vírus e câncer agem aqui.", min:16, cards:[
  {k:"t", h:"Comece por aqui", b:"Antes de uma célula se dividir em duas, cada célula-filha precisa receber o DNA inteiro. Então a célula tira uma cópia completa de todo o seu DNA: 3 bilhões de pares de bases, com pouquíssimos erros.<br><br>Isso acontece na <b>fase S</b> do ciclo celular, no <b>núcleo</b>. A mitocôndria também copia o próprio DNA."},
  {k:"t", h:"Cada fita vira molde", b:"Abra o zíper do DNA. Cada metade sozinha tem toda a informação, porque A só combina com T e G só com C. Então cada fita velha serve de <b>molde</b> para montar uma fita nova.<br><br>No fim, cada DNA-filho tem <b>uma fita velha e uma nova</b>."},
  {k:"novo", w:"Semiconservativa", b:"É o nome desse jeito de copiar: cada DNA novo conserva <b>metade</b> (\"semi\") do DNA antigo, uma das fitas."},
@@ -123,7 +123,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T4 ============ */
-{id:"t4", parte:1, titulo:"Danos e reparo do DNA", sub:"Oxidação, desaminação, dímeros de pirimidina e os sistemas de conserto.", min:10, cards:[
+{id:"t4", parte:1, titulo:"Danos e reparo do DNA", sub:"Oxidação, desaminação, dímeros de pirimidina e os sistemas de conserto.", pq:"O DNA sofre danos todos os dias. Quando o conserto falha, surgem mutações e câncer.", min:10, cards:[
  {k:"t", h:"O DNA se estraga o tempo todo", b:"Sol forte, fumaça de cigarro e até a água dentro da célula atacam o DNA todos os dias. Cada dano é como uma letra borrada numa receita.<br><br>Se o dano não for consertado antes da próxima cópia, a letra errada passa para as células-filhas: vira uma <b>mutação</b>."},
  {k:"tab", h:"Os quatro danos do slide", c:["Dano","O que vira","Pareia com","Causa"], r:[
    ["Oxidação da guanina","8-oxoguanina","A (em vez de C)","radicais livres, fumaça"],
@@ -147,7 +147,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T5 ============ */
-{id:"t5", parte:1, titulo:"Gene, transcrição e processamento", sub:"RNA polimerase, fita codificante, promotor, quepe, splicing e cauda poli-A.", min:18, cards:[
+{id:"t5", parte:1, titulo:"Gene, transcrição e processamento", sub:"RNA polimerase, fita codificante, promotor, quepe, splicing e cauda poli-A.", pq:"É o primeiro passo para transformar um gene numa proteína. Mostra como a célula escolhe o que ler e prepara o RNA.", min:18, cards:[
  {k:"t", h:"Comece por aqui", b:"Volte à biblioteca: o livro de receitas (DNA) não sai do núcleo. Para cozinhar, alguém tira a xerox de <b>uma página</b>, ou seja, de um gene.<br><br>Tirar essa xerox, copiando um gene em RNA, é a <b>transcrição</b>. Quem faz a cópia é a <b>RNA polimerase</b>, dentro do núcleo."},
  {k:"t", h:"Transcrição: copiar um gene em RNA", b:"A RNA polimerase abre um trechinho do DNA, lê <b>uma</b> das fitas e monta um RNA que combina com ela:<ul><li>lê a fita no sentido <b>3′→5′</b> e monta o RNA no sentido <b>5′→3′</b>;</li><li>usa ribonucleotídeos (ATP, GTP, CTP, UTP), com <b>U</b> no lugar de T;</li><li><b>não precisa de primer</b>;</li><li>começa no <b>promotor</b> do gene.</li></ul>"},
  {k:"fig", f:"transcricao", cap:"A RNA polimerase abre um trecho, copia uma das fitas e fecha a hélice atrás de si."},
@@ -179,7 +179,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T6 ============ */
-{id:"t6", parte:1, titulo:"Tradução e código genético", sub:"Códons, tRNA, ribossomo, sítios A, P e E.", min:16, cards:[
+{id:"t6", parte:1, titulo:"Tradução e código genético", sub:"Códons, tRNA, ribossomo, sítios A, P e E.", pq:"Aqui a receita do DNA vira a corrente de aminoácidos do Módulo 2. O código genético liga os dois módulos.", min:16, cards:[
  {k:"t", h:"Comece por aqui", b:"O mRNA chegou ao citosol. Ele é uma fila de letras (A, U, G, C), mas a proteína é uma fila de aminoácidos. Como transformar uma coisa na outra?<br><br>É como traduzir um texto de uma língua para outra. A célula tem um dicionário fixo, o <b>código genético</b>, e uma máquina que lê e monta, o <b>ribossomo</b>."},
  {k:"novo", w:"Códon", b:"O ribossomo lê o mRNA de <b>três em três letras</b>. Cada trinca é um <b>códon</b>, e cada códon é uma \"palavra\" do código. Um códon pode significar:<ul><li>um <b>aminoácido</b>;</li><li>o <b>início</b> da tradução: <b>AUG</b> (metionina);</li><li>o <b>fim</b> da tradução: <b>UAA, UAG, UGA</b> (parada, sem aminoácido).</li></ul>"},
  {k:"t", h:"O código genético", b:"Com 4 letras em trincas há 4×4×4 = <b>64 códons</b> para só 20 aminoácidos. Por isso quase todo aminoácido tem mais de um códon (a leucina tem seis). Diz-se que o código é <b>degenerado</b>.<br><br>O código também é <b>universal</b>: vírus, bactérias e humanos usam o mesmo dicionário."},
@@ -197,7 +197,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T7 ============ */
-{id:"t7", parte:2, titulo:"O endereço das proteínas e o RE", sub:"Sequência sinal, SRP, entrada cotraducional, RER, REL e proteínas de membrana.", min:18, cards:[
+{id:"t7", parte:2, titulo:"O endereço das proteínas e o RE", sub:"Sequência sinal, SRP, entrada cotraducional, RER, REL e proteínas de membrana.", pq:"Cada proteína precisa chegar ao lugar certo para funcionar. A sequência sinal funciona como um endereço.", min:18, cards:[
  {k:"t", h:"Comece por aqui", b:"Pense na célula como uma cidade. O <b>núcleo</b> é a prefeitura, com o arquivo das leis (o DNA). O <b>retículo endoplasmático</b> (RE) é a fábrica. O <b>complexo de Golgi</b> é a agência dos Correios. As <b>vesículas</b> são os caminhões de entrega. O <b>lisossomo</b> é a usina de reciclagem. A <b>mitocôndria</b> é a usina de energia.<br><br>Cada prédio tem paredes próprias, as membranas. Esta trilha mostra como cada proteína chega ao prédio certo."},
  {k:"fig", f:"celula", cap:"Uma célula animal desenhada com as organelas que aparecem nesta parte do módulo. Toque para ampliar e use os números da lista."},
  {k:"novo", w:"Lúmen e citosol", b:"<b>Citosol</b> é o líquido da célula, fora das organelas. <b>Lúmen</b> é o espaço de dentro de uma organela com membrana, como o interior do RE ou do Golgi.<br><br>A membrana da organela separa os dois."},
@@ -240,7 +240,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T8 ============ */
-{id:"t8", parte:2, titulo:"Golgi, vesículas, endossomos e lisossomos", sub:"Glicosilação, secreção, endocitose e digestão dentro da célula.", min:18, cards:[
+{id:"t8", parte:2, titulo:"Golgi, vesículas, endossomos e lisossomos", sub:"Glicosilação, secreção, endocitose e digestão dentro da célula.", pq:"É o caminho das proteínas que saem da célula e a forma como a célula come e digere o que entra.", min:18, cards:[
  {k:"t", h:"Comece por aqui", b:"A proteína saiu do RER. Agora ela precisa chegar ao destino final: a membrana, o lado de fora da célula ou o lisossomo. Quem faz essa entrega são as <b>vesículas</b>, e quem separa os pacotes é o <b>complexo de Golgi</b>, a agência dos Correios da célula."},
  {k:"novo", w:"Vesícula", b:"É uma bolinha de membrana que carrega carga de um lugar a outro. Ela brota de uma membrana, viaja e se funde com a membrana de destino. O que estava dentro dela continua do lado de dentro (no lúmen) durante toda a viagem."},
  {k:"t", h:"Os caminhões andam em trilhos", b:"As vesículas viajam <b>sobre microtúbulos</b>, puxadas por proteínas motoras (trilha 10). Para brotar, a vesícula ganha uma capa de proteína (clatrina, COPI ou COPII).<br><br>Do RER para o Golgi, as proteínas vão <b>dentro de vesículas</b>. Nunca soltas no citosol."},
@@ -269,7 +269,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T9 ============ */
-{id:"t9", parte:2, titulo:"Núcleo, mitocôndria e peroxissomo", sub:"Envelope nuclear, poros, produção de ATP e DNA mitocondrial.", min:14, cards:[
+{id:"t9", parte:2, titulo:"Núcleo, mitocôndria e peroxissomo", sub:"Envelope nuclear, poros, produção de ATP e DNA mitocondrial.", pq:"O núcleo guarda o DNA e a mitocôndria produz o ATP. Liga o DNA à energia da célula.", min:14, cards:[
  {k:"t", h:"Comece por aqui", b:"Três organelas desta trilha têm papéis bem diferentes: o <b>núcleo</b> guarda o DNA, a <b>mitocôndria</b> produz a maior parte da energia (ATP) e o <b>peroxissomo</b> quebra algumas moléculas e destrói água oxigenada."},
  {k:"fig", f:"nucleo", cap:"O envelope nuclear tem duas membranas; a externa continua na membrana do RER."},
  {k:"novo", w:"Envelope nuclear", b:"É a parede do núcleo. Ela é feita de <b>duas membranas</b>:<ul><li>a <b>externa</b> é contínua com a membrana do <b>RER</b> e tem ribossomos;</li><li>entre as duas fica o <b>espaço perinuclear</b>, contínuo com o lúmen do RE.</li></ul>"},
@@ -289,7 +289,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T10 ============ */
-{id:"t10", parte:3, titulo:"Citoesqueleto", sub:"Filamentos de actina, filamentos intermediários e microtúbulos.", min:16, cards:[
+{id:"t10", parte:3, titulo:"Citoesqueleto", sub:"Filamentos de actina, filamentos intermediários e microtúbulos.", pq:"O citoesqueleto dá forma à célula, move as vesículas e separa os cromossomos na divisão.", min:16, cards:[
  {k:"t", h:"Comece por aqui", b:"Uma barraca de camping fica de pé por causa das varetas. Tire as varetas e ela desaba.<br><br>A célula também tem varetas por dentro: uma rede de <b>fios de proteína</b> chamada <b>citoesqueleto</b>. Mas, diferente das varetas da barraca, esses fios são montados e desmontados o tempo todo."},
  {k:"t", h:"O que o citoesqueleto faz", b:"<ul><li><b>Organiza</b> o interior da célula: separa os cromossomos na divisão e coloca cada organela no lugar.</li><li>Dá <b>forma</b> à célula: o neurônio com seus prolongamentos longos, por exemplo.</li><li>Permite <b>movimento</b>: o neutrófilo correndo atrás de uma bactéria.</li></ul>É <b>dinâmico</b>: os filamentos são montados e desmontados sem parar, como as formigas que fazem uma ponte com o corpo e depois a desfazem."},
  {k:"fig", f:"citoesq", cap:"Os três tipos de filamento, do mais fino ao mais grosso."},
@@ -316,7 +316,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T11 ============ */
-{id:"t11", parte:3, titulo:"Junções celulares e matriz extracelular", sub:"Ocludente, aderente, desmossomo, GAGs e proteoglicanos.", min:16, cards:[
+{id:"t11", parte:3, titulo:"Junções celulares e matriz extracelular", sub:"Ocludente, aderente, desmossomo, GAGs e proteoglicanos.", pq:"As junções e a matriz prendem as células e formam os tecidos. Usa os carboidratos e as proteínas dos módulos anteriores.", min:16, cards:[
  {k:"t", h:"Comece por aqui", b:"Num muro de tijolos, a força vem de dois lugares: dos tijolos colados uns nos outros e da argamassa entre eles.<br><br>Nos tecidos acontece algo parecido. As células se prendem umas às outras por <b>junções</b>, e ficam apoiadas numa rede de moléculas por fora delas, a <b>matriz extracelular</b>."},
  {k:"t", h:"Dois jeitos de montar um tecido", b:"<ul><li><b>Epitélio</b> (pele, intestino): células coladas umas nas outras, quase sem matriz entre elas, apoiadas numa camada fina chamada <b>lâmina basal</b>. Quem aguenta a força são as junções ligadas ao citoesqueleto.</li><li><b>Tecido conjuntivo</b> (derme, tendão): células espalhadas no meio de muita matriz, com fibras de colágeno. Quem aguenta a força é a própria matriz.</li></ul>"},
  {k:"fig", f:"juncoes", cap:"As junções de uma célula epitelial, do topo (apical) até a base."},
@@ -342,7 +342,7 @@ window.TRILHAS = [
 ]},
 
 /* ============ T12 ============ */
-{id:"t12", parte:3, titulo:"Casos de prova: fármacos e vírus", sub:"AZT, aciclovir, 5-FU, gemcitabina e como cada vírus usa a célula.", min:14, cards:[
+{id:"t12", parte:3, titulo:"Casos de prova: fármacos e vírus", sub:"AZT, aciclovir, 5-FU, gemcitabina e como cada vírus usa a célula.", pq:"Junta o módulo inteiro: cada remédio ou vírus mexe num passo que você já estudou, da replicação à tradução.", min:14, cards:[
  {k:"t", h:"Como o professor monta a P4", b:"Toda prova recente tem um tema e muitas afirmações de V ou F, mais perguntas curtas:<ul><li>2019.2: quadro de moléculas (fármacos)</li><li>2022.2: V ou F direto</li><li>2023.1: rotavírus</li><li>2023.2: doença de Alzheimer</li><li>2024.1: herpes simplex</li><li>2025.2: COVID-19</li></ul>Para cada processo, saiba <b>onde ocorre</b>, <b>quem faz</b> e <b>em que sentido</b>. Quase toda afirmação F troca um desses três."},
  {k:"t", h:"Remédios que imitam tijolos", b:"Vários remédios contra vírus e câncer funcionam como um tijolo falso. A polimerase pensa que é um nucleotídeo de verdade e o encaixa na fita. Só que o tijolo falso não tem onde prender o próximo (falta o OH no C3′), e a fita para de crescer."},
  {k:"tab", h:"Fármacos que já caíram", c:["Fármaco","O que é","Por que funciona"], r:[

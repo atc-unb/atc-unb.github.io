@@ -11,7 +11,7 @@ const CR="Slide do prof. Luís Alexandre Muehlmann";
 const I=(src,alt,cap)=>({k:"img",src:"img/"+src+".webp",alt,cap,cred:CR});
 window.TRILHAS = [
 /* ============ T1 ============ */
-{id:"t1", parte:1, titulo:"O átomo", sub:"Do que tudo é feito, como o átomo foi descoberto e como ler o símbolo de um elemento.", min:20, cards:[
+{id:"t1", parte:1, titulo:"O átomo", sub:"Do que tudo é feito, como o átomo foi descoberto e como ler o símbolo de um elemento.", pq:"Tudo o que a disciplina estuda, da água ao DNA, é feito de átomos. Saber como o átomo é por dentro explica por que ele se liga do jeito que se liga.", min:20, cards:[
  {k:"t", h:"Comece por aqui", b:"Pegue um grão de sal. Corte ao meio. Corte de novo. E de novo.<br><br>Se você tivesse uma faca infinitamente fina, uma hora chegaria num pedaço que não dá mais para cortar sem que ele deixe de ser sal. Seguindo o corte ainda mais fundo, você chegaria aos <b>átomos</b>.<br><br>Tudo que tem massa e ocupa espaço é feito de átomos: a água, o ar, o seu corpo, o café da prova. Isso tudo se chama <b>matéria</b>."},
  {k:"fig", f:"zoom", cap:"Dando zoom num grão de sal até chegar ao átomo. Cada passo é milhares de vezes menor que o anterior."},
  {k:"novo", w:"Matéria", b:"É tudo o que tem <b>massa</b> e ocupa <b>espaço</b> (tem volume). Uma pedra, um gás, uma célula.<br><br>Luz e calor são formas de energia e ficam fora dessa definição."},
@@ -41,7 +41,7 @@ window.TRILHAS = [
  {k:"q", q:{tipo:"mc", q:"O cátion Na⁺ (Z = 11) tem quantos elétrons?", o:["10","11","12","23"], a:0, e:"O átomo neutro teria 11. O sinal + indica que perdeu 1 elétron: 11 − 1 = 10."}}
 ]},
 /* ============ T2 ============ */
-{id:"t2", parte:1, titulo:"Configuração eletrônica", sub:"Onde os elétrons ficam, o diagrama de Pauling e a camada de valência.", min:20, cards:[
+{id:"t2", parte:1, titulo:"Configuração eletrônica", sub:"Onde os elétrons ficam, o diagrama de Pauling e a camada de valência.", pq:"Os elétrons da última camada decidem quantas ligações cada átomo faz. É daí que sai o formato de todas as moléculas da vida.", min:20, cards:[
  {k:"t", h:"Comece por aqui", b:"Imagine um prédio onde os andares de baixo são mais baratos. Os moradores vão ocupando primeiro o térreo, depois o 1º andar, e assim por diante. Ninguém vai para o 5º andar se ainda tem vaga no 2º.<br><br>Os elétrons fazem igual: ocupam primeiro os lugares de <b>menor energia</b>, os mais perto do núcleo."},
  {k:"t", h:"Os seis elementos da vida", b:"Antes de distribuir elétrons, o professor pede para focar em seis elementos. Juntos, eles formam quase todas as moléculas dos seres vivos:<br><br><b>C</b> carbono (Z = 6), <b>H</b> hidrogênio (Z = 1), <b>O</b> oxigênio (Z = 8), <b>N</b> nitrogênio (Z = 7), <b>P</b> fósforo (Z = 15) e <b>S</b> enxofre (Z = 16).<br><br>A sigla para lembrar é <b>CHONPS</b>. Só C, H, O e N já somam mais de 95% da massa do corpo humano."},
  {k:"q", q:{tipo:"mc", q:"Quantos elétrons tem um átomo neutro de oxigênio (Z = 8)?", o:["8","16","6","2"], a:0, e:"Átomo neutro: elétrons = prótons = Z = 8."}},
@@ -66,7 +66,7 @@ window.TRILHAS = [
  {k:"q", q:{tipo:"mc", q:"Quantos elétrons de valência tem o enxofre (S: 1s² 2s² 2p⁶ 3s² 3p⁴)?", o:["6","4","16","2"], a:0, e:"O nível mais alto é o 3: 3s² + 3p⁴ = 6."}}
 ]},
 /* ============ T3 ============ */
-{id:"t3", parte:1, titulo:"Ligação covalente e valência", sub:"Por que os átomos se ligam, a regra do octeto e quantas ligações cada átomo faz.", min:25, cards:[
+{id:"t3", parte:1, titulo:"Ligação covalente e valência", sub:"Por que os átomos se ligam, a regra do octeto e quantas ligações cada átomo faz.", pq:"Carbono, hidrogênio, oxigênio e nitrogênio montam as moléculas da vida por ligações covalentes. Contar as ligações é o primeiro passo para ler qualquer molécula.", min:25, cards:[
  {k:"t", h:"Comece por aqui", b:"Dois vizinhos querem assistir a um jogo, mas cada um só tem metade do dinheiro da assinatura. A solução: dividem uma assinatura e os dois assistem.<br><br>Átomos fazem algo parecido com elétrons. Dois átomos colocam um elétron cada no meio e passam a <b>compartilhar</b> esse par. Esse par compartilhado prende um átomo ao outro."},
  {k:"novo", w:"Ligação covalente", b:"É a ligação formada por <b>2 elétrons compartilhados</b> entre dois átomos. Cada átomo costuma entrar com um elétron.<br><br>\"Co\" quer dizer junto e \"valente\" vem de valência: os elétrons de valência ficam juntos, divididos entre os dois."},
  {k:"fig", f:"compartilha", cap:"Dois hidrogênios, cada um com 1 elétron, compartilham o par e formam a molécula H₂."},
@@ -93,7 +93,7 @@ window.TRILHAS = [
  {k:"q", q:{tipo:"vf", s:"Na fórmula em linhas, cada vértice representa um átomo de carbono, e os hidrogênios ligados a carbono costumam ser omitidos.", a:true, e:"É a convenção do slide da histidina."}}
 ]},
 /* ============ T4 ============ */
-{id:"t4", parte:1, titulo:"Eletronegatividade e polaridade", sub:"Quem puxa mais os elétrons, ligação polar, cargas parciais e molécula polar.", min:20, cards:[
+{id:"t4", parte:1, titulo:"Eletronegatividade e polaridade", sub:"Quem puxa mais os elétrons, ligação polar, cargas parciais e molécula polar.", pq:"Saber se uma molécula é polar diz se ela se mistura com a água. Isso explica por que o açúcar dissolve, o óleo não e a membrana tem duas camadas.", min:20, cards:[
  {k:"t", h:"Comece por aqui", b:"Num cabo de guerra entre duas pessoas igualmente fortes, a corda fica parada no meio. Se uma for bem mais forte, a corda vai para o lado dela.<br><br>Numa ligação covalente, o par de elétrons é a corda. Se os dois átomos puxam igual, o par fica no meio. Se um puxa mais, o par fica mais perto dele."},
  {k:"fig", f:"cabo", cap:"O par de elétrons é a corda do cabo de guerra. Quem puxa mais fica com a corda mais perto."},
  {k:"novo", w:"Eletronegatividade", b:"É a <b>força com que um átomo puxa</b> os elétrons de uma ligação covalente para perto de si.<br><br>Nos seres vivos, o oxigênio é o que mais puxa, seguido do nitrogênio."},
@@ -117,7 +117,7 @@ window.TRILHAS = [
  {k:"q", q:{tipo:"vf", s:"Os átomos de oxigênio da cafeína (nos grupos C=O) têm carga parcial negativa (δ−).", a:true, e:"O oxigênio é o mais eletronegativo dos CHONPS e puxa os elétrons do C=O."}}
 ]},
 /* ============ T5 ============ */
-{id:"t5", parte:2, titulo:"Ligação de hidrogênio", sub:"As duas condições, doador e aceptor, a água e o DNA.", min:20, cards:[
+{id:"t5", parte:2, titulo:"Ligação de hidrogênio", sub:"As duas condições, doador e aceptor, a água e o DNA.", pq:"A ligação de hidrogênio segura as duas fitas do DNA, dá forma às proteínas e mantém a água líquida em temperatura ambiente. Ela volta em quase todos os módulos.", min:20, cards:[
  {k:"t", h:"Comece por aqui", b:"Por que a água ferve a 100 °C, e não bem antes, como outras moléculas pequenas? Por que o seu cabelo molhado e escovado fica com outro formato depois de seco?<br><br>Nos dois casos, a resposta é a mesma: uma atração entre moléculas chamada <b>ligação de hidrogênio</b>. Ela é bem mais fraca que a ligação covalente, mas acontece aos milhões."},
  {k:"t", h:"Dentro da molécula e entre moléculas", b:"Até agora você viu a ligação <b>covalente</b>, que prende os átomos <b>dentro</b> de uma molécula. Ela é forte: para quebrar a O–H da água é preciso uma reação química e muita energia.<br><br>Agora vem outro tipo de atração: a que acontece <b>entre</b> moléculas (ou entre partes distantes de uma mesma molécula grande). Essas atrações se chamam <b>interações não covalentes</b> e são muito mais fracas. Um aquecimento leve já desfaz."},
  {k:"novo", w:"Interação intermolecular", b:"É a atração entre moléculas diferentes. \"Inter\" quer dizer entre. Também é chamada de <b>interação não covalente</b>, porque não há elétrons compartilhados."},
@@ -139,7 +139,7 @@ window.TRILHAS = [
  {k:"q", q:{tipo:"vf", s:"O etanol (CH₃CH₂OH) é miscível em água principalmente por causa das ligações de hidrogênio do grupo –OH.", a:true, e:"O –OH é doador e aceptor. Foi a P1 2023.2."}}
 ]},
 /* ============ T6 ============ */
-{id:"t6", parte:2, titulo:"As outras interações e a solubilidade", sub:"Iônica, íon-dipolo, dipolo-dipolo, induzidas, dispersão e interação hidrofóbica.", min:25, cards:[
+{id:"t6", parte:2, titulo:"As outras interações e a solubilidade", sub:"Iônica, íon-dipolo, dipolo-dipolo, induzidas, dispersão e interação hidrofóbica.", pq:"Essas forças fracas explicam por que a proteína se dobra, por que a gordura se junta e por que um remédio gruda no alvo.", min:25, cards:[
  {k:"t", h:"Comece por aqui", b:"Ímãs se atraem quando polos opostos ficam frente a frente. Quase todas as interações entre moléculas funcionam assim: um <b>pedaço positivo</b> atrai um <b>pedaço negativo</b>.<br><br>O que muda de uma interação para outra é <b>quanto</b> de carga cada lado tem: carga inteira (íon), carga parcial (molécula polar) ou uma carga que aparece por um instante (molécula apolar)."},
  {k:"fig", f:"forcas", cap:"Quem tem o quê: íon (carga inteira), molécula polar (δ+ e δ− fixos) e molécula apolar (sem polos, mas pode ganhar um por um instante)."},
  {k:"novo", w:"Interação iônica", b:"Atração entre um <b>íon positivo</b> e um <b>íon negativo</b>. Ex.: Na⁺ e Cl⁻ no sal de cozinha; o –NH₃⁺ de uma proteína e o –COO⁻ de outra.<br><br>O slide lembra que, no cristal de sal seco, ela é muito forte."},
@@ -164,7 +164,7 @@ window.TRILHAS = [
  {k:"q", q:{tipo:"vf", s:"O ácido cítrico, por não ter grupamentos polares, é praticamente insolúvel em água.", a:false, e:"O ácido cítrico tem três carboxilas e uma hidroxila: é muito polar e muito solúvel. Foi a P1 2022.2."}}
 ]},
 /* ============ T7 ============ */
-{id:"t7", parte:3, titulo:"Ácidos e bases", sub:"Quem doa e quem recebe o próton, pares conjugados e a água nos dois papéis.", min:20, cards:[
+{id:"t7", parte:3, titulo:"Ácidos e bases", sub:"Quem doa e quem recebe o próton, pares conjugados e a água nos dois papéis.", pq:"Muita molécula do corpo ganha ou perde próton conforme o meio, como os aminoácidos e os fosfatos. É a base para entender pH e tampão.", min:20, cards:[
  {k:"t", h:"Comece por aqui", b:"O limão é azedo, o vinagre também. O suco do estômago queima. O que essas coisas têm em comum?<br><br>Todas liberam na água uma partícula minúscula: o <b>H⁺</b>, um átomo de hidrogênio sem o seu elétron. Sobra só o próton. Por isso o H⁺ também é chamado de <b>próton</b>."},
  {k:"novo", w:"Próton (H⁺)", b:"É o núcleo do hidrogênio sozinho: um H que perdeu o seu único elétron. Na água, ele não fica solto: gruda numa molécula de água e forma o <b>hidrônio</b>, H₃O⁺."},
  {k:"t", h:"Passar a bola", b:"Pense num jogo de passe. Quem tem a bola (o H⁺) passa; quem não tem recebe.<ul><li><b>Ácido</b> é quem <b>doa</b> (passa) o H⁺.</li><li><b>Base</b> é quem <b>recebe</b> o H⁺.</li></ul>Essa definição é a de <b>Brønsted-Lowry</b>, a que o professor usa em todas as provas."},
@@ -185,7 +185,7 @@ window.TRILHAS = [
  {k:"q", q:{tipo:"vf", s:"A cafeína protonada é um cátion.", a:true, e:"Ganhou um H⁺ e ficou com carga positiva."}}
 ]},
 /* ============ T8 ============ */
-{id:"t8", parte:3, titulo:"pH e pKa", sub:"A escala de pH, ácido forte e fraco, e quem predomina em cada pH.", min:25, cards:[
+{id:"t8", parte:3, titulo:"pH e pKa", sub:"A escala de pH, ácido forte e fraco, e quem predomina em cada pH.", pq:"O pKa diz qual forma de uma molécula aparece em cada pH. Com isso você descobre a carga de um aminoácido ou de um remédio dentro do corpo.", min:25, cards:[
  {k:"t", h:"Comece por aqui", b:"Limão, café, sangue e sabão têm acidez bem diferente. Para comparar, usamos uma régua de 0 a 14: o <b>pH</b>.<br><br>Quanto <b>mais H₃O⁺</b> na solução, <b>mais ácida</b> ela é e <b>menor</b> o pH. Parece ao contrário, mas é só lembrar: pH baixo, muito ácido."},
  {k:"fig", f:"escalaph", cap:"A escala de pH com coisas do dia a dia. O sangue fica em 7,4, um pouquinho básico."},
  {k:"novo", w:"pH", b:"É um número que mede a concentração de H₃O⁺: <b>pH = −log[H₃O⁺]</b>.<ul><li>pH &lt; 7: ácido</li><li>pH = 7: neutro (água pura, a 25 °C)</li><li>pH &gt; 7: básico (alcalino)</li></ul>O sangue normal fica entre <b>7,35 e 7,45</b>."},
@@ -207,7 +207,7 @@ window.TRILHAS = [
  {k:"q", q:{tipo:"vf", s:"Em pH 4,3, as concentrações de ácido pantotênico (pKa 4,30) e de pantotenato são idênticas.", a:true, e:"pH = pKa: metade e metade. P1 2025.1."}}
 ]},
 /* ============ T9 ============ */
-{id:"t9", parte:3, titulo:"Tampões e o pH do sangue", sub:"Como o tampão segura o pH, a faixa de tamponamento e o bicarbonato no corpo.", min:25, cards:[
+{id:"t9", parte:3, titulo:"Tampões e o pH do sangue", sub:"Como o tampão segura o pH, a faixa de tamponamento e o bicarbonato no corpo.", pq:"O sangue precisa ficar perto de pH 7,4 para as proteínas funcionarem. O tampão bicarbonato liga a química à respiração e aos rins.", min:25, cards:[
  {k:"t", h:"Comece por aqui", b:"Uma esponja no chão da cozinha: derrama um pouco de água, ela absorve; derrama mais, ainda absorve. Só quando encharca é que a água espalha.<br><br>O sangue tem uma \"esponja\" de H⁺. Quando entra ácido, ela absorve. Quando entra base, ela solta H⁺ para compensar. Por isso o pH do sangue quase não sai de 7,4."},
  {k:"novo", w:"Tampão", b:"É uma mistura de um <b>ácido fraco</b> com a sua <b>base conjugada</b>, que faz o pH variar <b>pouco</b> quando se adiciona ácido ou base.<ul><li>Entra H⁺: a base conjugada (A⁻) pega o H⁺.</li><li>Entra OH⁻: o ácido (HA) solta H⁺, que neutraliza o OH⁻.</li></ul>"},
  {k:"fig", f:"esponja", cap:"O tampão tem os dois lados: a forma A⁻ segura o H⁺ que entra; a forma HA repõe o H⁺ que sai."},
@@ -230,7 +230,7 @@ window.TRILHAS = [
  {k:"q", q:{tipo:"vf", s:"O ácido carbônico e o bicarbonato formam um sistema tamponante que funciona na faixa de pH de 5,4 a 7,4.", a:true, e:"pKa 6,4 ± 1. P1 2024.1."}}
 ]},
 /* ============ T10 ============ */
-{id:"t10", parte:3, titulo:"Oxirredução e número de oxidação", sub:"Quem perde e quem ganha elétrons, antioxidantes e como contar o nox do carbono.", min:20, cards:[
+{id:"t10", parte:3, titulo:"Oxirredução e número de oxidação", sub:"Quem perde e quem ganha elétrons, antioxidantes e como contar o nox do carbono.", pq:"A célula tira energia dos alimentos passando elétrons de uma molécula para outra. Isso volta na mitocôndria e nos antioxidantes.", min:20, cards:[
  {k:"t", h:"Comece por aqui", b:"Uma maçã cortada escurece. Um prego enferruja. Por dentro do corpo, moléculas chamadas oxidantes estragam membranas e DNA.<br><br>Em todos esses casos, alguém está <b>roubando elétrons</b> de alguém. Essas reações se chamam <b>oxirredução</b>, ou reações redox."},
  {k:"novo", w:"Oxidação e redução", b:"<b>Oxidação</b>: <b>perder</b> elétrons.<br><b>Redução</b>: <b>ganhar</b> elétrons.<br><br>Uma não acontece sem a outra: se alguém perdeu, outro ganhou. Para lembrar: \"<b>Perdeu, oxidou</b>\"."},
  {k:"fig", f:"eletrons", cap:"O elétron passa de uma molécula para outra: quem perde se oxida, quem ganha se reduz."},
@@ -246,7 +246,7 @@ window.TRILHAS = [
  {k:"q", q:{tipo:"vf", s:"Na oxidação do ácido cafeico a o-quinona, todos os átomos de carbono do ácido cafeico são oxidados.", a:false, e:"Só os carbonos 3 e 4, que trocam C–OH por C=O, sobem de nox."}}
 ]},
 /* ============ T11 ============ */
-{id:"t11", parte:3, titulo:"Casos de prova", sub:"Como a P1 é montada e um roteiro para ler qualquer molécula.", min:15, cards:[
+{id:"t11", parte:3, titulo:"Casos de prova", sub:"Como a P1 é montada e um roteiro para ler qualquer molécula.", pq:"Junta tudo do módulo num roteiro para ler qualquer molécula que aparecer, mesmo uma que você nunca viu.", min:15, cards:[
  {k:"t", h:"Como o professor monta a P1", b:"Toda P1 começa com um <b>tema do cotidiano</b>: café, frutas cítricas, urina, bebidas alcoólicas, ácido hialurônico, vitamina B5. Depois vem uma <b>molécula</b> desenhada e perguntas sobre ela.<br><br>As perguntas quase sempre são as mesmas, só muda a molécula:<ol><li>onde estão os grupos polares e as cargas parciais;</li><li>se dissolve em água e por quê;</li><li>com quem faz ligação de hidrogênio e qual interação faz com outras moléculas;</li><li>pH, pKa, quem predomina e faixa de tampão;</li><li>um caso clínico de pH do sangue.</li></ol>"},
  {k:"t", h:"Roteiro para ler qualquer molécula", b:"Antes de responder, gaste um minuto marcando a molécula:<ol><li><b>Complete os H</b> mentalmente (C faz 4, N faz 3, O faz 2).</li><li><b>Circule os O e N</b>: são os grupos polares. Marque δ− neles e δ+ no C ou H vizinho.</li><li><b>Procure H em O ou N</b>: são os doadores de ligação de H. Se não houver, a molécula só aceita.</li><li><b>Ache a carboxila</b> (–COOH): é o grupo ácido, com pKa por volta de 3 a 5.</li><li><b>Veja as partes só de C e H</b>: são apolares, fazem dispersão e interação hidrofóbica.</li></ol>"},
  {k:"fig", f:"lerprova", cap:"O etanol lido com o roteiro: OH polar (doador e aceptor), CH₃–CH₂ apolar."},
