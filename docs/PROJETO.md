@@ -18,7 +18,7 @@ Site de estudo da monitoria de "Do Átomo à Célula" (UnB Ceilândia, prof. Lu�
 |---|---|---|
 | 1 Química da vida | P1 | publicado em 09/12/2026: 11 trilhas, 132 V/F das provas 2022.1 a 2025.1 e da atividade de treino, tutor, véspera, 21 figuras dos slides 01 a 04 e laboratório (modulo-1/lab.js) |
 | 2 Proteínas e enzimas | P2 | publicado; trilhas 1 e 2 no ar no estilo novo; trilhas 1 a 11 no estilo novo, publicadas em 09/12/2026 |
-| 3 Carboidratos, lipídeos e membranas | P3 | publicado em 14/12/2026: 12 trilhas no estilo novo (carboidratos t1 a t5, lipídeos t6 a t9, membranas e transporte t10 a t12), 180 V/F das provas 2022.1, 2022.2, 2023.2, 2024.1 e 2025.2 e dos slides, 20 de completar, 27 de múltipla escolha, 17 abertas, 36 cartões, tutor, véspera, 14 figuras dos slides do professor e 20 ilustrações próprias (modulo-3/figuras.js). Aguardando o feedback geral do Gabriel |
+| 3 Carboidratos, lipídeos e membranas | P3 | publicado em 14/12/2026: 12 trilhas no estilo novo (carboidratos t1 a t5, lipídeos t6 a t9, membranas e transporte t10 a t12), 180 V/F das provas 2022.1, 2022.2, 2023.2, 2024.1 e 2025.2 e dos slides, 20 de completar, 27 de múltipla escolha, 17 abertas, 36 cartões, tutor, véspera, 14 figuras dos slides do professor e 40 ilustrações próprias (20 em modulo-3/figuras.js e 20 em modulo-3/figuras2.js, acrescentadas a pedido do Gabriel para que toda trilha tenha desenho próprio). Aguardando o feedback geral do Gabriel |
 | 4 Ácidos nucleicos e célula | P4 | publicado; as 12 trilhas no estilo novo, publicadas em 09/12/2026; 12 figuras do slide de ácidos nucleicos. As figuras do Alberts ficaram fora do site público (direitos da editora). No lugar delas entraram 11 ilustrações próprias em modulo-4/figuras2.js (célula com organelas numeradas, RE rugoso e liso, proteassomo, vesícula, exocitose e endocitose, lisossomo, cadeia transportadora, microtúbulo e motores, actina T e D, filamento intermediário, desmossomo) |
 
 Pendências:
@@ -117,6 +117,10 @@ Provas P2 2022.1, 2022.2, 2023.1, 2023.2 e 2024.1; slides S01 a S06 (aminoácido
 - Ampliar figura: toque em qualquer figura (SVG ou slide) abre a janela de zoom com rolagem; Enter ou espaço também abrem; Esc fecha (abreZoom em core/app.js).
 - Laboratório por módulo: se o módulo carrega um lab.js que define window.LABMOD {desc, render(main, api)}, a tela #lab usa esse laboratório; sem LABMOD, fica o laboratório de sequências do Módulo 4. O do Módulo 1 tem régua do pKa (ácidos das provas), perguntas geradas (quem predomina, faixa de tampão, tampona ou não, ácido mais forte, pH = pKa) e "toque na molécula" (δ−, δ+ e doadores de ligação de hidrogênio, com a convenção do professor de que C–H é apolar). Não usar o atributo data-l1 no elemento main: ele colide com os seletores do laboratório.
 - Tutor do Módulo 4 acha o passo pelo título ou texto, com P(trilha, texto), igual aos Módulos 1 e 2 (dentro de uma função para não criar variável global).
+
+## Quadros no celular (14/12/2026)
+
+No celular (até 600 px), as tabelas das trilhas (classe stack, em core/style.css) viram uma ficha por linha: a primeira coluna vira o título da ficha, em negrito, e as outras aparecem como "Rótulo: valor", uma por linha. Antes o rótulo ficava numa coluna fixa de 7em e se sobrepunha ao valor quando era longo (ex.: "Glicerofosfolipídeo"). Vale para todos os módulos.
 
 ## Revisão de experiência (09/12/2026)
 
