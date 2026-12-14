@@ -143,6 +143,18 @@ O Gabriel recusou uma primeira proposta de redesign e, entre três alternativas 
 
 O sw.js busca os arquivos do site com cache:'no-cache' (confere com o servidor se mudou), porque o GitHub Pages deixa o navegador guardar cada arquivo por até 10 minutos e o aluno via a versão velha logo depois de publicar. Quando uma versão nova do sw.js assume uma página já aberta, o menu.js mostra o aviso "Tem uma versão nova do site" com o botão Atualizar (não recarrega sozinho, para não interromper uma resposta). Continua valendo: a cada publicação, subir a VERSAO do sw.js. O repositório tem .nojekyll: o GitHub Pages publica os arquivos como estão, sem passar pelo Jekyll (em 14/12/2026 uma publicação falhou porque o Jekyll consulta a API do GitHub, que deu erro 503 naquela hora). Se chegar e-mail de "pages build and deployment" com falha, conferir em Actions se a execução mais recente passou.
 
+## Capacidade do Supabase (conta feita em 14/12/2026)
+
+Plano gratuito (supabase.com/pricing, dez/2026): banco de 500 MB, 5 GB de egress por mês, 50 mil usuários ativos por mês, requisições à API sem limite, projeto pausa depois de 1 semana sem uso.
+
+Uso do site, medido no código (core/nuvem.js): o progresso de um módulo vai num upsert a cada 3 s de atividade (no máximo uns 32 KB por módulo, com todas as questões feitas); as respostas vão em lotes a cada 4 s ou 20 respostas; ao abrir um módulo há 1 leitura do progresso; o perfil lê as respostas da pessoa (3 colunas); o painel lê as respostas do módulo inteiro.
+
+Conta para 100 alunos: banco no fim do semestre por volta de 45 MB (13 MB de progresso e 30 MB de respostas, com 2 mil respostas por aluno), menos de 10% do limite. Véspera de prova com os 100 ao mesmo tempo: uns 50 pedidos por segundo, pequenos, o que a máquina gratuita aguenta. Egress: cerca de 100 MB num dia de véspera e de 1,5 a 2 GB no mês de mais uso, contando o painel aberto todo dia; cabe nos 5 GB.
+
+Teste de carga real não foi feito: o ambiente do Claude não alcança o endereço do Supabase (bloqueado pela rede) e as contas só entram pelo Google. Nada foi rodado contra o GitHub Pages nem contra o banco real.
+
+Pontos de atenção: (1) o projeto pausa depois de 7 dias sem uso, por exemplo nas férias; antes do semestre, abrir o painel do Supabase e reativar se estiver pausado (enquanto pausado, o login não funciona, mas o site abre e salva no navegador). (2) Se o egress apertar, o primeiro a cortar é o painel ler tudo de novo a cada visita (ler só as respostas novas). (3) Se o banco crescer, apagar respostas antigas no fim do semestre já resolve (limpar_semestre).
+
 ## Flashcards (14/12/2026)
 
 Os 224 flashcards dos quatro módulos (CARDS em modulo-N/questoes.js) foram reescritos a pedido do Gabriel: a frente é sempre uma pergunta completa (nada de palavra solta) e o verso responde em frase, com exemplo quando ajuda. A ordem e a trilha de cada cartão não mudaram, porque o progresso da repetição espaçada fica guardado pela posição (c0, c1…). Cartão novo entra no fim da lista. Na tela, a pergunta aparece na cor do texto e a resposta abaixo de uma linha, alinhada à esquerda.
