@@ -21,11 +21,11 @@
  <section class="inicio">
   <span class="akick">Monitoria · UnB Ceilândia</span>
   <h1>Boas-vindas à monitoria de Do Átomo à Célula</h1>
-  <p class="lead">O que tem aqui, para cada uma das 4 provas:</p>
+  <p class="lead">Um módulo para cada prova da disciplina. Em cada um:</p>
   <ul class="ofere">
-   <li><b>Trilhas curtas</b> que explicam a matéria do zero, com desenhos e os slides do professor</li>
+   <li><b>Trilhas curtas</b> que explicam do zero, com desenhos e slides do professor</li>
    <li><b>Questões das provas antigas</b> com gabarito comentado</li>
-   <li><b>Flashcards, simulado e resumo da véspera</b> para fixar antes da prova</li>
+   <li><b>Flashcards, simulado e resumo da véspera</b></li>
   </ul>
  </section>
  <div id="continuar"></div>
@@ -49,7 +49,7 @@
    const lic=Object.values(s.lic||{}).filter(x=>x&&x.done).length,q=Object.keys(s.q||{}).length;return (lic||q)?{lic,q}:null;}catch(e){return null}}
  (function(){const box=document.getElementById('continuar');let o=null;try{o=JSON.parse(localStorage.getItem('atc-onde')||'null')}catch(e){}
   const m=o&&C.modulos.find(x=>x.n===o.m&&x.pronto);
-  if(!m){if(!C.modulos.some(x=>x.pronto&&local(x.n)))box.innerHTML='<div class="card novo"><b>Primeira vez aqui?</b> Escolha abaixo o módulo da sua próxima prova. Cada módulo começa pela trilha 1 e o próprio site indica o próximo passo.</div>';return;}
+  if(!m){if(!C.modulos.some(x=>x.pronto&&local(x.n)))box.innerHTML='<div class="card novo"><b>Primeira vez aqui?</b> Escolha o módulo da sua próxima prova e comece pela trilha 1.</div>';return;}
   let st=null;try{st=JSON.parse(localStorage.getItem('atc-m'+m.n+'-v1')||'null')}catch(e){}
   let det='';const t=/^licao-(t\d+)$/.exec(o.h);if(t&&st&&st.lic&&st.lic[t[1]]&&st.lic[t[1]].step)det=' · passo '+(st.lic[t[1]].step+1);
   const hoje=new Date(),dk=hoje.getFullYear()+'-'+String(hoje.getMonth()+1).padStart(2,'0')+'-'+String(hoje.getDate()).padStart(2,'0');
