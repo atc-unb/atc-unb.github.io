@@ -123,26 +123,39 @@ function desenhar(u,perfil,resp,mods,erroNuvem){
   else h+=`<p class="mut sm">${u?'Não foi possível carregar o histórico agora.':'Com login, aparece aqui um calendário com os dias em que você estudou.'}</p>`;
 
   /* apagar o próprio progresso */
-  h+=`<h2>Começar do zero</h2><div class="card zerar" id="zerar"><p style="margin-top:0">Apaga todo o seu progresso nos 4 módulos: trilhas, respostas, XP, dias de estudo, simulados, flashcards e caderno de erros.${u?' Some da sua conta e dos números que a monitoria vê no painel.':' Some deste navegador.'}</p>
+  h+=`<h2>Começar do zero</h2><div class="card zerar" id="zerar"><p style="margin-top:0">Apaga o seu progresso de um módulo, de alguns ou de todos: trilhas, respostas, XP, simulados, flashcards e caderno de erros. Você escolhe quais no próximo passo.${u?' O que for apagado some da sua conta e dos números que a monitoria vê no painel.':' O que for apagado some deste navegador.'}</p>
     <button class="btn perigo" data-zerar="1">Apagar meu progresso</button></div>`;
   h+=`<p class="pgfoot">${u?'Esses números juntam o que está salvo na sua conta e neste navegador. ':''}<a href="../privacidade.html">Como seus dados são usados</a>.</p>`;
   main.innerHTML=h;
   const b=main.querySelector('[data-entrar]');if(b)b.onclick=()=>{const e=document.getElementById('btnEntrar');e&&e.click();};
-  const z=main.querySelector('#zerar');
+  const z=main.querySelector('#zerar');const prontos=C.modulos.filter(m=>m.pronto);let escolha=[];
+  const nomeEsc=()=>escolha.length===prontos.length?'de todos os módulos':escolha.length===1?`do Módulo ${escolha[0]}`:`dos Módulos ${escolha.slice(0,-1).join(', ')} e ${escolha[escolha.length-1]}`;
+  const passo1=()=>{z.innerHTML=`<p style="margin-top:0"><b>O que você quer apagar?</b></p>
+    <div class="zops" role="group" aria-label="Módulos para apagar"><label class="zop ztodos"><input type="checkbox" data-ztodos> <span><b>Todos os módulos</b></span></label>
+    ${prontos.map(m=>`<label class="zop" style="--mc:${m.cor}"><input type="checkbox" data-zm="${m.n}"${escolha.includes(m.n)?' checked':''}> <span><b>Módulo ${m.n}</b> · ${esc(m.nome)}</span></label>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="btn perigo" data-zerar="conf" disabled>Continuar</button><button class="btn" data-zerar="nao">Cancelar</button></div>`;
+    const sync=()=>{escolha=[...z.querySelectorAll('[data-zm]:checked')].map(x=>+x.dataset.zm);z.querySelector('[data-ztodos]').checked=escolha.length===prontos.length;z.querySelector('[data-zerar=conf]').disabled=!escolha.length;};
+    z.querySelectorAll('[data-zm]').forEach(x=>x.onchange=sync);
+    z.querySelector('[data-ztodos]').onchange=e=>{z.querySelectorAll('[data-zm]').forEach(x=>x.checked=e.target.checked);sync();};
+    sync();z.querySelector('input').focus();};
   z.addEventListener('click',async e=>{const t=e.target.closest('[data-zerar]');if(!t)return;const v=t.dataset.zerar;
-    if(v==='1'){z.innerHTML=`<p style="margin-top:0"><b>Você realmente quer apagar todo o seu progresso?</b></p><p class="sm">Isso não tem volta. Você vai começar todos os módulos do zero${u?', neste aparelho e na sua conta':''}.</p>
-      <div class="row"><button class="btn perigo" data-zerar="sim">Sim, apagar tudo</button><button class="btn" data-zerar="nao">Cancelar</button></div>`;z.querySelector('[data-zerar=nao]').focus();return;}
+    if(v==='1'){escolha=[];passo1();return;}
+    if(v==='voltar'){passo1();return;}
+    if(v==='conf'){z.innerHTML=`<p style="margin-top:0"><b>Você realmente quer apagar todo o seu progresso ${nomeEsc()}?</b></p><p class="sm">Isso não tem volta. Trilhas, respostas, XP, simulados, flashcards e caderno de erros ${escolha.length===1?'desse módulo':'desses módulos'} começam do zero${u?', neste aparelho, na sua conta e no painel da monitoria':' neste navegador'}.${escolha.length<prontos.length?' Os outros módulos ficam como estão.':''}</p>
+      <div class="row"><button class="btn perigo" data-zerar="sim">Sim, apagar</button><button class="btn" data-zerar="voltar">Voltar</button></div>`;z.querySelector('[data-zerar=voltar]').focus();return;}
     if(v==='nao'){iniciar();return;}
     if(v==='sim'){z.querySelectorAll('button').forEach(x=>x.disabled=true);z.insertAdjacentHTML('beforeend','<p class="sm mut" style="margin-bottom:0">Apagando…</p>');
-      const erro=await apagarTudo(u);
-      if(erro){z.innerHTML=`<p style="margin-top:0"><b>Não deu certo apagar na sua conta.</b> ${esc(erro)}</p><p class="sm">Nada foi apagado. Confira a internet e tente de novo.</p><button class="btn" data-zerar="nao">Voltar</button>`;return;}
-      await iniciar();const zz=main.querySelector('#zerar');if(zz)zz.innerHTML='<p style="margin:0"><b>Pronto, seu progresso foi apagado.</b> Você pode começar de novo pela trilha 1 de qualquer módulo.</p>';}});}
+      const qual=nomeEsc();const erro=await apagarProgresso(u,escolha);
+      if(erro){z.innerHTML=`<p style="margin-top:0"><b>Não deu certo apagar na sua conta.</b> ${esc(erro)}</p><p class="sm">Confira a internet e tente de novo.</p><button class="btn" data-zerar="nao">Voltar</button>`;return;}
+      await iniciar();const zz=main.querySelector('#zerar');if(zz)zz.innerHTML=`<p style="margin:0"><b>Pronto, seu progresso ${qual} foi apagado.</b> Você pode começar de novo pela trilha 1.</p>`;}});}
 
-async function apagarTudo(u){
-  if(u&&NUVEM.sb){try{
-    let r=await NUVEM.sb.from('respostas').delete().eq('user_id',u.id);if(r.error)return r.error.message;
-    r=await NUVEM.sb.from('progresso').delete().eq('user_id',u.id);if(r.error)return r.error.message;}catch(e){return e.message||String(e);}}
-  try{for(let n=1;n<=4;n++)localStorage.removeItem('atc-m'+n+'-v1');['atc-onde','atc-fila'].forEach(k=>localStorage.removeItem(k));}catch(e){}
+async function apagarProgresso(u,mods){
+  if(u&&NUVEM.sb){try{for(const n of mods){
+    let r=await NUVEM.sb.from('respostas').delete().eq('user_id',u.id).eq('modulo',n);if(r.error)return r.error.message;
+    r=await NUVEM.sb.from('progresso').delete().eq('user_id',u.id).eq('modulo',n);if(r.error)return r.error.message;}}catch(e){return e.message||String(e);}}
+  try{mods.forEach(n=>localStorage.removeItem('atc-m'+n+'-v1'));
+    const o=JSON.parse(localStorage.getItem('atc-onde')||'null');if(o&&mods.includes(o.m))localStorage.removeItem('atc-onde');
+    const f=JSON.parse(localStorage.getItem('atc-fila')||'[]');if(Array.isArray(f)){const g=f.filter(r=>!mods.includes(r.modulo));if(g.length)localStorage.setItem('atc-fila',JSON.stringify(g));else localStorage.removeItem('atc-fila');}}catch(e){}
   return null;}
 
 /* espera o login terminar de carregar e redesenha se a pessoa entrar ou sair */

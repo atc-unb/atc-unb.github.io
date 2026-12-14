@@ -674,3 +674,8 @@ html.a11y-contraste .top,html.a11y-contraste .amenu,html.a11y-contraste .cmenu{b
 .btn.perigo{border-color:color-mix(in srgb,var(--bad) 60%,transparent);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
 .btn.perigo:hover{background:color-mix(in srgb,var(--bad) 18%,transparent);border-color:var(--bad)}
 .zerar{border-color:color-mix(in srgb,var(--bad) 30%,var(--gline))}
+.zops{display:grid;gap:8px}
+.zop{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border-radius:14px;background:var(--glass2);border:1px solid var(--gline);cursor:pointer;box-shadow:inset 4px 0 0 var(--mc,transparent)}
+.zop input{width:20px;height:20px;accent-color:var(--bad);flex:none}
+.zop:has(input:checked){border-color:color-mix(in srgb,var(--bad) 60%,transparent)}
+.ztodos{box-shadow:none}
