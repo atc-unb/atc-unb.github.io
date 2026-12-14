@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4b2373">
-<script>try{var r=document.documentElement,t=localStorage.getItem('atc-tema');if(t==='light'||t==='dark')r.dataset.theme=t;var a=JSON.parse(localStorage.getItem('atc-a11y')||'{}');for(var k in a)if(a[k])r.classList.add('a11y-'+k)}catch(e){}</script>
+<script>try{var r=document.documentElement,t=localStorage.getItem('atc-tema');if(t==='light'||t==='dark'||t==='auto')r.dataset.theme=t;var a=JSON.parse(localStorage.getItem('atc-a11y')||'{}');for(var k in a)if(a[k])r.classList.add('a11y-'+k)}catch(e){}</script>
 <title>Do Átomo à Célula · Monitoria</title>
 <meta name="description" content="Plataforma de estudo da disciplina Do Átomo à Célula (UnB Ceilândia), organizada pelos 4 módulos e provas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,14 +18,16 @@
  <span id="conta"></span>
 </div></header>
 <main id="main">
- <section class="hero" style="grid-template-columns:1fr">
-  <div><span class="chip c1">UnB Ceilândia · Monitoria de ATC</span>
-   <h1>Estude cada prova passo a passo</h1>
-   <p class="lead">A disciplina tem 4 módulos e cada um fecha com uma prova. Escolha o módulo da sua próxima prova: tem trilhas curtas, questões das provas antigas com gabarito comentado, simulado e um tutor que explica seus erros.</p>
+ <section class="atlas">
+  <div class="atxt"><span class="akick">Do Átomo à Célula · Monitoria</span>
+   <h1>Explore a célula</h1>
+   <p class="lead">Cada parte da célula é um módulo da disciplina, e cada módulo fecha com uma prova. Lá dentro tem trilhas curtas, questões das provas antigas com gabarito comentado, simulado e um tutor que explica seus erros.</p>
   </div>
+  <div class="acel"><nav class="celula" id="celula" aria-label="Os 4 módulos, como partes de uma célula"></nav><span class="dica" aria-hidden="true">toque numa parte da célula para entrar no módulo</span></div>
+  <div class="acont" id="continuar"></div>
  </section>
- <div id="continuar"></div>
- <div class="mods" id="mods"></div>
+ <h2 class="gtit">Os 4 módulos</h2>
+ <div class="mods lista" id="mods"></div>
  <div class="card" style="margin-top:6px">
   <h2 style="margin-top:0">Como funciona</h2>
   <p>Você pode usar sem conta: o progresso fica salvo neste navegador. Se entrar com o Google, o progresso vai junto para qualquer aparelho, e a monitoria consegue ver quais assuntos a turma mais erra para preparar os encontros.</p>
@@ -44,12 +46,18 @@
    const lic=Object.values(s.lic||{}).filter(x=>x&&x.done).length,q=Object.keys(s.q||{}).length;return (lic||q)?{lic,q}:null;}catch(e){return null}}
  (function(){const box=document.getElementById('continuar');let o=null;try{o=JSON.parse(localStorage.getItem('atc-onde')||'null')}catch(e){}
   const m=o&&C.modulos.find(x=>x.n===o.m&&x.pronto);
-  if(!m){if(!C.modulos.some(x=>x.pronto&&local(x.n)))box.innerHTML='<div class="card novo"><b>Primeira vez aqui?</b> Escolha abaixo o módulo da sua próxima prova. Cada módulo começa pela trilha 1 e o próprio site indica o próximo passo.</div>';return;}
+  if(!m){if(!C.modulos.some(x=>x.pronto&&local(x.n)))box.innerHTML='<div class="card novo"><b>Primeira vez aqui?</b> Toque na parte da célula do módulo da sua próxima prova. Cada módulo começa pela trilha 1 e o próprio site indica o próximo passo.</div>';return;}
   let st=null;try{st=JSON.parse(localStorage.getItem('atc-m'+m.n+'-v1')||'null')}catch(e){}
   let det='';const t=/^licao-(t\d+)$/.exec(o.h);if(t&&st&&st.lic&&st.lic[t[1]]&&st.lic[t[1]].step)det=' · passo '+(st.lic[t[1]].step+1);
   const hoje=new Date(),dk=hoje.getFullYear()+'-'+String(hoje.getMonth()+1).padStart(2,'0')+'-'+String(hoje.getDate()).padStart(2,'0');
   const n=st&&st.hoje&&st.hoje.d===dk?st.hoje.n:0,meta=(st&&st.meta)||20;
-  box.innerHTML=`<a class="cont" href="modulo-${m.n}/#${esc(o.h)}" style="--mc:${m.cor}"><span class="num">${m.n}</span><span class="ctx"><span class="xs mut">Continuar de onde parei</span><b>${esc(o.txt)}${det}</b><span class="sm mut">Módulo ${m.n} · ${esc(m.nome)} · hoje: ${n} de ${meta} respostas</span></span><span class="cseta" aria-hidden="true">→</span></a>`;})();
+  box.innerHTML=`<a class="cont" href="modulo-${m.n}/#${esc(o.h)}" style="--mc:${m.cor}"><span class="num">${m.n}</span><span class="ctx"><span class="xs mut">Continuar de onde parei</span><b>${esc(o.txt)}${det}</b><span class="sm mut">Módulo ${m.n} · ${esc(m.nome)} · hoje: ${n} de ${meta} respostas</span></span><span class="cseta" aria-hidden="true">▶</span></a>`;})();
+ const CURTO={1:'Química da vida',2:'Proteínas',3:'Membranas',4:'DNA e núcleo'};
+ document.getElementById('celula').innerHTML=C.modulos.map(m=>{const l=m.pronto&&local(m.n);
+  const st=!m.pronto?'em breve':l?(l.lic?`${l.lic} ${l.lic===1?'trilha feita':'trilhas feitas'}`:`${l.q} questões`):'começar';
+  const lab=`Módulo ${m.n}: ${m.nome}. ${st}`;
+  const inner=m.n===3?`<b>3 · ${CURTO[3]}<span>${st}</span></b>`:`<b>${m.n} · ${CURTO[m.n]}<span>${st}</span></b>`;
+  return m.pronto?`<a class="reg r${m.n}${m.n===3?'':' blob'}" style="--rc:${m.cor}" href="modulo-${m.n}/" aria-label="${esc(lab)}">${inner}</a>`:`<span class="reg r${m.n}${m.n===3?'':' blob'} off" style="--rc:${m.cor}" aria-label="${esc(lab)}" role="img">${inner}</span>`;}).join('');
  document.getElementById('mods').innerHTML=C.modulos.map(m=>{const l=m.pronto&&local(m.n);
   const inner=`<span class="num">${m.n}</span><b style="font-size:19px">Módulo ${m.n} · P${m.n}</b><span style="font-weight:600">${esc(m.nome)}</span><span class="mut sm">${esc(m.resumo)}</span>
    <span class="tag ${m.pronto?'on':''}">${m.pronto?(l?`${l.lic} trilhas concluídas · ${l.q} questões`:'Disponível'):'Em breve'}</span>`;

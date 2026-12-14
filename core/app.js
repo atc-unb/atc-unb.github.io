@@ -126,7 +126,7 @@ let S=null; // sessão de questões ativa
 const HUBS=['praticar','revisar'];
 function go(){S=null;LS=null;FC=null;let h=(location.hash||'#inicio').slice(1);if(ROUTES[h]&&h!=='inicio'&&!HUBS.includes(h)&&!MOD.recursos.includes(h))h='inicio';
   if(!ROUTES[h]&&!(h.startsWith('licao-')&&TR[h.slice(6)]))h='inicio';
-  const g=grupoDe(h);
+  const g=grupoDe(h);document.body.classList.toggle('foco',h.startsWith('licao-'));
   document.querySelectorAll('#nav a,#bnav a').forEach(a=>{const on=a.dataset.g===g;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   if(h.startsWith('licao-')&&TR[h.slice(6)])vLicao(h.slice(6));else (ROUTES[h]||vHome)();
   if((g==='praticar'||g==='revisar')&&!HUBS.includes(h))main.insertAdjacentHTML('afterbegin',subnav(g,h));
@@ -259,17 +259,19 @@ function vLicao(id){
   LS={id,step,answered:Object.assign({},L.ans||{})};drawLicao();}
 function drawLicao(){
   const tr=TR[LS.id],c=tr.cards[LS.step],n=tr.cards.length,isQ=c.k==='q',ans=LS.answered[LS.step];
-  main.innerHTML=`<div style="--pc:${PCOL[tr.parte]}"><div class="lhead"><a href="#trilhas" class="sm">← Trilhas</a><h1 class="chip c${tr.parte} lh1">Trilha ${tr.id.slice(1)} · ${esc(tr.titulo)}</h1>${LS.step===0?freqChip(tr.id):''}</div>
-  <div class="pbar"><i style="width:${pct((LS.step+1)/n)}%"></i></div>
+  const PN=(PARTES.find(p=>p.n===tr.parte)||{}).nome;
+  main.innerHTML=`<div class="licao" style="--pc:${PCOL[tr.parte]}"><div class="lhead"><a href="#trilhas" class="lx" aria-label="Sair da trilha e voltar para a lista de trilhas" title="Sair da trilha">✕</a>
+  <div class="pbar" role="progressbar" aria-label="Progresso na trilha" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${LS.step+1}"><i style="width:${pct((LS.step+1)/n)}%"></i></div><span class="lcont" aria-hidden="true">${LS.step+1}/${n}</span></div>
+  <span class="lkick">Trilha ${tr.id.slice(1)}${PN?' · '+esc(PN):''}</span><h1 class="lh1">${esc(tr.titulo)}</h1>${LS.step===0?freqChip(tr.id):''}
   <div class="lcard k-${c.k}">${cardHTML(c,tr)}</div>
-  <div class="lnav"><button class="btn" data-act="lprev" ${LS.step===0?'disabled':''}>← Voltar</button><span class="mut sm" style="align-self:center">${LS.step+1} de ${n}</span>
+  <div class="lnav"><button class="btn lprev" data-act="lprev" ${LS.step===0?'disabled':''} aria-label="Voltar ao passo anterior">←</button><span class="mut sm lnum">Passo ${LS.step+1} de ${n}</span>
   <button class="btn pri" data-act="lnext" id="lnext" ${isQ&&!ans?'disabled':''}>${LS.step===n-1?'Concluir trilha':'Continuar →'}</button></div></div>`;
   if(isQ){const slot=$('#qslot');renderQ(c.item,slot,(ok)=>{if(REPLAY){const b=$('#lnext');if(b)b.disabled=false;return;}const lg=(slot._log||[]).slice();LS.answered[LS.step]=lg.length?lg:true;const Lx=ST.lic[LS.id]=ST.lic[LS.id]||{};Lx.ans=Object.assign(Lx.ans||{},{[LS.step]:LS.answered[LS.step]});save();const b=$('#lnext');if(b){b.disabled=false;b.focus();}},{inline:true,done:ans});}
   ST.lic[LS.id]=Object.assign(ST.lic[LS.id]||{},{step:LS.step});save();}
 function lessonDone(){
   const tr=TR[LS.id];const first=!(ST.lic[tr.id]&&ST.lic[tr.id].done);ST.lic[tr.id]={done:true,step:0,ans:(ST.lic[tr.id]||{}).ans||{}};if(first)ST.xp+=50;save();hud();
-  const nx=TRILHAS[TRILHAS.indexOf(tr)+1];
-  main.innerHTML=`<div class="qwrap" style="text-align:center"><div class="endbig" style="color:${PCOL[tr.parte]}">✓</div><h1>Trilha concluída</h1><p class="lead mut">${esc(tr.titulo)}${first?' · +50 XP':''}</p>
+  const nx=TRILHAS[TRILHAS.indexOf(tr)+1];document.body.classList.remove('foco');
+  main.innerHTML=`<div class="qwrap fim" style="text-align:center"><div class="endbig" style="color:${PCOL[tr.parte]}">✓</div><h1>Trilha concluída</h1><p class="lead mut">${esc(tr.titulo)}${first?' · +50 XP':''}</p>
   <p>Agora fixe com recuperação ativa: 10 questões só desta trilha, incluindo as da prova.</p>
   <div class="row" style="justify-content:center"><button class="btn pri big" data-act="treinoT" data-t="${tr.id}">Treinar esta trilha</button>${nx?`<a class="btn big" href="#licao-${nx.id}">Próxima: ${esc(nx.titulo)}</a>`:'<a class="btn big" href="#simulado">Ir para o simulado</a>'}</div></div>`;
   LS=null;}
@@ -577,7 +579,7 @@ function fcStart(t,n){const now=NOW();const st=i=>ST.fc['c'+i]||{b:0,d:0};let id
 function fcDraw(){if(!FC||FC.i>=FC.q.length){main.innerHTML=`<div class="qwrap" style="text-align:center"><div class="endbig" style="color:var(--p3)">✓</div><h1>Rodada concluída</h1><div class="row" style="justify-content:center"><button class="btn pri" data-act="fcgo2">Mais 20</button><a class="btn" href="#inicio">Início</a></div></div>`;return;}
   const c=CARDS[FC.q[FC.i]];
   main.innerHTML=`<div class="qwrap"><div class="qtop"><span>Flashcards</span><span>${FC.i+1} de ${FC.q.length}</span></div><div class="pbar"><i style="width:${pct(FC.i/FC.q.length)}%;background:var(--p3)"></i></div>
-   <div class="qcard flash" data-act="fcflip"><div>${tchip(c[0])}</div><div class="fr" style="margin-top:12px">${esc(c[1])}</div>${FC.flip?`<div class="bk">${esc(c[2])}</div>`:'<p class="mut sm" style="margin-top:16px">toque para virar (espaço)</p>'}</div>
+   <div class="qcard flash${FC.flip?' virado':''}" data-act="fcflip" role="button" tabindex="0"><div>${tchip(c[0])}</div><div class="fr" style="margin-top:12px">${esc(c[1])}</div>${FC.flip?`<div class="bk">${esc(c[2])}</div>`:'<p class="mut sm" style="margin-top:16px">toque para virar (espaço)</p>'}</div>
    ${FC.flip?`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn wrong" data-act="fcg" data-g="0">Errei</button><button class="btn" data-act="fcg" data-g="1">Difícil</button><button class="btn right" data-act="fcg" data-g="2">Fácil</button></div><p style="text-align:center;margin-top:10px">${repBtn('c'+FC.q[FC.i])}</p>`:''}</div>`;}
 function fcGrade(g){const id='c'+FC.q[FC.i];const s=ST.fc[id]||{b:0,d:0};
   if(g===0){s.b=1;s.d=NOW()+60e3;}else if(g===1){s.b=Math.max(1,s.b);s.d=NOW()+GAP[Math.max(1,s.b)]/2;}else{s.b=Math.min(5,s.b+1);s.d=NOW()+GAP[s.b];}

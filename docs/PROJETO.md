@@ -29,6 +29,7 @@ Pendências:
 4. Preencher dataProva em cada modulo-N/modulo.js quando sair o cronograma de 2027.1.
 5. Opcional: verificação da marca no Google (Branding) para trocar o endereço do Supabase pelo nome do site na tela de login. Hoje há um aviso explicando o endereço na janela "Antes de entrar" e na página de privacidade.
 6. Antes de abrir para a turma: painel, "Apagar os dados do semestre".
+7. Redesign "Atlas da célula": aguardando o feedback geral do Gabriel (telas em /mnt/project-files/redesign/atlas/).
 
 ## Estilo didático aprovado (trilha 1 do Módulo 2 é o modelo)
 
@@ -117,6 +118,17 @@ Provas P2 2022.1, 2022.2, 2023.1, 2023.2 e 2024.1; slides S01 a S06 (aminoácido
 - Ampliar figura: toque em qualquer figura (SVG ou slide) abre a janela de zoom com rolagem; Enter ou espaço também abrem; Esc fecha (abreZoom em core/app.js).
 - Laboratório por módulo: se o módulo carrega um lab.js que define window.LABMOD {desc, render(main, api)}, a tela #lab usa esse laboratório; sem LABMOD, fica o laboratório de sequências do Módulo 4. O do Módulo 1 tem régua do pKa (ácidos das provas), perguntas geradas (quem predomina, faixa de tampão, tampona ou não, ácido mais forte, pH = pKa) e "toque na molécula" (δ−, δ+ e doadores de ligação de hidrogênio, com a convenção do professor de que C–H é apolar). Não usar o atributo data-l1 no elemento main: ele colide com os seletores do laboratório.
 - Tutor do Módulo 4 acha o passo pelo título ou texto, com P(trilha, texto), igual aos Módulos 1 e 2 (dentro de uma função para não criar variável global).
+
+## Visual "Atlas da célula" (14/12/2026)
+
+O Gabriel recusou uma primeira proposta de redesign e, entre três alternativas (A caderno de laboratório, B atlas da célula, C minimalista), escolheu a B. Rascunhos em /mnt/project-files/redesign/alternativas/. O que ficou valendo:
+
+- Tema escuro é o padrão quando o aluno não escolheu nada. A opção "Sistema" do menu agora fica guardada como 'auto' em atc-tema (core/menu.js e o script do head de cada página HTML).
+- A camada "ATLAS DA CÉLULA" fica no fim de core/style.css: fundo noite azul com brilho na cor do módulo (--mod), cartões de vidro (--glass, --gline), botão principal em degradê azul→violeta (--grad), acento violeta (--acc), barra de progresso com brilho, resposta certa com brilho verde. O tema claro segue a mesma ideia com fundo lavanda.
+- Início (index.html): "Explore a célula". A célula tem 4 partes clicáveis, uma por módulo (1 Química da vida, 2 Proteínas, 3 Membranas como faixa listrada, 4 DNA e núcleo), cada uma com o progresso local. Embaixo, o "Continuar de onde parei" e a lista de módulos (.modc, usada pelos testes).
+- Trilha em modo foco (body.foco, ligado em go() do core/app.js): sem a barra de baixo; no celular some também o topo. Cabeçalho com ✕ (volta às trilhas), barra e contador; botões ← e Continuar fixos embaixo (sticky).
+- Flashcard gira ao virar (animação vira).
+- Alto contraste tira brilho, vidro e degradê; reduzir movimento tira as animações.
 
 ## Flashcards (14/12/2026)
 

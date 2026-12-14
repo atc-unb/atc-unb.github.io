@@ -10,12 +10,13 @@ const PAG=/\/perfil\//.test(location.pathname)?'perfil':/\/painel\//.test(locati
 
 /* ---------- Tema ---------- */
 const escuroSistema=()=>{try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}};
-const temaAtual=()=>document.documentElement.dataset.theme||(escuroSistema()?'dark':'light');
+/* Sem escolha guardada, o site abre no tema escuro (visual "Atlas da célula"). "Sistema" fica guardado como 'auto'. */
+const escolhaTema=()=>{const t=document.documentElement.dataset.theme;return t==='light'||t==='dark'||t==='auto'?t:'dark';};
+const temaAtual=()=>{const t=escolhaTema();return t==='auto'?(escuroSistema()?'dark':'light'):t;};
 function aplicarTema(t){const r=document.documentElement;
-  if(t==='light'||t==='dark'){r.dataset.theme=t;try{localStorage.setItem(TK,t)}catch(e){}}
-  else{delete r.dataset.theme;try{localStorage.removeItem(TK)}catch(e){}}
+  if(t!=='light'&&t!=='auto')t='dark';
+  r.dataset.theme=t;try{localStorage.setItem(TK,t)}catch(e){}
   desenharBotaoTema();redesenhar();}
-const escolhaTema=()=>{const t=document.documentElement.dataset.theme;return t==='light'||t==='dark'?t:'auto';};
 
 /* ---------- Acessibilidade ---------- */
 const AK='atc-a11y';
@@ -32,7 +33,7 @@ aplicarA11y(lerA11y());
 let abertoA11y=false;try{abertoA11y=localStorage.getItem('atc-a11y-aberto')==='1';}catch(e){}
 function redesenhar(){const m=document.getElementById('amenu');if(m&&!m.hidden){const f=document.activeElement&&document.activeElement.dataset;const chave=f&&(f.tema||f.a11y||f.menu);
   desenharMenu();if(chave){const el=m.querySelector(`[data-tema="${chave}"],[data-a11y="${chave}"],[data-menu="${chave}"]`);el&&el.focus();}}}
-try{const t=localStorage.getItem(TK);if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}
+try{const t=localStorage.getItem(TK);if(t==='light'||t==='dark'||t==='auto')document.documentElement.dataset.theme=t;}catch(e){}
 const SOL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const TELA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>';
 const LUA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>';
