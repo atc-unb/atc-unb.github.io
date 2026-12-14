@@ -45,7 +45,7 @@ function avisoPrivacidade(paraEntrar){
    <p>O login serve para salvar seu progresso e para a monitoria saber quais assuntos a turma mais erra.</p>
    <p><b>O que fica guardado:</b> seu nome e e-mail do Google, as questões que você respondeu (acertou ou errou), as trilhas que fez e os avisos de erro que você mandar.</p>
    <p><b>Quem vê:</b> só o monitor responsável, no painel da monitoria. Nada disso vale nota nem vai para o professor com seu nome.</p>
-   <p><b>Quanto tempo:</b> os dados são apagados no fim do semestre ${esc(C.semestre||'')}. Você pode pedir para apagar antes a qualquer momento.</p>
+   <p><b>Quanto tempo:</b> os dados são apagados no fim do semestre ${esc(C.semestre||'')}. Antes disso, você mesmo pode apagar o seu progresso quando quiser, em <b>Meu perfil e estatísticas</b> &gt; <b>Apagar meu progresso</b>. Ele some da sua conta e também do painel da monitoria.</p>
    <p><b>Na tela do Google:</b> vai aparecer o endereço <span style="word-break:break-all">lmnkducdizmefwgmkhyz.supabase.co</span>. Esse nome estranho é o servidor que guarda o seu progresso com segurança (Supabase). Pode continuar.</p>
    <p class="mut sm">Não quer entrar? Tudo bem: o site funciona igual sem login, e o progresso fica só neste navegador.</p>
    <div class="row" style="margin-top:12px">${paraEntrar?`<button class="btn pri" id="privOk">Concordo, entrar com Google</button><button class="btn" id="privNo">Agora não</button>`:`<button class="btn pri" id="privNo">Fechar</button>`}</div></div>`;
