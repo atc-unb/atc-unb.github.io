@@ -29,7 +29,7 @@ Pendências:
 4. Quando o professor mandar o plano de ensino de 2027.1: preencher dataProva em cada modulo-N/modulo.js e liberar os módulos aos poucos (decisão do Gabriel em 14/12/2026). No começo do semestre só o Módulo 1 fica liberado e os outros três bloqueados; ao terminar cada módulo, libera-se o próximo, e os anteriores continuam abertos. Hoje o campo pronto de cada módulo em core/config.js controla "Disponível" ou "Em breve"; falta decidir se a liberação será manual (o monitor muda o config) ou automática pelas datas do plano.
 5. Opcional: verificação da marca no Google (Branding) para trocar o endereço do Supabase pelo nome do site na tela de login. Hoje há um aviso explicando o endereço na janela "Antes de entrar" e na página de privacidade.
 6. Antes de abrir para a turma: painel, "Apagar os dados do semestre".
-7. Redesign "Atlas da célula": ajustes do primeiro feedback publicados; aguardando nova revisão do Gabriel (telas em /mnt/project-files/redesign/atlas/).
+7. Redesign "Atlas da célula": ajustes do primeiro feedback e do teste de usabilidade publicados; aguardando nova revisão do Gabriel (telas em /mnt/project-files/redesign/atlas/).
 
 ## Estilo didático aprovado (trilha 1 do Módulo 2 é o modelo)
 
@@ -138,6 +138,19 @@ O Gabriel recusou uma primeira proposta de redesign e, entre três alternativas 
 - Fim da trilha: três caminhos, "Treinar esta trilha", "Rever a trilha do começo" (ACT.rever) e "Próxima". No mapa de progresso, trilha concluída tem o botão ↺ (rever) ao lado de "Treinar".
 - Flashcard gira ao virar (animação vira).
 - Acessibilidade: ficaram alto contraste, texto ampliado e foco reforçado. "Fonte de leitura facilitada" e "Reduzir movimento" foram retiradas a pedido do Gabriel; quem tinha ligado perde a opção sozinho (menu.js apaga as chaves). Quem tem "reduzir movimento" ligado no aparelho continua sem animações (prefers-reduced-motion).
+
+## Teste de usabilidade e casos extremos (14/12/2026)
+
+Simulação com 5 perfis de aluno (celular, computador, primeira visita, pressa, quem erra muito) e casos extremos: celular de 320 px, texto ampliado, tablet no tema claro, leitor de tela (axe-core nos dois temas), sem internet depois da primeira visita, sair no meio da trilha e voltar, errar tudo, cliques rápidos e duplos no treino e navegação só pelo teclado. Scripts de apoio ficaram fora do repositório; os testes do repositório continuam os de dev/testes.
+
+Mudanças que saíram disso:
+- Computador: a trilha fica numa coluna de até 760 px, com os botões logo abaixo do cartão (no celular continuam presos no pé da tela).
+- Trilha: o cabeçalho mostra "faltam ~N min" (ou "último passo"). Ao sair pelo ✕ no meio, aparece "Seu lugar ficou salvo no passo X" e o "Continuar de onde parei" da página inicial continua apontando para a trilha (antes passava a apontar para a lista de trilhas).
+- Início: texto de abertura curto; o selo dos módulos sem progresso diz "Comece pela trilha 1".
+- Treino rápido: botão "Começar 10 questões" no topo; os filtros ficam abaixo, para quem quiser.
+- Flashcard: "(ou aperte espaço)" só aparece em aparelho com mouse.
+- Correções: perfil sem rolagem lateral em celular pequeno com texto ampliado; seletor do laboratório do Módulo 1 cabe na tela; seletor de assunto dos flashcards com nome para leitor de tela; aviso (toast) mais largo.
+- Conferido sem problema: modo offline (páginas, trilhas e imagens abrem), clique duplo no Continuar do treino não pula questão, quem erra tudo vê o caderno de erros e a revisão preenchidos.
 
 ## Atualização do site no celular (14/12/2026)
 

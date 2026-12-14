@@ -124,14 +124,16 @@ const ICON={
 const ROUTES={praticar:vPraticar,revisar:vRevisar,inicio:vHome,trilhas:vTrilhas,treino:vTreino,provas:vProvas,simulado:vSimulado,lab:vLab,montar:vMontar,cartoes:vCartoes,erro:vErro,lacunas:vLacunas,dissertativas:vDiss,caderno:vCaderno,vespera:vVespera};
 let S=null; // sessão de questões ativa
 const HUBS=['praticar','revisar'];
-function go(){S=null;LS=null;FC=null;let h=(location.hash||'#inicio').slice(1);if(ROUTES[h]&&h!=='inicio'&&!HUBS.includes(h)&&!MOD.recursos.includes(h))h='inicio';
+function go(){const saiu=LS&&location.hash!=='#licao-'+LS.id?{id:LS.id,step:LS.step}:null;S=null;LS=null;FC=null;let h=(location.hash||'#inicio').slice(1);if(ROUTES[h]&&h!=='inicio'&&!HUBS.includes(h)&&!MOD.recursos.includes(h))h='inicio';
   if(!ROUTES[h]&&!(h.startsWith('licao-')&&TR[h.slice(6)]))h='inicio';
   const g=grupoDe(h);document.body.classList.toggle('foco',h.startsWith('licao-'));
   document.querySelectorAll('#nav a,#bnav a').forEach(a=>{const on=a.dataset.g===g;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   if(h.startsWith('licao-')&&TR[h.slice(6)])vLicao(h.slice(6));else (ROUTES[h]||vHome)();
   if((g==='praticar'||g==='revisar')&&!HUBS.includes(h))main.insertAdjacentHTML('afterbegin',subnav(g,h));
-  if(h!=='inicio')marcarLugar(h);
-  window.scrollTo(0,0);hud();}
+  const pendente=saiu&&!(ST.lic[saiu.id]&&ST.lic[saiu.id].done)&&saiu.step>0;
+  if(h!=='inicio'&&!(pendente&&!h.startsWith('licao-')))marcarLugar(h);
+  window.scrollTo(0,0);hud();
+  if(pendente)toast(`Seu lugar ficou salvo no passo ${saiu.step+1}. Volte quando quiser.`);}
 function subnav(g,h){const G=GRUPOS.find(x=>x.k===g);const rs=G.rotas.filter(r=>!HUBS.includes(r)&&MOD.recursos.includes(r));
   return `<nav class="subnav" aria-label="${G.nome}"><a class="subvolta" href="${G.href}">← ${G.nome}</a>${rs.map(r=>`<a href="#${r}" class="${r===h?'on':''}"${r===h?' aria-current="page"':''}>${NOMES[r]}</a>`).join('')}</nav>`;}
 /* guarda onde o aluno parou, para o "Continuar de onde parei" */
@@ -278,9 +280,9 @@ function vLicao(id){
 function drawLicao(){
   const tr=TR[LS.id],c=tr.cards[LS.step],n=tr.cards.length,isQ=c.k==='q',ans=LS.answered[LS.step];
   const PN=(PARTES.find(p=>p.n===tr.parte)||{}).nome;
-  main.innerHTML=`<div class="licao" style="--pc:${PCOL[tr.parte]}"><div class="lhead"><a href="#trilhas" class="lx" aria-label="Sair da trilha e voltar para a lista de trilhas" title="Sair da trilha">✕</a>
+  main.innerHTML=`<div class="licao" style="--pc:${PCOL[tr.parte]}"><div class="lhead"><a href="#trilhas" class="lx" aria-label="Sair da trilha. Seu lugar fica salvo" title="Sair (seu lugar fica salvo)">✕</a>
   <div class="pbar" role="progressbar" aria-label="Progresso na trilha" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${LS.step+1}"><i style="width:${pct((LS.step+1)/n)}%"></i></div><span class="lcont" aria-hidden="true">${LS.step+1}/${n}</span></div>
-  <span class="lkick">Trilha ${tr.id.slice(1)}${PN?' · '+esc(PN):''}</span><h1 class="lh1">${esc(tr.titulo)}</h1>${LS.step===0?freqChip(tr.id):''}
+  <span class="lkick">Trilha ${tr.id.slice(1)}${PN?' · '+esc(PN):''}${LS.step<n-1?` · faltam ~${Math.max(1,Math.ceil((tr.min||10)*(n-LS.step-1)/n))} min`:' · último passo'}</span><h1 class="lh1">${esc(tr.titulo)}</h1>${LS.step===0?freqChip(tr.id):''}
   <div class="lcard k-${c.k}">${cardHTML(c,tr)}</div>
   <div class="lnav"><button class="btn lprev" data-act="lprev" ${LS.step===0?'disabled':''} aria-label="Voltar ao passo anterior">←</button><span class="mut sm lnum">Passo ${LS.step+1} de ${n}</span>
   <button class="btn pri" data-act="lnext" id="lnext" ${isQ&&!ans?'disabled':''}>${LS.step===n-1?'Concluir trilha':'Continuar →'}</button></div></div>`;
@@ -465,6 +467,7 @@ function vTreino(pre){
   if(pre&&typeof pre==='string')TSEL.t=[pre];
   const kinds=[['vf','V ou F'],['fix','Caça ao erro'],['mc','Múltipla escolha'],['mol','Moléculas'],['open','Dissertativas']].filter(k=>k[0]!=='mol'||TEMMOL);
   main.innerHTML=`<h1>Treino rápido</h1><p class="mut">As questões vêm misturadas (isso fixa mais do que estudar um assunto de cada vez). Primeiro entram as vencidas e as que você errou, depois as novas.</p>
+  <div class="row" style="margin:4px 0 14px"><button class="btn pri big" data-act="tgo">Começar ${TSEL.n} questões</button><span class="mut sm">ou escolha abaixo os assuntos, os tipos e quantas</span></div>
   <div class="card"><h2 class="csub" style="margin-top:0">Assuntos</h2><div class="chips">${TRILHAS.map(t=>`<label><input type="checkbox" name="tt" value="${t.id}" ${TSEL.t.includes(t.id)?'checked':''}>${esc(t.titulo)}</label>`).join('')}</div>
   <div class="row" style="margin:8px 0"><button class="btn sm" data-act="tall">Todos</button><button class="btn sm" data-act="tnone">Nenhum</button></div>
   <h2 class="csub">Tipos</h2><div class="chips">${kinds.map(k=>`<label><input type="checkbox" name="tk" value="${k[0]}" ${TSEL.k.includes(k[0])?'checked':''}>${k[1]}</label>`).join('')}</div>
@@ -589,7 +592,7 @@ function vCartoes(){
   const due=CARDS.map((c,i)=>i).filter(i=>st(i).b&&st(i).d<=now).length,nw=CARDS.filter((c,i)=>!st(i).b).length;
   main.innerHTML=`<h1>Flashcards</h1><p class="mut">Olhe a frente, responda em voz alta ou de cabeça, vire e seja honesto. “Errei” volta em 1 minuto; “Fácil” só volta mais tarde.</p>
   <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><b>${CARDS.length}</b><span>cartões</span></div><div class="stat"><b>${due}</b><span>vencidos</span></div><div class="stat"><b>${nw}</b><span>novos</span></div></div>
-  <div class="card"><h2 class="csub" style="margin-top:0">Assunto</h2><select id="fct"><option value="">Todos</option>${TRILHAS.map(t=>`<option value="${t.id}">${esc(t.titulo)}</option>`).join('')}</select>
+  <div class="card"><h2 class="csub" style="margin-top:0">Assunto</h2><select id="fct" aria-label="Assunto dos cartões"><option value="">Todos</option>${TRILHAS.map(t=>`<option value="${t.id}">${esc(t.titulo)}</option>`).join('')}</select>
   <p style="margin-top:14px"><button class="btn pri big" data-act="fcgo">Começar (20 cartões)</button></p></div>`;}
 function fcStart(t,n){const now=NOW();const st=i=>ST.fc['c'+i]||{b:0,d:0};let idx=CARDS.map((c,i)=>i).filter(i=>!t||CARDS[i][0]===t);
   const due=idx.filter(i=>st(i).b&&st(i).d<=now).sort((a,b)=>st(a).b-st(b).b),nw=shuf(idx.filter(i=>!st(i).b)),rest=idx.filter(i=>st(i).b&&st(i).d>now).sort((a,b)=>st(a).d-st(b).d);
@@ -597,7 +600,7 @@ function fcStart(t,n){const now=NOW();const st=i=>ST.fc['c'+i]||{b:0,d:0};let id
 function fcDraw(){if(!FC||FC.i>=FC.q.length){main.innerHTML=`<div class="qwrap" style="text-align:center"><div class="endbig" style="color:var(--p3)">✓</div><h1>Rodada concluída</h1><div class="row" style="justify-content:center"><button class="btn pri" data-act="fcgo2">Mais 20</button><a class="btn" href="#inicio">Início</a></div></div>`;return;}
   const c=CARDS[FC.q[FC.i]];
   main.innerHTML=`<div class="qwrap"><div class="qtop"><span>Flashcards</span><span>${FC.i+1} de ${FC.q.length}</span></div><div class="pbar"><i style="width:${pct(FC.i/FC.q.length)}%;background:var(--p3)"></i></div>
-   <div class="qcard flash${FC.flip?' virado':''}" data-act="fcflip" role="button" tabindex="0"><div>${tchip(c[0])}</div><div class="fr" style="margin-top:12px">${esc(c[1])}</div>${FC.flip?`<div class="bk">${esc(c[2])}</div>`:'<p class="mut sm" style="margin-top:16px">toque para virar (espaço)</p>'}</div>
+   <div class="qcard flash${FC.flip?' virado':''}" data-act="fcflip" role="button" tabindex="0"><div>${tchip(c[0])}</div><div class="fr" style="margin-top:12px">${esc(c[1])}</div>${FC.flip?`<div class="bk">${esc(c[2])}</div>`:`<p class="mut sm" style="margin-top:16px">toque para virar${matchMedia('(hover:hover)').matches?' (ou aperte espaço)':''}</p>`}</div>
    ${FC.flip?`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn wrong" data-act="fcg" data-g="0">Errei</button><button class="btn" data-act="fcg" data-g="1">Difícil</button><button class="btn right" data-act="fcg" data-g="2">Fácil</button></div><p style="text-align:center;margin-top:10px">${repBtn('c'+FC.q[FC.i])}</p>`:''}</div>`;}
 function fcGrade(g){const id='c'+FC.q[FC.i];const s=ST.fc[id]||{b:0,d:0};
   if(g===0){s.b=1;s.d=NOW()+60e3;}else if(g===1){s.b=Math.max(1,s.b);s.d=NOW()+GAP[Math.max(1,s.b)]/2;}else{s.b=Math.min(5,s.b+1);s.d=NOW()+GAP[s.b];}

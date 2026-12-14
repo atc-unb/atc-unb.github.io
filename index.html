@@ -21,7 +21,7 @@
  <section class="inicio">
   <span class="akick">Do Átomo à Célula · Monitoria · UnB Ceilândia</span>
   <h1>Estude cada prova passo a passo</h1>
-  <p class="lead">A disciplina tem 4 módulos e cada um fecha com uma prova. Em cada módulo tem trilhas curtas, questões das provas antigas com gabarito comentado, simulado e um tutor que explica seus erros.</p>
+  <p class="lead">4 módulos, 4 provas. Em cada um: trilhas curtas, questões das provas antigas com gabarito comentado e simulado.</p>
  </section>
  <div id="continuar"></div>
  <h2 class="gtit">Escolha o módulo</h2>
@@ -52,7 +52,7 @@
   box.innerHTML=`<a class="cont" href="modulo-${m.n}/#${esc(o.h)}" style="--mc:${m.cor}"><span class="num">${m.n}</span><span class="ctx"><span class="xs mut">Continuar de onde parei</span><b>${esc(o.txt)}${det}</b><span class="sm mut">Módulo ${m.n} · ${esc(m.nome)} · hoje: ${n} de ${meta} respostas</span></span><span class="cseta" aria-hidden="true">▶</span></a>`;})();
  document.getElementById('mods').innerHTML=C.modulos.map(m=>{const l=m.pronto&&local(m.n);
   const inner=`<span class="num">${m.n}</span><b style="font-size:19px">Módulo ${m.n} · P${m.n}</b><span style="font-weight:600">${esc(m.nome)}</span><span class="mut sm">${esc(m.resumo)}</span>
-   <span class="tag ${m.pronto?'on':''}">${m.pronto?(l?`${l.lic} ${l.lic===1?"trilha concluída":"trilhas concluídas"} · ${l.q} ${l.q===1?"questão":"questões"}`:'Disponível'):'Em breve'}</span>`;
+   <span class="tag ${m.pronto?'on':''}">${m.pronto?(l?`${l.lic} ${l.lic===1?"trilha concluída":"trilhas concluídas"} · ${l.q} ${l.q===1?"questão":"questões"}`:'Comece pela trilha 1'):'Em breve'}</span>`;
   return m.pronto?`<a class="modc" style="--mc:${m.cor}" href="modulo-${m.n}/">${inner}</a>`:`<div class="modc off" style="--mc:${m.cor}" aria-disabled="true">${inner}</div>`;}).join('');
  if(window.NUVEM&&NUVEM.ativo){document.getElementById('privlink').innerHTML='<button class="btn sm" id="vpriv">O que acontece com meus dados?</button>';}
  document.addEventListener('click',e=>{if(e.target&&e.target.id==='vpriv'){document.querySelector('#btnEntrar')?document.querySelector('#btnEntrar').click():document.querySelector('#btnPriv')&&document.querySelector('#btnPriv').click();}});
