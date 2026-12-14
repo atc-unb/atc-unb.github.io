@@ -26,7 +26,7 @@ Pendências:
 1. Módulo 3: ajustar as trilhas conforme o feedback geral do Gabriel (prints em /mnt/project-files/modulo-3-prints/).
 2. Módulo 1: os slides recebidos vão até interações intermoleculares (aulas 01 a 04). Ácidos e bases, pH, pKa, tampões e oxirredução (trilhas 7 a 10) foram montados só com ilustrações próprias e com as provas; se chegarem os slides dessas aulas, recortar as figuras do professor e conferir as definições.
 3. Módulo 1: as provas não têm gabarito. As respostas foram resolvidas a partir dos slides; um item ambíguo da P1 2022.1 ("A trigonelina é um íon", zwitterion) ficou fora do banco.
-4. Preencher dataProva em cada modulo-N/modulo.js quando sair o cronograma de 2027.1.
+4. Quando o professor mandar o plano de ensino de 2027.1: preencher dataProva em cada modulo-N/modulo.js e liberar os módulos aos poucos (decisão do Gabriel em 14/12/2026). No começo do semestre só o Módulo 1 fica liberado e os outros três bloqueados; ao terminar cada módulo, libera-se o próximo, e os anteriores continuam abertos. Hoje o campo pronto de cada módulo em core/config.js controla "Disponível" ou "Em breve"; falta decidir se a liberação será manual (o monitor muda o config) ou automática pelas datas do plano.
 5. Opcional: verificação da marca no Google (Branding) para trocar o endereço do Supabase pelo nome do site na tela de login. Hoje há um aviso explicando o endereço na janela "Antes de entrar" e na página de privacidade.
 6. Antes de abrir para a turma: painel, "Apagar os dados do semestre".
 7. Redesign "Atlas da célula": ajustes do primeiro feedback publicados; aguardando nova revisão do Gabriel (telas em /mnt/project-files/redesign/atlas/).
