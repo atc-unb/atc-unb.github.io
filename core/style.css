@@ -764,3 +764,4 @@ svg .l2p-sub,svg .l2p-comp,svg .l2p-incomp,svg .l2p-neg,svg .l2p-pos,svg .l2p-nc
 .l2esc{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--accs);color:var(--ink)}
 .l2estado{text-align:center;font-weight:700;margin:4px 0 0}.l2estado.bom{color:var(--ok)}.l2estado.ruim{color:var(--warn)}
 .l3gli{width:100%;max-width:420px;height:auto;display:block}.l3glib{fill:color-mix(in srgb,var(--p1) 18%,transparent);stroke:var(--ink);stroke-width:1.5}
+.mbox.convite{max-width:440px;text-align:left}.convic{font-size:34px;line-height:1;margin-bottom:8px}

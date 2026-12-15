@@ -57,6 +57,29 @@ function avisoPrivacidade(paraEntrar){
   d.addEventListener('keydown',e=>{if(e.key==='Escape'){const n=d.querySelector('#privNo');n&&n.click();}});
   (ok||d.querySelector('#privNo')).focus();}
 
+/* ---------- Convite para entrar (pedido do Gabriel, 15/12/2026) ----------
+   Quem abre o site sem estar logado vê, uma vez, um convite curto para entrar com o Google.
+   "Agora não" guarda a data e o convite só volta depois de 3 dias. Entrar passa pela tela de privacidade. */
+const CONVITE='atc-convite-ate';
+function convidar(){if(!N.ativo||N.user||!slot())return;
+  const ate=+lsGet(CONVITE)||0;if(Date.now()<ate)return;
+  if(document.querySelector('.modal'))return;
+  const d=document.createElement('div');d.id='convitebox';d.className='modal';
+  d.innerHTML=`<div class="mbox convite" role="dialog" aria-modal="true" aria-labelledby="convt">
+   <div class="convic" aria-hidden="true">☁️</div>
+   <h2 id="convt" style="margin-top:0">Oi! Quer guardar o seu progresso?</h2>
+   <p>Entrando com a sua conta do Google, tudo o que você fizer aqui fica salvo: trilhas, questões, flashcards e erros para revisar. Você continua de onde parou, no celular ou no computador.</p>
+   <p class="mut sm">Sem entrar, o site funciona igual, mas o progresso fica só neste navegador e some se você limpar os dados ou trocar de aparelho.</p>
+   <div class="row" style="margin-top:14px"><button class="btn pri" id="convOk">Entrar com Google</button><button class="btn" id="convNo">Agora não</button></div>
+   <p class="xs mut" style="margin:10px 0 0">Na próxima tela você vê o que fica guardado e quem vê.</p></div>`;
+  document.body.appendChild(d);
+  const fecha=()=>{lsSet(CONVITE,String(Date.now()+3*864e5));d.remove();toastN('Tudo bem! Quando quiser, é só tocar em Entrar, no alto da tela.');};
+  d.querySelector('#convNo').onclick=fecha;
+  d.addEventListener('click',e=>{if(e.target===d)fecha();});
+  d.addEventListener('keydown',e=>{if(e.key==='Escape')fecha();});
+  d.querySelector('#convOk').onclick=()=>{d.remove();avisoPrivacidade(true);};
+  d.querySelector('#convOk').focus();}
+
 /* ---------- Nome confirmado pelo aluno ----------
    O nome do Google às vezes é um apelido ou um nome aleatório. No primeiro login o aluno confirma
    o nome (já vem preenchido com o do Google); ele fica no user_metadata da conta (nome_atc),
@@ -152,6 +175,7 @@ sb.auth.onAuthStateChange((ev,session)=>{
   if(session&&session.user)aoEntrar(session.user);
   else if(ev==='SIGNED_OUT'){N.user=null;N.admin=false;desenhar();}});
 document.addEventListener('DOMContentLoaded',async()=>{desenhar();
-  try{const {data}=await sb.auth.getSession();if(data&&data.session)await aoEntrar(data.session.user);}catch(e){}
-  N.pronto=true;});
+  let logado=false;try{const {data}=await sb.auth.getSession();if(data&&data.session){logado=true;await aoEntrar(data.session.user);}}catch(e){}
+  N.pronto=true;
+  if(!logado&&!/[?&]code=/.test(location.search))setTimeout(convidar,1200);});
 })();

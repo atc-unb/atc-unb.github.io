@@ -1,6 +1,8 @@
 /* Supabase falso para testes: banco em localStorage, login simulado. */
 (function(){
 const DBK='MOCKDB',SK='MOCKSESSION';
+/* O convite para entrar (core/nuvem.js) atrapalha os testes antigos; o t11 liga com MOCKCONVITE=1. */
+if(!localStorage.getItem('MOCKCONVITE')&&!localStorage.getItem('atc-convite-ate'))localStorage.setItem('atc-convite-ate',String(Date.now()+1e10));
 const db=()=>JSON.parse(localStorage.getItem(DBK)||'{"admins":[{"email":"admin@teste.com"}],"perfis":[],"progresso":[],"respostas":[],"reportes":[]}');
 const put=d=>localStorage.setItem(DBK,JSON.stringify(d));
 const sess=()=>JSON.parse(localStorage.getItem(SK)||'null');

@@ -186,6 +186,10 @@ Segunda versão (15/12/2026, Gabriel achou confuso): sem botão "Confirmar". O d
 
 O sw.js busca os arquivos do site com cache:'no-cache' (confere com o servidor se mudou), porque o GitHub Pages deixa o navegador guardar cada arquivo por até 10 minutos e o aluno via a versão velha logo depois de publicar. Quando uma versão nova do sw.js assume uma página já aberta, o menu.js mostra o aviso "Tem uma versão nova do site" com o botão Atualizar (não recarrega sozinho, para não interromper uma resposta). Continua valendo: a cada publicação, subir a VERSAO do sw.js. O repositório tem .nojekyll: o GitHub Pages publica os arquivos como estão, sem passar pelo Jekyll (em 14/12/2026 uma publicação falhou porque o Jekyll consulta a API do GitHub, que deu erro 503 naquela hora). Se chegar e-mail de "pages build and deployment" com falha, conferir em Actions se a execução mais recente passou.
 
+## Convite para entrar (15/12/2026)
+
+Pedido do Gabriel: quem abre o site sem login vê, 1,2 s depois de carregar, uma janela "Oi! Quer guardar o seu progresso?" (convidar() em core/nuvem.js) com "Entrar com Google" (abre a tela de privacidade, que continua obrigatória antes do login) e "Agora não" (fecha, mostra "Quando quiser, é só tocar em Entrar, no alto da tela" e guarda atc-convite-ate: o convite só volta depois de 3 dias). Não aparece para quem já está logado, na volta do login do Google (?code=) nem quando outra janela já está aberta. Nos testes, o mock-supabase.js desliga o convite; dev/testes/t11.js testa o convite com MOCKCONVITE=1.
+
 ## Laboratório nos Módulos 2 e 3 (15/12/2026)
 
 Pedido do Gabriel: o 1 tinha a régua do pKa e o 4 as montagens, mas o 2 e o 3 não tinham nada para "brincar". Criados modulo-2/lab.js e modulo-3/lab.js (mesmo formato LABMOD do Módulo 1; 'lab' entrou nos recursos dos dois módulos, no index.html e na BASE do sw.js).
