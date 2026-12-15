@@ -400,7 +400,8 @@ html.a11y-texto .amenu{width:min(330px,calc(100vw / 1.15 - 30px));max-height:cal
 .gtit{margin:20px 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
 .meta{margin-top:16px;max-width:440px}
 .metatop{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:6px}
-.metach{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.metach{display:flex;align-items:center;gap:6px 10px;margin-top:8px;flex-wrap:wrap}
+.degs{display:inline-flex;gap:4px}.deg{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;border:1.5px solid var(--line);color:var(--mut)}.deg.on{background:var(--oks);border-color:var(--ok);color:var(--ok)}
 .chipb{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:4px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:34px}
 .chipb.on{background:var(--p1);color:var(--onp);border-color:var(--p1)}
 .lead{font-size:18px}

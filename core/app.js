@@ -88,7 +88,9 @@ function touchDay(){const t=dayKey();if(ST.last!==t){const y=new Date();y.setDat
 let REPLAY=false;
 const hojeN=()=>ST.hoje&&ST.hoje.d===dayKey()?ST.hoje.n:0;
 function contaHoje(){const d=dayKey();if(!ST.hoje||ST.hoje.d!==d)ST.hoje={d,n:0};ST.hoje.n++;
-  if(ST.hoje.n===ST.meta)setTimeout(()=>toast('Meta de hoje cumprida. Bom trabalho!'),400);}
+  const n=ST.hoje.n,i=DEGRAUS.indexOf(n);if(i>=0)setTimeout(()=>toast(i<DEGRAUS.length-1?`${n} respostas hoje! Próximo degrau: ${DEGRAUS[i+1]}. Bora?`:`${n} respostas hoje. Você passou do último degrau!`),400);}
+/* Degraus do dia (pedido do Gabriel, 15/12/2026): em vez de uma meta fixa que "acaba", cada degrau alcançado mostra o próximo. */
+const DEGRAUS=[10,25,50,100];
 function rec(id,ok,how){if(REPLAY)return; // how: 'chute' | 'parcial'
   const s=Object.assign({},qs(id));s.s++;
   if(ok&&how!=='chute'&&how!=='parcial'){s.c++;s.b=Math.min(5,s.b+1);}
@@ -166,9 +168,11 @@ function modeCard(r,badge){const m=MODOS[r];if(!m)return '';return `<a class="mo
 const rotasDo=g=>GRUPOS.find(x=>x.k===g).rotas.filter(r=>!HUBS.includes(r)&&MOD.recursos.includes(r));
 function vencidas(){const now=NOW();return ITEMS.filter(i=>{const s=qs(i.id);return s.s&&s.d<=now&&s.b<5});}
 function fcVencidos(){const now=NOW();return CARDS.filter((c,i)=>{const s=ST.fc['c'+i];return s&&s.b&&s.d<=now;}).length;}
-function metaHTML(){const n=hojeN(),m=ST.meta,feito=n>=m;
-  return `<div class="meta"><div class="metatop"><span>Meta de hoje</span><b>${n} de ${m} respostas${feito?' ✓':''}</b></div><div class="bar"><i style="width:${Math.min(100,pct(n/m))}%;background:${feito?'var(--ok)':'var(--p1)'}"></i></div>
-   <div class="metach"><span class="xs mut">Mudar a meta:</span>${[10,20,40].map(x=>`<button class="chipb${x===m?' on':''}" data-act="meta" data-n="${x}" aria-pressed="${x===m}">${x}</button>`).join('')}</div></div>`;}
+function metaHTML(){const n=hojeN(),i=DEGRAUS.findIndex(d=>n<d),prox=i<0?null:DEGRAUS[i];
+  const p=prox?pct(n/prox):100;
+  const msg=n===0?'Responda a primeira e comece a subir os degraus.':prox?`Faltam ${prox-n} para o degrau de ${prox}.`:`Você passou de ${DEGRAUS[DEGRAUS.length-1]} hoje. Que dia!`;
+  return `<div class="meta"><div class="metatop"><span>Hoje</span><b>${n} ${n===1?'resposta':'respostas'}</b></div><div class="bar"><i style="width:${Math.min(100,p)}%;background:${prox?'var(--p1)':'var(--ok)'}"></i></div>
+   <div class="metach"><span class="degs" aria-label="Degraus do dia">${DEGRAUS.map(d=>`<span class="deg${n>=d?' on':''}">${n>=d?'✓ ':''}${d}</span>`).join('')}</span><span class="xs mut">${msg}</span></div></div>`;}
 
 /* ================= Praticar e Revisar ================= */
 function vPraticar(){
@@ -461,12 +465,14 @@ function endSession(){
   const wrong=S.items.filter((it,i)=>!(S.res[i]&&S.res[i].ok));
   if(S.opt.sim){ST.sims.push({d:dayKey(),nota:Math.round(nota*10)/10,min:Math.round((NOW()-S.t0)/60000)});save();}
   const title=S.opt.title,again=S.opt.again;
+  const tt=S.opt.trilha&&TR[S.opt.trilha],nxT=tt&&TRILHAS[TRILHAS.indexOf(tt)+1];
+  const segue=tt?(nxT?`<a class="btn pri" href="#licao-${nxT.id}">Próxima trilha: ${esc(nxT.titulo)} →</a>`:'<a class="btn pri" href="#simulado">Última trilha feita. Ir para o simulado →</a>'):'';
   main.innerHTML=`<div class="qwrap"><span class="chip">${esc(title)}</span><div class="row" style="align-items:flex-end;gap:16px;margin:12px 0"><div class="endbig" style="color:${nota>=7?'var(--ok)':nota>=5?'var(--warn)':'var(--bad)'}">${nota.toFixed(1).replace('.',',')}</div><div class="mut">nota de 0 a 10<br>${pts.toString().replace('.',',')} de ${n} · ${Math.round((NOW()-S.t0)/60000)} min</div></div>
    ${tableHTML(['Trilha','Acertos'],Object.entries(byT).map(([t,v])=>[esc(TR[t].titulo),`${String(v[0]).replace('.',',')}/${v[1]}`]))}
    ${wrong.length?`<h2>Revise o que errou</h2><div class="list">${wrong.map(itemSummary).join('')}</div>`:'<p>Gabaritou. Bora para a próxima.</p>'}
    ${S.opt.quinze?`<div class="card" style="margin-top:16px"><p style="margin-top:0"><b>Para fechar:</b> 5 flashcards rápidos, menos de 2 minutos.</p><button class="btn pri" data-act="fc5">Fazer 5 flashcards</button></div>`:''}
    ${metaHTML()}
-   <div class="row" style="margin-top:18px">${wrong.length?'<button class="btn pri" data-act="redoWrong">Refazer só os erros</button>':''}<button class="btn" data-act="again">Outra rodada</button><a class="btn" href="#inicio">Ver progresso</a></div></div>`;
+   <div class="row" style="margin-top:18px">${segue}${wrong.length?`<button class="btn${segue?'':' pri'}" data-act="redoWrong">Refazer só os erros</button>`:''}<button class="btn" data-act="again">${tt?'Mais questões desta trilha':'Outra rodada'}</button><a class="btn" href="#inicio">Ver progresso</a></div></div>`;
   LAST={wrong,again};S=null;}
 let LAST=null;
 function itemSummary(it){
@@ -643,14 +649,13 @@ const ACT={
  rever(b){document.body.classList.add('foco');vLicao(b.dataset.t);window.scrollTo(0,0);},
  lprev(){if(LS.step>0){LS.step--;drawLicao();}},
  lnext(){const n=TR[LS.id].cards.length;if(LS.step<n-1){LS.step++;drawLicao();window.scrollTo(0,0);}else lessonDone();},
- treinoT(b){const t=b.dataset.t;startSession(pick([t],['vf','fix','mc','mol','open'],10),{title:'Treino: '+TR[t].titulo,again:()=>ACT.treinoT(b)});},
+ treinoT(b){const t=b.dataset.t;startSession(pick([t],['vf','fix','mc','mol','open'],10),{title:'Treino: '+TR[t].titulo,trilha:t,again:()=>ACT.treinoT(b)});},
  quinze(){const now=NOW();const ok=i=>!i.les&&i.k!=='open';
    const due=ITEMS.filter(i=>ok(i)&&qs(i.id).s&&qs(i.id).d<=now&&qs(i.id).b<5).sort((a,b)=>qs(a.id).b-qs(b.id).b).slice(0,6);
    let base=TRILHAS.filter(t=>ST.lic[t.id]&&(ST.lic[t.id].done||ST.lic[t.id].step)).map(t=>t.id);if(!base.length)base=[TRILHAS[0].id];
    const fracas=base.sort((a,b)=>mastery(a)-mastery(b)).slice(0,2);
    const resto=pick(fracas,['vf','fix','mc','mol'],12).filter(i=>!due.includes(i));
    startSession(shuf([...due,...resto].slice(0,12)),{title:'Sessão de 15 minutos',quinze:true,again:()=>ACT.quinze()});},
- meta(b){ST.meta=+b.dataset.n;save();const el=document.querySelector('.meta');if(el)el.outerHTML=metaHTML();},
  fc5(){FC_T='';fcStart('',5);},
  revisar(){const now=NOW();const its=ITEMS.filter(i=>qs(i.id).s&&qs(i.id).d<=now&&qs(i.id).b<5).sort((a,b)=>qs(a.id).b-qs(b.id).b).slice(0,20);startSession(shuf(its),{title:'Revisão das vencidas',again:()=>ACT.revisar()});},
  tall(){document.querySelectorAll('[name=tt]').forEach(x=>x.checked=true)},tnone(){document.querySelectorAll('[name=tt]').forEach(x=>x.checked=false)},

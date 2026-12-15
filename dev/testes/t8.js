@@ -24,7 +24,7 @@ await p.waitForTimeout(300);await p.screenshot({path:`/tmp/n_${vp.n}_fim.png`,fu
 console.log('fim',(await p.$eval('#main',e=>e.innerText)).slice(0,160).replace(/\n/g,' | '));
 await p.click('[data-act=fc5]');await p.waitForTimeout(200);console.log('fc',await p.$eval('.qtop',e=>e.innerText.replace(/\n/g,' ')));
 await p.goto('http://localhost:8765/modulo-4/#inicio');await p.reload();await p.waitForTimeout(500);
-console.log('meta',await p.$eval('.meta .metatop',e=>e.innerText.replace(/\n/g,' ')));await p.click('[data-act=meta][data-n="10"]');
+console.log('meta',await p.$eval('.meta .metatop',e=>e.innerText.replace(/\n/g,' ')));
 console.log('meta10',await p.$eval('.meta .metatop',e=>e.innerText.replace(/\n/g,' ')));
 await p.screenshot({path:`/tmp/n_${vp.n}_home2.png`,fullPage:true});
 console.log('ERRS',vp.n,errs);await ctx.close();}

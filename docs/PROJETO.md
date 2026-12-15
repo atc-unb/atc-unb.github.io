@@ -184,6 +184,11 @@ O Gabriel achou que arrastar o pH "toda hora dava errado": a régua inteira era 
 
 O sw.js busca os arquivos do site com cache:'no-cache' (confere com o servidor se mudou), porque o GitHub Pages deixa o navegador guardar cada arquivo por até 10 minutos e o aluno via a versão velha logo depois de publicar. Quando uma versão nova do sw.js assume uma página já aberta, o menu.js mostra o aviso "Tem uma versão nova do site" com o botão Atualizar (não recarrega sozinho, para não interromper uma resposta). Continua valendo: a cada publicação, subir a VERSAO do sw.js. O repositório tem .nojekyll: o GitHub Pages publica os arquivos como estão, sem passar pelo Jekyll (em 14/12/2026 uma publicação falhou porque o Jekyll consulta a API do GitHub, que deu erro 503 naquela hora). Se chegar e-mail de "pages build and deployment" com falha, conferir em Actions se a execução mais recente passou.
 
+## Próxima trilha e degraus do dia (15/12/2026)
+
+- Fim do treino de uma trilha (Treinar esta trilha): o botão principal agora é "Próxima trilha: nome →" (na última, "Ir para o simulado"), seguido de "Refazer só os erros" e "Mais questões desta trilha". Sessão marcada com opt.trilha em ACT.treinoT.
+- A meta fixa (10, 20 ou 40) virou "degraus do dia": 10, 25, 50 e 100 respostas (DEGRAUS em core/app.js). Cada degrau alcançado dá um aviso com o próximo ("10 respostas hoje! Próximo degrau: 25. Bora?") e a barra mede até o próximo degrau. Motivo (Gabriel): a meta de 10 fazia o aluno parar ao bater a meta. Na simulação, os alunos acharam que a barra voltando a zero parecia perda de progresso, então ela conta desde zero até o próximo degrau. O campo ST.meta ficou sem uso.
+
 ## Revisão geral (15/12/2026)
 
 O Gabriel pediu uma revisão de problemas simples que deveriam ter sido vistos antes. Feito e documentado aqui para repetir em toda etapa:
