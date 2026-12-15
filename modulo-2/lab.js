@@ -6,7 +6,7 @@
 const v=n=>String(Math.round(n*100)/100).replace('.',',');
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
-let S={tab:'curva',inib:'nenhum',s:2,des:null,pep:null,q:null};let API=null,ROOT=null;
+let S={tab:'sitios',pz:null,inib:'nenhum',s:2,des:null,pep:null,q:null};let API=null,ROOT=null;
 
 /* ---------- Curva da enzima ---------- */
 const KM=4,VMAX=100,SMAX=40;
@@ -71,6 +71,74 @@ function curva(){if(!S.des)novoDes();
 function setS(x,solto){S.s=Math.min(SMAX,Math.max(0,Math.round(x*2)/2));const r=ROOT.querySelector('#l2s');if(r&&+r.value!==S.s)r.value=S.s;
  const o=ROOT.querySelector('#l2sv');if(o)o.textContent=v(S.s)+' mM';ROOT.querySelector('#l2g').innerHTML=grafico();ROOT.querySelector('#l2res').innerHTML=curvaRes();if(solto)confereS();}
 
+
+/* ---------- Sítios da enzima: quebra-cabeça (pedido do Gabriel, 15/12/2026) ----------
+   Toque numa peça e depois num sítio. Cada encaixe mostra o que acontece com a enzima. */
+const PECAS={
+ sub:{n:'Substrato',d:'A molécula que a enzima transforma. Tem a forma certa para o sítio ativo.'},
+ comp:{n:'Inibidor competitivo',d:'Parece o substrato e disputa o sítio ativo com ele.'},
+ incomp:{n:'Inibidor incompetitivo',d:'Só se prende quando o substrato já está no sítio ativo (complexo ES).'},
+ neg:{n:'Modulador alostérico negativo',d:'Prende-se no sítio alostérico e deixa o sítio ativo com uma forma pior.'},
+ pos:{n:'Modulador alostérico positivo',d:'Prende-se no sítio alostérico e deixa o sítio ativo com uma forma melhor.'},
+ ncomp:{n:'Inibidor não competitivo',d:'Prende-se fora do sítio ativo, na enzima livre ou com substrato, e a enzima trabalha pior.'}};
+const SITIOS={ativo:'Sítio ativo (catalítico): o bolso onde o substrato encaixa e a reação acontece.',alo:'Sítio alostérico (regulador): fica longe do sítio ativo. O que se prende aqui muda a forma da enzima inteira, e o sítio ativo muda junto.'};
+const PZDES=[
+ {t:'Faça a enzima transformar o substrato em produto.',ok:z=>z.ult==='produto'&&!z.alo,e:'O substrato encaixou no sítio ativo, virou produto e saiu. A enzima ficou livre e igual a antes: ela não é gasta na reação.'},
+ {t:'Faça a enzima trabalhar mais rápido do que sozinha.',ok:z=>z.ult==='produto'&&z.alo==='pos',e:'O modulador positivo, no sítio alostérico, melhorou a forma do sítio ativo: o substrato encaixa mais fácil e a reação fica mais rápida.'},
+ {t:'Bloqueie a enzima de um jeito que muito substrato consegue vencer.',ok:z=>z.ativo==='comp',e:'O inibidor competitivo ocupa o sítio ativo. Com muito substrato, ele ganha a disputa pela vaga mais vezes: a Vmax volta, só que o KM fica maior.'},
+ {t:'Diminua a atividade da enzima sem ocupar o sítio ativo.',ok:z=>z.alo==='neg'||z.alo==='ncomp',e:'O que se prende fora do sítio ativo muda a forma da enzima. O sítio ativo fica pior, e mais substrato não resolve.'},
+ {t:'Tranque o complexo enzima-substrato para o produto não sair.',ok:z=>z.ativo==='sub'&&z.es==='incomp',e:'O inibidor incompetitivo só se prende no complexo ES e o tranca: o produto não sai. A Vmax e o KM diminuem.'}];
+function novoPZ(){let d;do{d=pick(PZDES)}while(S.pz&&S.pz.des&&d.t===S.pz.des.t);S.pz={sel:null,ativo:null,alo:null,es:null,ult:'',msg:'',des:d,feito:false};}
+function pzForma(){const z=S.pz;return z.alo==='neg'||z.alo==='ncomp'?'fechado':z.alo==='pos'?'aberto':'normal';}
+function pzSVG(){const z=S.pz,f=pzForma(),sel=z.sel;
+ const boca=f==='fechado'?'M128 52 L160 86 L192 52':f==='aberto'?'M118 52 L160 98 L202 52':'M124 52 L160 92 L196 52';
+ const tri=(x,y,cls,r=30)=>`<path d="M${x-r} ${y-r*0.95} L${x} ${y+r*0.35} L${x+r} ${y-r*0.95} Z" class="${cls}"/>`;
+ let pa='',pl='';
+ if(z.ativo==='sub')pa+=tri(160,82,'l2p-sub',f==='fechado'?26:30);
+ if(z.ativo==='comp')pa+=tri(160,82,'l2p-comp',28)+'<text x="160" y="66" text-anchor="middle" class="l2x">I</text>';
+ if(z.es==='incomp')pa+=`<rect x="136" y="38" width="48" height="18" rx="6" class="l2p-incomp"/>`;
+ if(z.alo){const cls={neg:'l2p-neg',pos:'l2p-pos',ncomp:'l2p-ncomp'}[z.alo];pl+=`<rect x="152" y="188" width="42" height="40" rx="6" class="${cls}"/><text x="173" y="214" text-anchor="middle" class="l2x">${z.alo==='pos'?'+':'−'}</text>`;}
+ let g=`<svg viewBox="0 0 320 250" class="l2enz" role="img" aria-label="Enzima com sítio ativo em cima e sítio alostérico embaixo" font-family="Lexend,system-ui,sans-serif">
+ <defs><radialGradient id="l2eg" cx=".4" cy=".35" r=".8"><stop offset="0" class="l2e1"/><stop offset="1" class="l2e2"/></radialGradient></defs>
+ <path d="M60 70 Q70 40 ${boca.split(' ')[0].slice(1)} 52 ${boca.replace(/^M\S+ \S+ /,'')} Q252 40 262 72 Q296 128 262 180 Q240 218 196 214 L196 214 ${'L196 186 L150 186 L150 214'} Q90 222 62 186 Q26 130 60 70 Z" fill="url(#l2eg)" class="l2enzc"/>
+ <g data-l2st="ativo" role="button" tabindex="0" aria-label="Sítio ativo" class="l2alvo${sel?' pode':''}"><rect x="104" y="20" width="112" height="82" rx="16" fill="transparent"/>${z.ativo?'':`<path d="${boca}" class="l2bolso"/>`}${pa}</g>
+ <g data-l2st="alo" role="button" tabindex="0" aria-label="Sítio alostérico" class="l2alvo${sel?' pode':''}"><rect x="134" y="170" width="78" height="66" rx="14" fill="transparent"/>${z.alo?'':'<path d="M150 214 L150 186 L196 186 L196 214" class="l2bolso"/>'}${pl}</g>
+ <text x="160" y="14" text-anchor="middle" class="l2rot">sítio ativo</text><text x="160" y="246" text-anchor="middle" class="l2rot">sítio alostérico</text>`;
+ return g+'</svg>';}
+function pzConfere(){const z=S.pz;if(z.feito)return;if(z.des.ok(z)){z.feito=true;API.premio(true);}}
+function pzColoca(st){const z=S.pz,p=z.sel;
+ if(!p){if(st==='ativo'&&(z.ativo||z.es)){const x=z.es||z.ativo;if(z.es)z.es=null;else z.ativo=null;z.msg=`Você tirou: ${PECAS[x].n.toLowerCase()}.`;}
+  else if(st==='alo'&&z.alo){z.msg=`Você tirou: ${PECAS[z.alo].n.toLowerCase()}. O sítio ativo voltou à forma normal.`;z.alo=null;}
+  else z.msg=SITIOS[st];z.ult='';return;}
+ const ativo=['sub','comp','incomp'].includes(p);
+ if(st==='alo'&&ativo){z.msg=`Não encaixa: o sítio alostérico tem outra forma. ${PECAS[p].n} age no sítio ativo.`;return;}
+ if(st==='ativo'&&!ativo){z.msg=`Não encaixa: o ${PECAS[p].n.toLowerCase()} se prende no sítio alostérico, longe do sítio ativo.`;return;}
+ if(p==='incomp'){if(z.ativo!=='sub'){z.msg='Não se prende: o inibidor incompetitivo só encaixa quando o substrato já está no sítio ativo (no complexo ES). Coloque o substrato primeiro.';return;}
+  z.es='incomp';z.sel=null;z.ult='';z.msg='Encaixou sobre o complexo ES e o trancou. Toque em "Deixar a enzima trabalhar" para ver o que acontece.';pzConfere();return;}
+ if(st==='ativo'){if(z.ativo){z.msg=`O sítio ativo já está ocupado (${PECAS[z.ativo].n.toLowerCase()}). Substrato e inibidor competitivo disputam a mesma vaga: toque no sítio sem peça escolhida para tirar o que está lá.`;return;}
+  if(p==='sub'&&pzForma()==='fechado')z.msg='O substrato entrou, mas o sítio ativo está deformado pelo que está no sítio alostérico: encaixa mal, e a reação fica lenta.';
+  else z.msg=p==='sub'?'O substrato encaixou no sítio ativo: formou o complexo enzima-substrato (ES).':'O inibidor competitivo ocupou o sítio ativo. Enquanto ele estiver ali, o substrato não entra.';
+  z.ativo=p;}
+ else{if(z.alo){z.msg='O sítio alostérico já está ocupado. Toque nele sem peça escolhida para tirar.';return;}
+  z.alo=p;z.msg=p==='pos'?'Encaixou no sítio alostérico. A enzima mudou de forma e o sítio ativo ficou mais aberto: o substrato encaixa melhor.':'Encaixou fora do sítio ativo. A enzima mudou de forma e o sítio ativo ficou deformado: mesmo com muito substrato, ela trabalha pior.';}
+ z.sel=null;z.ult='';pzConfere();}
+function pzTrabalha(){const z=S.pz;
+ if(z.ativo!=='sub'){z.msg=z.ativo==='comp'?'Nada acontece: o inibidor competitivo está no sítio ativo, e ele não vira produto.':'Nada acontece: falta o substrato no sítio ativo.';z.ult='';return;}
+ if(z.es){z.msg='O complexo ES está trancado pelo inibidor incompetitivo: o produto não sai.';z.ult='trancado';pzConfere();return;}
+ const f=pzForma();z.ativo=null;z.ult='produto';
+ z.msg=f==='aberto'?'Rápido! O substrato virou produto e saiu. Com o modulador positivo, isso acontece mais vezes por segundo.':f==='fechado'?'Devagar. O substrato virou produto, mas com o sítio ativo deformado a enzima trabalha bem menos.':'O substrato virou produto e saiu. A enzima ficou livre e igual a antes, pronta para o próximo.';pzConfere();}
+function pz(){if(!S.pz)novoPZ();const z=S.pz;
+ return `<div class="l1des"><b>Desafio:</b> ${z.des.t}<br><span class="sm">Toque numa peça e depois num sítio da enzima. Toque num sítio sem peça escolhida para saber o que ele faz ou para tirar a peça.</span></div>
+ <p class="sm b" style="margin:12px 0 6px">Peças</p>
+ <div class="l2pecas" role="group" aria-label="Peças">${Object.entries(PECAS).map(([k,p])=>`<button class="l2peca${z.sel===k?' on':''}" data-l2pc="${k}" aria-pressed="${z.sel===k}"><i class="l2ic l2p-${k}"></i>${p.n}</button>`).join('')}</div>
+ ${z.sel?`<p class="l2esc"><b>${PECAS[z.sel].n}:</b> ${PECAS[z.sel].d} <b>Agora toque num sítio da enzima.</b></p>`:''}
+ <div class="l2enzbox">${pzSVG()}</div>
+ ${pzForma()!=='normal'?`<p class="l2estado ${pzForma()==='aberto'?'bom':'ruim'}">Sítio ativo ${pzForma()==='aberto'?'mais aberto: encaixa melhor':'deformado: encaixa mal'}</p>`:''}
+ ${z.msg?`<p class="l1dica">${z.msg}</p>`:''}
+ ${z.feito?`<div class="fb ok" style="margin-top:10px"><b class="v">Acertou!</b> ${z.des.e}</div>`:''}
+ <div class="row" style="margin-top:10px"><button class="btn${z.ativo==='sub'&&!z.feito?' pri':''}" data-l2z="trab">Deixar a enzima trabalhar</button><button class="btn" data-l2z="limpa">Esvaziar a enzima</button><button class="btn${z.feito?' pri':''}" data-l2z="novo">${z.feito?'Próximo desafio →':'Trocar de desafio'}</button></div>
+ <p class="sm mut" style="margin-top:10px">Para lembrar: o sítio ativo faz a reação; o sítio alostérico regula. O que encaixa no alostérico muda a forma da enzima toda.</p>`;}
+
 /* ---------- Carga do peptídeo ---------- */
 const AA={G:['Gly','glicina'],A:['Ala','alanina'],V:['Val','valina'],L:['Leu','leucina'],S:['Ser','serina'],F:['Phe','fenilalanina'],
  D:['Asp','aspartato',4,-1],E:['Glu','glutamato',4.2,-1],K:['Lys','lisina',10.5,1],R:['Arg','arginina',12.5,1],H:['His','histidina',6,1]};
@@ -116,9 +184,10 @@ function exercicio(){if(!S.q)novaQ();const q=S.q;
  return `<p class="qs">${q.p}</p>${q.o.map((o,i)=>`<button class="btn opt" data-l2o="${i}"><kbd>${i+1}</kbd>${o}</button>`).join('')}<div class="l2fb"></div>
  <div class="row" style="margin-top:10px"><button class="btn" data-l2="novaq">Outra pergunta</button></div>`;}
 
+const repz=()=>{ROOT.querySelector('#l2card').innerHTML=pz();};
 /* ---------- Montagem da tela ---------- */
-const TABS=[['curva','Curva da enzima'],['carga','Carga do peptídeo'],['exerc','Contas e inibidores']];
-function pinta(){const corpo=S.tab==='curva'?curva():S.tab==='carga'?pep():exercicio();
+const TABS=[['sitios','Sítios da enzima'],['curva','Curva da enzima'],['carga','Carga do peptídeo'],['exerc','Contas e inibidores']];
+function pinta(){const corpo=S.tab==='sitios'?pz():S.tab==='curva'?curva():S.tab==='carga'?pep():exercicio();
  ROOT.innerHTML=`<h1>Laboratório de proteínas e enzimas</h1><p class="mut">Mexa na curva, monte cargas e faça contas da P2. Tudo é gerado na hora: faça quantos quiser.</p>
  <div class="tabs">${TABS.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-l2tab="${t[0]}">${t[1]}</button>`).join('')}</div><div class="qcard" id="l2card">${corpo}</div>`;
  liga();}
@@ -128,6 +197,9 @@ function clique(e){const tb=e.target.closest('[data-l2tab]');if(tb){S.tab=tb.dat
  const ib=e.target.closest('[data-l2i]');if(ib){S.inib=ib.dataset.l2i;ROOT.querySelectorAll('[data-l2i]').forEach(b=>{const on=b===ib;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
   ROOT.querySelector('#l2g').innerHTML=grafico();ROOT.querySelector('#l2res').innerHTML=curvaRes();if(S.des.tipo==='i')confereI();else if(S.des.dica||S.inib===S.des.inib)confereS();return;}
  if(e.target.closest('[data-l2d]')){novoDes();ROOT.querySelector('#l2card').innerHTML=curva();liga();return;}
+ const pc=e.target.closest('[data-l2pc]');if(pc&&S.pz){const k=pc.dataset.l2pc;S.pz.sel=S.pz.sel===k?null:k;S.pz.msg='';repz();const f=ROOT.querySelector(`[data-l2pc="${k}"]`);if(f)f.focus();return;}
+ const st=e.target.closest('[data-l2st]');if(st&&S.pz){pzColoca(st.dataset.l2st);repz();return;}
+ const zz=e.target.closest('[data-l2z]');if(zz){const a=zz.dataset.l2z;if(a==='trab')pzTrabalha();if(a==='limpa'){const d=S.pz.des;novoPZ();S.pz.des=d;}if(a==='novo')novoPZ();repz();return;}
  const g=e.target.closest('[data-l2g]');if(g&&S.pep&&!S.pep.feito){S.pep.gr[+g.dataset.l2g].esc=+g.dataset.c;S.pep.msg='';ROOT.querySelector('#l2card').innerHTML=pep();
   const f=ROOT.querySelector(`[data-l2g="${g.dataset.l2g}"][data-c="${g.dataset.c}"]`);if(f)f.focus();return;}
  const o=e.target.closest('[data-l2o]');if(o&&S.q&&!S.q.resp){const i=+o.dataset.l2o;S.q.resp=true;const ok=i===S.q.a;
@@ -137,7 +209,8 @@ function clique(e){const tb=e.target.closest('[data-l2tab]');if(tb){S.tab=tb.dat
   if(a==='novaq'){novaQ();ROOT.querySelector('#l2card').innerHTML=exercicio();}
   if(a==='novopep'){novoPep();ROOT.querySelector('#l2card').innerHTML=pep();}
   if(a==='confpep')confPep();}}
-window.LABMOD={desc:'curva da enzima com inibidores, carga do peptídeo e contas',
+window.LABMOD={desc:'encaixe nos sítios da enzima, curva com inibidores, carga do peptídeo e contas',
  render(main,api){API=api;ROOT=main;pinta();
-  if(!main.dataset.l2on){main.dataset.l2on='1';main.addEventListener('click',e=>{if(location.hash.startsWith('#lab'))clique(e);});}}};
+  if(!main.dataset.l2on){main.dataset.l2on='1';main.addEventListener('click',e=>{if(location.hash.startsWith('#lab'))clique(e);});
+   main.addEventListener('keydown',e=>{if(location.hash.startsWith('#lab')&&(e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-l2st]')){e.preventDefault();clique(e);}});}}};
 })();

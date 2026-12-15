@@ -12,8 +12,8 @@ let S={tab:'graxo',ag:null,q:null,t:null};let API=null,ROOT=null;
 /* ---------- Monte o ácido graxo ---------- */
 const AGS=[
  {n:'ácido palmitoleico',c:16,d:[9]},{n:'ácido oleico',c:18,d:[9]},{n:'ácido linoleico',c:18,d:[9,12]},
- {n:'ácido α-linolênico',c:18,d:[9,12,15]},{n:'ácido araquidônico',c:20,d:[5,8,11,14]},{n:'ácido eicosapentaenoico (EPA)',c:20,d:[5,8,11,14,17]},
- {n:'ácido esteárico',c:18,d:[]},{n:'ácido palmítico',c:16,d:[]}];
+ {n:'ácido α-linolênico',c:18,d:[9,12,15]},{n:'ácido araquidônico',c:20,d:[5,8,11,14]},{n:'ácido eicosapentaenoico (EPA)',c:20,d:[5,8,11,14,17]}];
+/* Saturados (palmítico 16:0, esteárico 18:0) ficaram fora: não há dupla para marcar e o desafio confundia (Gabriel, 15/12/2026). */
 const nota=(c,d)=>`${c}:${d.length}${d.length?`(Δ${d.map(sup).join(',')})`:''}`;
 const omega=(c,d)=>d.length?c-Math.max(...d):null;
 function novoAG(){let a;do{a=pick(AGS)}while(S.ag&&a.n===S.ag.alvo.n);
@@ -37,10 +37,22 @@ function desenhoAG(){const A=S.ag,c=A.alvo.c,dx=18,W=64+dx*(c-1)+24,H=96,y0=58,y
  for(let i=1;i<=c;i++){const [x,y]=P(i);const mostra=i>1&&(A.sel.has(i)||A.sel.has(i-1)||i%3===0&&i<c-1);
   if(mostra)s+=`<text x="${x}" y="${i%2?y+20:y-9}" text-anchor="middle" class="l3t${A.sel.has(i)||A.sel.has(i-1)?' on':''}">${i}</text>`;}
  s+=`<text x="${P(c)[0]+4}" y="${(c%2?y0:y1)+(c%2?20:-9)}" text-anchor="start" class="l3t w">ω</text></svg>`;return s;}
+function comoLer(a,modo){const ds=a.d.map(x=>`Δ${sup(x)} → ligação <b>${x}–${x+1}</b>`).join('; ');
+ if(modo==='nota')return `<details class="l3ler" open><summary>Como ler ${nota(a.c,a.d)}</summary><ol>
+  <li><b>${a.c}</b>, antes dos dois-pontos: número de carbonos. O desenho já tem ${a.c}; o carbono 1 é o da COOH.</li>
+  <li><b>${a.d.length}</b>, depois dos dois-pontos: quantas duplas você vai marcar.</li>
+  <li><b>Δ${a.d.map(sup).join(',')}</b>: em que carbono cada dupla começa, contando a partir da COOH. A dupla Δ${sup(a.d[0])} liga o carbono ${a.d[0]} ao ${a.d[0]+1}.</li></ol>
+  <p class="sm" style="margin:6px 0 0">Então toque em: ${ds}.</p></details>`;
+ const w=omega(a.c,a.d),u=a.c-w,lista=[...a.d].reverse();
+ return `<details class="l3ler" open><summary>Como achar um ômega-${w}</summary><ol>
+  <li><b>Ômega-${w}</b>: a última dupla começa no ${w}º carbono contando do <b>outro lado</b>, o do CH₃ (ω).</li>
+  <li>Com ${a.c} carbonos, esse é o carbono ${a.c} − ${w} = <b>${u}</b> contando da COOH: ligação <b>${u}–${u+1}</b>.</li>
+  ${lista.length>1?`<li>Nos ácidos graxos naturais, as outras duplas vêm a cada 3 carbonos, voltando para a COOH: ${lista.slice(1).map(x=>`<b>${x}–${x+1}</b>`).join(', ')}.</li>`:''}</ol></details>`;}
 function graxo(){if(!S.ag)novoAG();const A=S.ag,a=A.alvo,d=[...A.sel].sort((x,y)=>x-y);
  const pedido=A.modo==='nota'?`Monte o <b>${a.n}</b>, <b>${nota(a.c,a.d)}</b>.`:`Monte um ácido graxo <b>ômega-${omega(a.c,a.d)}</b> com <b>${a.c} carbonos</b> e <b>${a.d.length} ${a.d.length===1?'dupla':'duplas'}</b>.`;
  const w=omega(a.c,d);
  return `<div class="l1des"><b>Desafio:</b> ${pedido}<br><span class="sm">Toque nas ligações para virar dupla (toque de novo para desfazer). Quando acertar, a resposta aparece sozinha.</span></div>
+ ${A.feito?'':comoLer(a,A.modo)}
  <div class="l3agbox">${desenhoAG()}</div>
  <p class="l3sua">Sua molécula: <b>${nota(a.c,d)}</b>${d.length?` · ômega-${w}`:' · saturada'}</p>
  <p class="sm b" style="margin:10px 0 6px">Ligações (o carbono 1 é o da COOH)</p>

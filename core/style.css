@@ -741,3 +741,23 @@ html.a11y-contraste .top,html.a11y-contraste .amenu,html.a11y-contraste .cmenu{b
 .l3t{font-size:12px;fill:var(--mut)}.l3t.b{font-weight:700;fill:var(--ink);font-size:13px}.l3t.on{fill:var(--p1);font-weight:700}.l3t.w{font-weight:700;fill:var(--ink);font-size:15px}
 .l3sua{margin:6px 0 0;font-size:16px}
 .l3lig{display:flex;flex-wrap:wrap;gap:6px}.l3lig .chipb{min-width:58px;min-height:40px;justify-content:center;font-variant-numeric:tabular-nums}
+.l3ler{margin:10px 0 0;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line)}.l3ler summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
+.l3ler ol{margin:6px 0 0;padding-left:20px}.l3ler li{margin:4px 0}
+/* Sítios da enzima (Módulo 2) */
+.l2pecas{display:flex;flex-wrap:wrap;gap:6px}
+.l2peca{display:inline-flex;gap:8px;align-items:center;text-align:left;padding:6px 12px;min-height:42px;border-radius:99px;font-weight:600;font-size:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;line-height:1.35}
+.l2peca.on{border-color:var(--p1);box-shadow:0 0 0 2px var(--p1)}.l2peca .xs{color:var(--mut)}
+.l2ic{flex:none;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:5px}
+.l2ic.l2p-sub,.l2ic.l2p-comp{clip-path:polygon(0 0,100% 0,50% 100%);border:0}
+.l2p-sub{fill:#2f9e6b;background:#2f9e6b}.l2p-comp{fill:#d9434b;background:#d9434b}.l2p-incomp{fill:#e8a317;background:#e8a317}
+.l2p-neg{fill:#b4377a;background:#b4377a}.l2p-pos{fill:#2b7fd9;background:#2b7fd9}.l2p-ncomp{fill:#7a5a3a;background:#7a5a3a}
+svg .l2p-sub,svg .l2p-comp,svg .l2p-incomp,svg .l2p-neg,svg .l2p-pos,svg .l2p-ncomp{stroke:var(--ink);stroke-width:2}
+.l2enzbox{margin:12px auto 0;max-width:420px}.l2enz{width:100%;height:auto;display:block}
+.l2e1{stop-color:color-mix(in srgb,var(--p1) 55%,var(--bg))}.l2e2{stop-color:color-mix(in srgb,var(--p1) 85%,var(--bg))}
+.l2enzc{stroke:var(--ink);stroke-width:2}.l2bolso{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:6 5}
+.l2alvo{cursor:pointer;outline:none}.l2alvo.pode rect{fill:color-mix(in srgb,var(--p1) 18%,transparent);stroke:var(--p1);stroke-width:2;stroke-dasharray:5 4}
+.l2alvo:focus-visible rect{stroke:var(--p1);stroke-width:3}
+.l2rot{font-size:13px;font-weight:700;fill:var(--ink)}.l2rot.bom{fill:var(--ok)}.l2rot.ruim{fill:var(--warn)}
+.l2x{font-size:18px;font-weight:800;fill:#fff;pointer-events:none}
+.l2esc{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--accs);color:var(--ink)}
+.l2estado{text-align:center;font-weight:700;margin:4px 0 0}.l2estado.bom{color:var(--ok)}.l2estado.ruim{color:var(--warn)}
