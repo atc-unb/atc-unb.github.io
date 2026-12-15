@@ -476,7 +476,15 @@ h2.csub{font-size:18px;margin:16px 0 8px}
 
 /* Laboratório do Módulo 1 */
 .l1escala{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin:-4px 2px 8px}
-.l1barra{display:flex;height:34px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font:700 13px/34px Lexend,system-ui,sans-serif;color:#fff}
+.l1barra{display:flex;height:22px;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.l1leg{display:flex;justify-content:space-between;gap:12px;margin:14px 0 8px;line-height:1.35}.l1leg>span{flex:1}
+.l1sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.l1pc{font:800 22px/1.3 Lexend,system-ui,sans-serif}
+.l1quem{margin:10px 0 4px}.l1tp{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;border:1.5px solid var(--line);color:var(--mut)}.l1tp.on{border-color:var(--ok);color:var(--ok);background:var(--oks)}
+.l1trilho{position:relative;height:22px;margin:6px 2px -10px}.l1faixa{position:absolute;bottom:0;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ok) 35%,transparent)}
+.l1faixaleg{position:static;display:inline-block;width:22px;vertical-align:middle}
+.l1pka{position:absolute;bottom:10px;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}.l1pka::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:10px;background:var(--ink)}
+.l1pka.fora{right:0;left:auto;transform:none}.l1pka.fora::after{display:none}
+.l1dica{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg2);color:var(--ink)}
 .l1ha{background:#d97706;text-align:center;transition:width .15s}.l1a{background:#1d4ed8;text-align:center;transition:width .15s}
 .l1mol{max-height:none;touch-action:manipulation}.l1at{cursor:pointer}.l1at:focus{outline:none}.l1at:focus-visible circle:last-of-type{stroke:#7c3aed;stroke-width:3}
 
