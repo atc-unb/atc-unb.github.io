@@ -700,3 +700,15 @@ html.a11y-contraste .top,html.a11y-contraste .amenu,html.a11y-contraste .cmenu{b
 .l1des{margin:14px 0 4px;padding:14px;border-radius:14px;background:var(--accs);color:var(--ink)}
 .l1atalhos .btn{min-height:38px;padding:4px 14px;font-size:14px}
 .relb{margin:4px 0 10px;line-height:1.55}
+/* figuras junto das questões */
+:root{--molO:light-dark(#c2262e,#ff7a7a);--molN:light-dark(#1d4ed8,#7aa7ff);--molF:light-dark(#0f766e,#3dd6c6);--molS:light-dark(#8a6d00,#e3c23a);--molP:light-dark(#b45309,#ff9d4d)}
+.qvis{display:grid;gap:10px;margin:4px 0 12px}
+.qvis.duas{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.qvis figure{margin:0;padding:10px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);min-width:0}
+.qvis .figbox{margin:0;width:100%;display:flex;justify-content:center;overflow:hidden}
+.qvis .figbox svg{max-height:260px;width:auto;max-width:100%}
+.qvis figcaption{font-size:13px;color:var(--mut);text-align:center;line-height:1.35}
+.qtab{border-collapse:collapse;width:100%;font-size:15px}.qtab th,.qtab td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}.qtab tbody th{text-align:left;font-weight:600}.qtab thead span{font-weight:400;font-size:12px;color:var(--mut)}
+.qglic{margin:0;padding-left:24px;display:grid;gap:6px;font-size:15px;text-align:left;width:100%}.qglic li span{display:block;font-size:13px;color:var(--mut)}
+.qvis.duas .figbox svg{max-height:180px}
+.qvis .zdica{white-space:nowrap;opacity:.8}

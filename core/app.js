@@ -40,7 +40,7 @@ function limpo(v){const b={q:{},lic:{},fc:{},xp:0,days:0,last:'',combo:0,best:0,
   if(typeof o.meta!=='number'||!(o.meta>=5&&o.meta<=200))o.meta=20;return o;}
 try{const raw=localStorage.getItem(KEY);if(raw)ST=limpo(JSON.parse(raw));}catch(e){}
 const save=()=>{ST.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}if(window.NUVEM)NUVEM.salvar(ST);};
-window.ATC={get ST(){return ST},set ST(v){ST=limpo(v);try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}},KEY,redraw:()=>go()};
+window.ATC={get ST(){return ST},set ST(v){ST=limpo(v);try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}},KEY,redraw:()=>go(),abrirQuestoes:ids=>startSession(ids.map(i=>BYID[i]).filter(Boolean),{title:'Questões'})};
 
 /* ================= Itens ================= */
 const ITEMS=[];
@@ -302,9 +302,20 @@ function lessonDone(){
   LS=null;}
 
 /* ================= Renderização de questões ================= */
+/* Figura junto da questão quando ela fala de uma molécula, tabela ou gráfico (regras em modulo-N/visuais.js) */
+function qvis(it){const R=window.QVIS;if(!R||it.les||it.k==='mol')return '';
+  const txt=[it.s,it.q,(it.o||[]).join(' ')].filter(Boolean).join(' ');const ks=[];
+  R.forEach(r=>{if(r.rx.test(txt)&&(!r.e||r.e.test(txt))&&(!r.n||!r.n.test(txt)))r.v.forEach(k=>{if(!ks.includes(k))ks.push(k);});});
+  const vs=ks.slice(0,3).map(k=>{const [t,id]=k.split(':');
+    if(t==='mol'&&window.QMOL&&QMOL[id])return {n:QMOL[id].n,h:QMOL[id].svg,f:1};
+    if(t==='svg'&&window.QSVG&&QSVG[id])return {n:QSVG[id].n,h:QSVG[id].svg,f:1};
+    if(t==='fig'&&FIG[id])return {n:'',h:FIG[id](),f:1};
+    if(t==='tab'&&window.QTAB&&QTAB[id])return {n:QTAB[id].n,h:QTAB[id].html,f:0};return null;}).filter(Boolean);
+  if(!vs.length)return '';
+  return `<div class="qvis${vs.length>1?' duas':''}">${vs.map(v=>`<figure>${v.f?`<div class="figbox" tabindex="0" title="Toque para ampliar" role="img" aria-label="${esc(v.n||'Figura')}">${v.h}</div>`:v.h}${v.n||v.f?`<figcaption>${esc(v.n)}${v.f?`${v.n?' · ':''}<span class="zdica">toque para ampliar</span>`:''}</figcaption>`:''}</figure>`).join('')}</div>`;}
 function renderQ(it,el,cb,opt={}){
   el._log=[];if(el._lg)el.removeEventListener('click',el._lg,true);
-  const head=opt.inline?'':`<div class="row" style="margin-bottom:6px">${tchip(it.t)}${srcchip(it.src)}</div>`;
+  const head=(opt.inline?'':`<div class="row" style="margin-bottom:6px">${tchip(it.t)}${srcchip(it.src)}</div>`)+qvis(it);
   if(it.k==='vf'){
     el.innerHTML=`${head}<p class="qs">${esc(it.s)}</p><div class="vfb"><button class="btn" data-v="1"><kbd>V</kbd>Verdadeiro</button><button class="btn" data-v="0"><kbd>F</kbd>Falso</button></div><div class="fbx"></div>`;
     el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(el.dataset.done)return;el.dataset.done=1;const ch=b.dataset.v==='1',ok=ch===it.a;
