@@ -40,7 +40,7 @@ function limpo(v){const b={q:{},lic:{},fc:{},xp:0,days:0,last:'',combo:0,best:0,
   if(typeof o.meta!=='number'||!(o.meta>=5&&o.meta<=200))o.meta=20;return o;}
 try{const raw=localStorage.getItem(KEY);if(raw)ST=limpo(JSON.parse(raw));}catch(e){}
 const save=()=>{ST.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}if(window.NUVEM)NUVEM.salvar(ST);};
-window.ATC={get ST(){return ST},set ST(v){ST=limpo(v);try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}},KEY,redraw:()=>go(),abrirQuestoes:ids=>startSession(ids.map(i=>BYID[i]).filter(Boolean),{title:'Questões'})};
+window.ATC={get ST(){return ST},set ST(v){ST=limpo(v);try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}},KEY,redraw:()=>go(),get items(){return ITEMS},abrirQuestoes:ids=>startSession(ids.map(i=>BYID[i]).filter(Boolean),{title:'Questões'})};
 
 /* ================= Itens ================= */
 const ITEMS=[];
@@ -684,7 +684,7 @@ const ACT={
  fcflip(){if(FC&&!FC.flip){FC.flip=true;fcDraw();}},fcg(b){fcGrade(+b.dataset.g);},
  cz(b){const z=b.closest('.cz');if(z.classList.contains('ok')||z.classList.contains('no'))return;z.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));},
  lctab(b){LC.i=+b.dataset.i;vLacunas();},lcreset(){vLacunas();},
- lcok(){const zs=[...document.querySelectorAll('.cz')];let ok=0,emp=0;zs.forEach(z=>{const s=z.querySelector('.sel');if(!s){emp++;z.classList.add('no');z.querySelectorAll('button').forEach(x=>{if(x.dataset.v===z.dataset.a)x.classList.add('sel')});return;}
+ lcok(){const zs=[...document.querySelectorAll('.cz')];if(!document.querySelector('.cz .sel')){toast('Escolha uma opção em cada par antes de conferir.');return;}let ok=0,emp=0;zs.forEach(z=>{const s=z.querySelector('.sel');if(!s){emp++;z.classList.add('no');z.querySelectorAll('button').forEach(x=>{if(x.dataset.v===z.dataset.a)x.classList.add('sel')});return;}
    const r=s.dataset.v===z.dataset.a;if(r)ok++;else z.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x.dataset.v===z.dataset.a));z.classList.add(r?'ok':'no');});
    ST.xp+=ok;touchDay();save();hud();
    document.querySelector('.qcard .fbx').innerHTML=`<div class="fb ${ok===zs.length?'ok':'no'}"><b class="v">${ok}/${zs.length}</b> ${emp?`(${emp} em branco) `:''}Os pares em vermelho agora mostram a opção certa.</div>`;}

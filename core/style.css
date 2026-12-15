@@ -229,9 +229,9 @@ select{min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding
 .lab label{display:flex;gap:8px;align-items:center;font-size:15px}
 .lab label b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px}
 .cloze{font-size:17px;line-height:2.3}
-.cz{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;vertical-align:middle;margin:0 2px}
-.cz button{border:0;background:var(--bg);padding:2px 9px;cursor:pointer;font-size:15px;min-height:36px}
-.cz button+button{border-left:1.5px solid var(--line)}
+.cz{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;vertical-align:middle;margin:0 2px;flex-wrap:wrap;max-width:100%;gap:1.5px;background:var(--line)}
+.cz button{border:0;background:var(--bg);padding:2px 9px;cursor:pointer;font-size:15px;min-height:36px;overflow-wrap:anywhere;flex:1 1 auto}
+/* divisória entre as opções vem do gap da .cz */
 .cz button.sel{background:var(--p1);color:var(--onp)}
 .cz.ok{border-color:var(--ok)}.cz.ok button.sel{background:var(--ok)}.cz.no{border-color:var(--bad)}.cz.no button.sel{background:var(--bad)}
 .flash{min-height:230px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer}

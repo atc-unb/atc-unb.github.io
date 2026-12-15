@@ -65,7 +65,7 @@ window.VF = [
 ["t12","Canais podem fazer transporte ativo de um soluto neutro.",false,"Canais só fazem transporte passivo.","P3 2022.1"],
 /* ---------- P3 2022.2 · Cevada: palmítico 16:0, esteárico 18:0, linoleico 18:2(Δ9,12), linolênico 18:3(Δ9,12,15) ---------- */
 ["t6","A cerveja apresenta predominantemente ácidos graxos monoinsaturados.",false,"Os quatro citados são saturados (16:0, 18:0) ou poli-insaturados (18:2, 18:3).","P3 2022.2"],
-["t6","O enunciado mostra que a cerveja e a cevada possuem ácidos graxos ômega-9.",false,"O linoleico é ω-6 e o linolênico é ω-3; nenhum dos citados é ω-9.","P3 2022.2"],
+["t6","Pelos ácidos graxos do quadro, a cerveja e a cevada possuem ácidos graxos ômega-9.",false,"O linoleico é ω-6 e o linolênico é ω-3; nenhum dos citados é ω-9.","P3 2022.2"],
 ["t6","A cerveja possui ácidos graxos essenciais ao ser humano.",true,"Linoleico (ω-6) e linolênico (ω-3) são essenciais.","P3 2022.2"],
 ["t6","Os ácidos palmítico e esteárico são saturados, ou seja, não possuem duplas ligações entre átomos de carbono.",true,"16:0 e 18:0: zero duplas.","P3 2022.2"],
 ["t6","O ácido esteárico possui o mesmo número de átomos de carbono que o ácido palmítico.",false,"Esteárico tem 18; palmítico, 16.","P3 2022.2"],
@@ -129,7 +129,7 @@ window.VF = [
 ["t12","A proteína sNHE (trocador sódio-próton) faz um antiporte envolvendo Na⁺ e H⁺.",true,"Na⁺ entra e H⁺ sai: sentidos opostos.","P3 2024.1"],
 ["t12","A PMCA4 faz transporte ativo, usando ATP para transportar Ca²⁺ contra seu gradiente eletroquímico.",true,"É uma bomba de cálcio: joga Ca²⁺ para fora gastando ATP.","P3 2024.1"],
 ["t12","O canal Hv1 permite o fluxo de H⁺ a favor de seu gradiente de concentração.",true,"Canal só faz transporte passivo.","P3 2024.1"],
-["t11","Na figura do espermatozoide, todas as proteínas são integrais e transmembranares, incluindo as anidrases carbônicas solúveis e a adenilato ciclase solúvel.",false,"Enzimas solúveis no citosol ou fora da célula não são transmembranares.","P3 2024.1"],
+["t11","No espermatozoide, todas as proteínas ligadas à membrana são integrais e transmembranares, incluindo as anidrases carbônicas solúveis e a adenilato ciclase solúvel.",false,"Enzimas solúveis no citosol ou fora da célula não são transmembranares.","P3 2024.1"],
 ["t12","O antiporte realizado pelas proteínas sNHE e NHA1/2, que trocam Na⁺ que entra por H⁺ que sai, aumenta o pH intracelular.",true,"Sai H⁺: o citosol fica menos ácido.","P3 2024.1"],
 ["t12","O canal CatSper realiza transporte ativo de Ca²⁺.",false,"Canal só faz transporte passivo.","P3 2024.1"],
 ["t12","O canal SLO3 realiza o transporte ativo de K⁺, ou seja, contra o seu gradiente eletroquímico.",false,"Canal não faz transporte ativo.","P3 2024.1"],

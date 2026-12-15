@@ -13,6 +13,7 @@ window.QSVG={
  frutose:{n:'D-frutose linear, em Fischer (carbonos numerados à esquerda)',svg:fischer('CH₂OH',['C=O',['HO','H'],['H','OH'],['H','OH']],'CH₂OH')}};
 })();
 window.QVIS=[
+ {rx:/cerveja|cevada/i,e:/graxo|ômega|monoinsat|essencia/i,v:['tab:cerveja']},
  {rx:/glicose/i,e:/Fischer|linear|enantiômero da D-glicose|C5 à direita/i,v:['svg:glicose']},
  {rx:/frutose/i,e:/Fischer|linear/i,v:['svg:frutose']},
  {rx:/glicopiranose/i,v:['mol:glicopiranose']},
@@ -30,3 +31,6 @@ window.QVIS=[
  {rx:/16:0, 18:1\(Δ⁹\) e 18:3/i,v:['mol:tag']},
  {rx:/maltose/i,v:['fig:maltose']},
  {rx:/âncora de GPI/i,v:['fig:gpi']}];
+window.QTAB={
+ cerveja:{n:'Ácidos graxos da cevada e da cerveja citados na prova P3 2022.2',html:`<table class="qtab"><thead><tr><th>Ácido graxo</th><th>Notação</th></tr></thead><tbody>
+  <tr><th>Palmítico</th><td>16:0</td></tr><tr><th>Esteárico</th><td>18:0</td></tr><tr><th>Linoleico</th><td>18:2 (Δ⁹,¹²)</td></tr><tr><th>Linolênico</th><td>18:3 (Δ⁹,¹²,¹⁵)</td></tr></tbody></table>`}};

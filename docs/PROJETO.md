@@ -170,19 +170,28 @@ Pedido do Gabriel: questões que falam de uma molécula, tabela ou gráfico prec
 
 Como funciona: modulo-N/visuais.js tem as regras (palavra da questão → figura) e modulo-N/qmol.js tem os desenhos, gerados por dev/visuais/gerar.py (pip install rdkit; rodar de novo se mudar uma molécula). core/app.js monta a figura com qvis(). Questão nova que cite uma molécula: acrescentar a molécula em gerar.py e a regra em visuais.js. ATC.abrirQuestoes(['v21']) abre questões pelo código, útil para testar e tirar prints.
 
-Ficaram sem figura (precisam do print da prova, com o Gabriel): estruturas em fita da MAO e da VAP2B (P2 2022.1 e 2022.2), tabela de ácidos graxos da cerveja e da cevada (P3 2022.2), figura do espermatozoide (P3 2024.1). Simulação: os alunos de celular pediram figuras duplas menores e a dica "toque para ampliar"; o professor pediu a numeração usual dos carbonos e a tabela das hexocinases sem a linha da inibição pela glicose-6-fosfato, que entregaria a resposta.
+Ficaram sem figura (precisam do print da prova, com o Gabriel): estruturas em fita da MAO e da VAP2B (P2 2022.1 e 2022.2), figura do espermatozoide (P3 2024.1, a questão foi reescrita para não depender dela). A tabela da cerveja e da cevada (P3 2022.2) foi refeita como quadro (QTAB cerveja em modulo-3/visuais.js). Simulação: os alunos de celular pediram figuras duplas menores e a dica "toque para ampliar"; o professor pediu a numeração usual dos carbonos e a tabela das hexocinases sem a linha da inibição pela glicose-6-fosfato, que entregaria a resposta.
 
-## "Mais contexto" nas trilhas (15/12/2026)## "Mais contexto" nas trilhas (15/12/2026)
+## "Mais contexto" nas trilhas (15/12/2026)
 
 Um monitor avisou que "Mais contexto" às vezes não abria nada. Causa: dentro da trilha o tutor só aparece quando a pergunta casa com um conceito específico do tutor.js; quando não casava, o botão aparecia mesmo assim e abria vazio (11 das 148 perguntas de trilha). Agora, nesses casos, "Mais contexto" mostra "Para relembrar": o passo de texto anterior que explicou o assunto, com o botão "Voltar ao passo N" (função relembre em core/app.js). Se o aluno erra, esse quadro já aparece aberto. Conferido clicando em todas as 148 perguntas das trilhas dos 4 módulos.
 
-## Régua do pKa do laboratório do Módulo 1 (15/12/2026)## Régua do pKa do laboratório do Módulo 1 (15/12/2026)## Régua do pKa do laboratório do Módulo 1 (15/12/2026)
+## Régua do pKa do laboratório do Módulo 1 (15/12/2026)
 
 O Gabriel achou que arrastar o pH "toda hora dava errado": a régua inteira era redesenhada a cada movimento e o arraste se perdia. Agora o controle é desenhado uma vez e só o resultado muda (setPH em modulo-1/lab.js). Há botões − e + de 0,1, atalhos para sangue 7,4 e estômago 2 e um desafio por ácido ("deixe metade e metade", "90% em A⁻", "90% em HA", "tampona com mais A⁻") que só conta quando o aluno aperta "Confirmar pH X". Para pKa fora de 0 a 14 (etanol) o desafio explica que o pH nunca chega ao pKa. Simulação: o professor pediu para tirar o atalho "pH = pKa" (entregava a resposta) e pôs o desafio antes do controle; os alunos de celular pediram a barra logo abaixo do controle, para ver o efeito enquanto mexem.
 
-## Atualização do site no celular (14/12/2026)## Atualização do site no celular (14/12/2026)## Atualização do site no celular (14/12/2026)
+## Atualização do site no celular (14/12/2026)
 
 O sw.js busca os arquivos do site com cache:'no-cache' (confere com o servidor se mudou), porque o GitHub Pages deixa o navegador guardar cada arquivo por até 10 minutos e o aluno via a versão velha logo depois de publicar. Quando uma versão nova do sw.js assume uma página já aberta, o menu.js mostra o aviso "Tem uma versão nova do site" com o botão Atualizar (não recarrega sozinho, para não interromper uma resposta). Continua valendo: a cada publicação, subir a VERSAO do sw.js. O repositório tem .nojekyll: o GitHub Pages publica os arquivos como estão, sem passar pelo Jekyll (em 14/12/2026 uma publicação falhou porque o Jekyll consulta a API do GitHub, que deu erro 503 naquela hora). Se chegar e-mail de "pages build and deployment" com falha, conferir em Actions se a execução mais recente passou.
+
+## Revisão geral (15/12/2026)
+
+O Gabriel pediu uma revisão de problemas simples que deveriam ter sido vistos antes. Feito e documentado aqui para repetir em toda etapa:
+- Textos que citam algo que não aparece: questões que dependiam da anterior ("Nesse paciente..."), de um experimento não descrito ("No experimento com EDTA...", "segundo o experimento com o soro") ou de uma figura ausente ("O enunciado mostra", "Na figura do espermatozoide") foram reescritas para se explicar sozinhas. Passos de trilha que mandavam "olhar a figura" longe da figura também (M4 t3, M2 t3). O ácido úrico (M1) agora diz o que são as formas A, B e C.
+- Botões: script clicou os 293 botões de todas as telas dos 4 módulos; todos respondem. "Próxima" fica desativado até responder, de propósito.
+- Lacunas: "Conferir" sem nada marcado revelava todas as respostas; agora avisa para escolher antes. No celular de 320 px, pares com palavras longas (M4) vazavam para o lado; agora quebram em duas linhas.
+- Questões: nenhuma com opções repetidas, gabarito fora das opções, explicação vazia ou enunciado repetido dentro do mesmo tipo.
+- Checklist para as próximas etapas: rodar dev/testes/revisao.js e dados.js, procurar "figura/enunciado/experimento/nesse" em questões novas, abrir cada tela em 320 px nos dois temas e clicar todos os botões.
 
 ## Capacidade do Supabase (conta feita em 14/12/2026)
 
