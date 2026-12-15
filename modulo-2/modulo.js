@@ -8,7 +8,7 @@ window.MOD={
   cor:'#a3127f',
   dataProva:null,            /* ex.: '2027-05-10' quando sair o cronograma */
   provas:{'2022.1':'Ayahuasca','2022.2':'Peçonhas de cobras','2023.1':'Melatonina','2023.2':'Doença de Parkinson','2024.1':'Glicólise'},
-  recursos:['trilhas','treino','provas','simulado','cartoes','erro','lacunas','dissertativas','caderno','vespera'],
+  recursos:['trilhas','treino','provas','simulado','lab','cartoes','erro','lacunas','dissertativas','caderno','vespera'],
   padroes:[
     ['o nível da estrutura','α-hélice chamada de estrutura primária, terciária ou quaternária; folha β chamada de terciária'],
     ['aumenta × diminui','a enzima “aumenta” a energia de ativação; o competitivo “diminui” o KM ou a Vmax'],

@@ -8,7 +8,7 @@ window.MOD={
   cor:'#6a2c91',
   dataProva:null,            /* ex.: '2027-06-07' quando sair o cronograma */
   provas:{'2022.1':'Açúcares, lipídeos e transporte','2022.2':'Cevada e cerveja','2023.1':'Sistema ABO','2023.2':'Câncer','2024.1':'Sêmen humano','2025.2':'Pão com manteiga'},
-  recursos:['trilhas','treino','provas','simulado','cartoes','erro','lacunas','dissertativas','caderno','vespera'],
+  recursos:['trilhas','treino','provas','simulado','lab','cartoes','erro','lacunas','dissertativas','caderno','vespera'],
   padroes:[
     ['o carbono anomérico','C1 da frutose chamado de anomérico (é o C2); C5 da glicose chamado de anomérico'],
     ['o porquê do redutor','\"é redutor, pois tem carga negativa\" (redutor = carbono anomérico livre)'],
