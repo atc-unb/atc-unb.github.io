@@ -50,7 +50,7 @@ MC.forEach((m,i)=>ITEMS.push({id:'m'+i,t:m[0],k:'mc',q:m[1],o:m[2],a:m[3],e:m[4]
 OPEN.forEach((o,i)=>ITEMS.push({id:'o'+i,t:o[0],k:'open',q:o[1],r:o[2],keys:o[3],src:o[4]}));
 (window.MOLS||[]).forEach((m,i)=>ITEMS.push({id:'mol'+i,t:'t1',k:'mol',m}));
 TRILHAS.forEach(tr=>tr.cards.forEach((c,ci)=>{if(c.k==='q'){const q=c.q;
-  const it={id:'L'+tr.id+'_'+ci,t:tr.id,les:true,src:q.src||''};
+  const it={id:'L'+tr.id+'_'+ci,t:tr.id,ci,les:true,src:q.src||''};
   if(q.tipo==='vf')Object.assign(it,{k:'vf',s:q.s,a:q.a,e:q.e});else Object.assign(it,{k:'mc',q:q.q,o:q.o,a:q.a,e:q.e});
   ITEMS.push(it);c.item=it;}}));
 const BYID=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
@@ -63,9 +63,16 @@ ITEMS.forEach(it=>it.c=conceptOf(it).id);
 OPEN.forEach((o,i)=>{const it=BYID['o'+i];if(it)it.kx=CHAVES[i]||[];});
 let SAMPLE=null;
 try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('sample').then(s=>{SAMPLE=s||null;}).catch(()=>{});}catch(e){}
+/* "Mais contexto" numa pergunta de trilha sem conceito próprio no tutor: mostra o passo que explicou o assunto */
+function relembre(it,ok){const tr=TR[it.t];if(!tr||it.ci==null)return '';let ci=-1;
+  for(let i=it.ci-1;i>=0;i--){const c=tr.cards[i];if(c.k!=='q'&&c.k!=='fig'&&c.k!=='img'&&c.k!=='tab'&&c.b){ci=i;break;}}
+  if(ci<0)return '';const c=tr.cards[ci];const tit=c.h||(c.w?'Palavra nova: '+c.w:c.k==='pega'?'Pegadinha':c.k==='prof'?'Como o professor cobra':c.k==='dia'?'No dia a dia':'Para relembrar');
+  return `<div class="tutor" data-tut="${it.id}" ${ok?'hidden':''}><div class="tuth">${ICON.tutor}<b>Para relembrar</b><span class="xs mut">${esc(tr.titulo)} · passo ${ci+1}</span></div>
+   <h4>${esc(tit)}</h4><div class="relb">${c.b}</div>
+   <div class="row"><button class="btn sm" data-tutact="rever" data-t="${tr.id}" data-s="${ci}">Voltar ao passo ${ci+1}</button></div></div>`;}
 function tutorHTML(it,ok){const c=CRX.find(x=>x.id===it.c);if(!c)return '';
   /* dentro da trilha, o tutor só aparece quando o conceito tem a ver com a pergunta; senão a explicação do passo basta */
-  if(it.les&&!it.cx)return '';const tr=TR[c.t];
+  if(it.les&&!it.cx)return relembre(it,ok);const tr=TR[c.t];
   const sim=S&&!S.sim&&ITEMS.some(o=>o.c===c.id&&o.id!==it.id&&!o.les&&!S.items.includes(o));
   return `<div class="tutor" data-tut="${it.id}" ${ok?'hidden':''}><div class="tuth">${ICON.tutor}<b>Tutor</b><span class="xs mut">${esc(tr.titulo)}</span></div>
    <h4>${esc(c.titulo)}</h4><p>${esc(c.txt)}</p><p class="arm"><b>Como o professor cobra:</b> ${esc(c.arm)}</p>

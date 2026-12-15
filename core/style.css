@@ -699,3 +699,4 @@ html.a11y-contraste .top,html.a11y-contraste .amenu,html.a11y-contraste .cmenu{b
 .l1atalhos .chip{cursor:pointer}
 .l1des{margin:14px 0 4px;padding:14px;border-radius:14px;background:var(--accs);color:var(--ink)}
 .l1atalhos .btn{min-height:38px;padding:4px 14px;font-size:14px}
+.relb{margin:4px 0 10px;line-height:1.55}
