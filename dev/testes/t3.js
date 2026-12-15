@@ -5,7 +5,7 @@ const CFG=fs.readFileSync(__dirname+'/../../core/config.js','utf8').replace("sup
 const ctx=await b.newContext();await ctx.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({body:MOCK,contentType:'text/javascript'}));
 await ctx.route('https://fonts.googleapis.com/**',r=>r.abort());await ctx.route('**/core/config.js',r=>r.fulfill({body:CFG,contentType:'text/javascript'}));
 const p=await ctx.newPage();p.on('pageerror',e=>console.log('PE',e.message));p.on('console',m=>console.log('C',m.text()));
-await p.goto('http://localhost:8765/painel/');await p.evaluate(()=>{localStorage.setItem('atc-consent-v1','x');localStorage.setItem('MOCKSESSION',JSON.stringify({user:{id:'u-a',email:'admin@teste.com',user_metadata:{full_name:'Admin'}}}))});
+await p.goto('http://localhost:8765/painel/');await p.evaluate(()=>{localStorage.setItem('atc-consent-v1','x');localStorage.setItem('MOCKSESSION',JSON.stringify({user:{id:'u-a',email:'admin@teste.com',user_metadata:{full_name:'Admin',nome_atc:'Admin'}}}))});
 await p.reload();await p.waitForTimeout(3000);console.log(await p.$eval('#main',e=>e.innerText.slice(0,200)));
 console.log(await p.evaluate(async()=>{try{const r=await NUVEM.sb.from('perfis').select('*').range(0,999);return JSON.stringify(r).slice(0,100)}catch(e){return 'ERR '+e.message}}));
 await b.close();})();

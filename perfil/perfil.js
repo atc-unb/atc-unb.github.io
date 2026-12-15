@@ -160,6 +160,7 @@ async function apagarProgresso(u,mods){
 
 /* espera o login terminar de carregar e redesenha se a pessoa entrar ou sair */
 let ultimo=null;
+window.PERFIL_REDRAW=()=>iniciar().catch(()=>{});
 function vigia(){if(!window.NUVEM||!NUVEM.pronto)return;const k=NUVEM.user?NUVEM.user.id:'';if(k!==ultimo){ultimo=k;iniciar().catch(e=>{main.innerHTML=`<p>Não consegui montar o perfil: ${esc(e.message)}</p>`;});}}
 setInterval(vigia,400);vigia();
 })();

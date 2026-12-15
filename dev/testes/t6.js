@@ -9,7 +9,7 @@ await ctx.route('https://fonts.googleapis.com/**',r=>r.abort());await ctx.route(
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto('http://localhost:8765/modulo-4/');
 await p.evaluate(()=>{localStorage.clear();localStorage.setItem('atc-consent-v1','x');const uid='u-admin@teste.com';
- localStorage.setItem('MOCKSESSION',JSON.stringify({user:{id:uid,email:'admin@teste.com',user_metadata:{full_name:'Gabriel Goulart'}}}));
+ localStorage.setItem('MOCKSESSION',JSON.stringify({user:{id:uid,email:'admin@teste.com',user_metadata:{full_name:'Gabriel Goulart',nome_atc:'Gabriel Goulart'}}}));
  const q={};for(let i=0;i<40;i++)q['v'+i]={s:2,c:i%3?2:1,b:i%3?3:1,d:0,w:i%3?0:1};
  const st={q,lic:{t1:{done:true},t2:{done:true},t3:{step:4}},fc:{},xp:620,days:3,last:'',combo:0,best:9,sims:[{d:'2026-12-01',nota:6.5,min:30},{d:'2026-12-05',nota:7.8,min:28}],ts:Date.now(),uid};
  const t=new Date();st.last=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');

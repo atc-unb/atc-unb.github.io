@@ -28,13 +28,14 @@ function desenhar(){const el=slot();if(!el)return;
    <span class="xs mut">Progresso salvo na sua conta</span>
    <a class="btn sm" href="${raiz()}perfil/">Meu perfil e estatísticas</a>
    ${N.admin?`<a class="btn sm" href="${raiz()}painel/">Painel do monitor</a>`:''}
-   <button class="btn sm" id="btnPriv">Privacidade</button><button class="btn sm" id="btnSair">Sair</button></div></div>`;
+   <button class="btn sm" id="btnNome">Trocar meu nome</button><button class="btn sm" id="btnPriv">Privacidade</button><button class="btn sm" id="btnSair">Sair</button></div></div>`;
   const m=el.querySelector('#cmenu');
   el.querySelector('#btnConta').onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;const am=document.getElementById('amenu');if(am&&!am.hidden){am.hidden=true;const b=document.getElementById('brand');b&&b.setAttribute('aria-expanded','false');}};
   if(!N._fecha){N._fecha=1;document.addEventListener('click',e=>{const c=slot(),mm=document.getElementById('cmenu');if(mm&&c&&!c.contains(e.target))mm.hidden=true;});
     document.addEventListener('keydown',e=>{const mm=document.getElementById('cmenu');if(e.key==='Escape'&&mm&&!mm.hidden){mm.hidden=true;const bt=document.getElementById('btnConta');bt&&bt.focus();}});}
   el.querySelector('#btnSair').onclick=()=>N.sair();
-  el.querySelector('#btnPriv').onclick=()=>avisoPrivacidade(false);}
+  el.querySelector('#btnPriv').onclick=()=>avisoPrivacidade(false);
+  el.querySelector('#btnNome').onclick=()=>pedirNome(false);}
 function raiz(){return /\/(modulo-\d|painel|perfil)\//.test(location.pathname)?'../':'./';}
 
 function avisoPrivacidade(paraEntrar){
@@ -43,7 +44,7 @@ function avisoPrivacidade(paraEntrar){
   d.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="privt">
    <h2 id="privt" style="margin-top:0">Antes de entrar</h2>
    <p>O login serve para salvar seu progresso e para a monitoria saber quais assuntos a turma mais erra.</p>
-   <p><b>O que fica guardado:</b> seu nome e e-mail do Google, as questões que você respondeu (acertou ou errou), as trilhas que fez e os avisos de erro que você mandar.</p>
+   <p><b>O que fica guardado:</b> o nome que você confirmar depois de entrar, seu e-mail do Google, as questões que você respondeu (acertou ou errou), as trilhas que fez e os avisos de erro que você mandar.</p>
    <p><b>Quem vê:</b> só o monitor responsável, no painel da monitoria. Nada disso vale nota nem vai para o professor com seu nome.</p>
    <p><b>Quanto tempo:</b> os dados são apagados no fim do semestre ${esc(C.semestre||'')}. Antes disso, você mesmo pode apagar o seu progresso quando quiser, em <b>Meu perfil e estatísticas</b> &gt; <b>Apagar meu progresso</b>, de um módulo ou de todos. Ele some da sua conta e também do painel da monitoria.</p>
    <p><b>Na tela do Google:</b> vai aparecer o endereço <span style="word-break:break-all">lmnkducdizmefwgmkhyz.supabase.co</span>. Esse nome estranho é o servidor que guarda o seu progresso com segurança (Supabase). Pode continuar.</p>
@@ -55,6 +56,35 @@ function avisoPrivacidade(paraEntrar){
   const ok=d.querySelector('#privOk');if(ok)ok.onclick=()=>{lsSet(CONSENT,new Date().toISOString());d.remove();N.entrar();};
   d.addEventListener('keydown',e=>{if(e.key==='Escape'){const n=d.querySelector('#privNo');n&&n.click();}});
   (ok||d.querySelector('#privNo')).focus();}
+
+/* ---------- Nome confirmado pelo aluno ----------
+   O nome do Google às vezes é um apelido ou um nome aleatório. No primeiro login o aluno confirma
+   o nome (já vem preenchido com o do Google); ele fica no user_metadata da conta (nome_atc),
+   neste navegador e na tabela perfis, que é o que o painel do monitor mostra. */
+const NOMEK=id=>'atc-nome-'+id;
+function pedirNome(primeira){if(!N.user)return;
+  let d=document.getElementById('nomebox');if(d)d.remove();
+  d=document.createElement('div');d.id='nomebox';d.className='modal';
+  d.innerHTML=`<form class="mbox" role="dialog" aria-modal="true" aria-labelledby="nomet">
+   <h2 id="nomet" style="margin-top:0">${primeira?'Qual é o seu nome?':'Trocar meu nome'}</h2>
+   <p>${primeira?'É assim que a monitoria vai ver você. Se o nome do Google for um apelido, troque pelo seu nome e sobrenome. Dá para mudar depois no menu da sua conta.':'Esse é o nome que aparece para a monitoria.'}</p>
+   <label class="sm b" for="nomein">Nome e sobrenome</label>
+   <input id="nomein" class="inp" autocomplete="name" maxlength="60" value="${esc(N.nome||'')}" style="width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:17px">
+   <p class="sm" id="nomeerro" style="color:var(--no);min-height:1.2em;margin:6px 0 0"></p>
+   <div class="row" style="margin-top:8px"><button class="btn pri" type="submit">Confirmar nome</button>${primeira?'':'<button class="btn" type="button" id="nomeNo">Cancelar</button>'}</div></form>`;
+  document.body.appendChild(d);
+  const inp=d.querySelector('#nomein');inp.focus();inp.select();
+  const no=d.querySelector('#nomeNo');if(no){no.onclick=()=>d.remove();d.addEventListener('click',e=>{if(e.target===d)d.remove();});d.addEventListener('keydown',e=>{if(e.key==='Escape')d.remove();});}
+  d.querySelector('form').onsubmit=async e=>{e.preventDefault();const nome=inp.value.replace(/\s+/g,' ').trim();
+    if(nome.length<3||!/[A-Za-zÀ-ÿ]/.test(nome)){d.querySelector('#nomeerro').textContent='Escreva seu nome (pelo menos 3 letras).';inp.focus();return;}
+    const bt=d.querySelector('[type=submit]');bt.disabled=true;bt.textContent='Salvando…';
+    await salvarNome(nome);d.remove();desenhar();if(window.ATC&&ATC.redraw)ATC.redraw();if(window.PERFIL_REDRAW)PERFIL_REDRAW();
+    const t=document.createElement('div');t.className='toast';t.textContent='Nome salvo: '+nome;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);};}
+async function salvarNome(nome){N.nome=nome;lsSet(NOMEK(N.user.id),nome);
+  if(!N.sb)return;
+  try{await N.sb.auth.updateUser({data:{nome_atc:nome}});}catch(e){}
+  try{await N.sb.from('perfis').update({nome}).eq('id',N.user.id);}catch(e){}}
+N.trocarNome=()=>pedirNome(false);
 
 /* ---------- Supabase ---------- */
 if(!(C.supabaseUrl&&C.supabaseKey&&window.supabase&&window.supabase.createClient)){
@@ -92,7 +122,7 @@ window.addEventListener('online',()=>{flush();});
 async function aoEntrar(user){
   if(N.user&&N.user.id===user.id)return;
   if(!lsGet(CONSENT)){N.user=null;desenhar();avisoConsentimentoPendente();return;}
-  N.user=user;const md=user.user_metadata||{};N.nome=md.full_name||md.name||'';
+  N.user=user;const md=user.user_metadata||{};const conf=md.nome_atc||lsGet(NOMEK(user.id));N.nome=conf||md.full_name||md.name||'';
   desenhar();
   try{await sb.from('perfis').upsert({id:user.id,email:user.email,nome:N.nome,semestre:C.semestre||null,consentiu_em:lsGet(CONSENT),ultimo_acesso:new Date().toISOString()});}catch(e){}
   try{const {data}=await sb.rpc('eh_admin');N.admin=!!data;}catch(e){N.admin=false;}
@@ -100,6 +130,7 @@ async function aoEntrar(user){
   desenhar();
   if(MOD&&window.ATC)await sincronizar();
   if(window.ATC)ATC.redraw();
+  if(!conf)pedirNome(true);
 }
 function avisoConsentimentoPendente(){avisoPrivacidade(true);
   const no=document.querySelector('#privNo');if(no)no.onclick=async()=>{document.getElementById('privbox').remove();await sb.auth.signOut();desenhar();};

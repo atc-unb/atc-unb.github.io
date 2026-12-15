@@ -29,7 +29,7 @@ await p.click('#brand');await p.waitForTimeout(150);console.log('instalar no men
 await p.waitForTimeout(1500);console.log('sw:',await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();return r?r.active?'ativo':'instalando':'nenhum'}));
 await p.reload();await p.waitForTimeout(1500);
 // admin vê painel
-await p.evaluate(()=>{localStorage.setItem('atc-consent-v1','x');localStorage.setItem('MOCKSESSION',JSON.stringify({user:{id:'u-a',email:'admin@teste.com',user_metadata:{full_name:'Admin'}}}))});
+await p.evaluate(()=>{localStorage.setItem('atc-consent-v1','x');localStorage.setItem('MOCKSESSION',JSON.stringify({user:{id:'u-a',email:'admin@teste.com',user_metadata:{full_name:'Admin',nome_atc:'Admin'}}}))});
 await p.goto('http://localhost:8765/painel/');await p.waitForTimeout(2500);
 console.log('painel:',(await p.$eval('#main',e=>e.innerText)).slice(0,600).replace(/\n/g,' | '));
 await p.screenshot({path:'/tmp/r_painel.png',fullPage:true});
