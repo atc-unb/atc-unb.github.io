@@ -741,8 +741,10 @@ html.a11y-contraste .top,html.a11y-contraste .amenu,html.a11y-contraste .cmenu{b
 .l3t{font-size:12px;fill:var(--mut)}.l3t.b{font-weight:700;fill:var(--ink);font-size:13px}.l3t.on{fill:var(--p1);font-weight:700}.l3t.w{font-weight:700;fill:var(--ink);font-size:15px}
 .l3sua{margin:6px 0 0;font-size:16px}
 .l3lig{display:flex;flex-wrap:wrap;gap:6px}.l3lig .chipb{min-width:58px;min-height:40px;justify-content:center;font-variant-numeric:tabular-nums}
-.l3ler{margin:10px 0 0;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line)}.l3ler summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
-.l3ler ol{margin:6px 0 0;padding-left:20px}.l3ler li{margin:4px 0}
+.l3cad{margin-top:14px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line)}.l3cad.pronta{border-color:var(--ok)}
+.l3cadtit{line-height:1.5}.l3nota{font-size:18px}.l3v{color:var(--ok);font-weight:800}
+.l3ler{margin:8px 0 0;padding-left:20px}.l3ler li{margin:5px 0}.l3ler li.ok{color:var(--ok)}.l3ler li.no{color:var(--warn)}
+.l3lg.fora{stroke:var(--warn)}
 /* Sítios da enzima (Módulo 2) */
 .l2pecas{display:flex;flex-wrap:wrap;gap:6px}
 .l2peca{display:inline-flex;gap:8px;align-items:center;text-align:left;padding:6px 12px;min-height:42px;border-radius:99px;font-weight:600;font-size:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;line-height:1.35}
@@ -761,3 +763,4 @@ svg .l2p-sub,svg .l2p-comp,svg .l2p-incomp,svg .l2p-neg,svg .l2p-pos,svg .l2p-nc
 .l2x{font-size:18px;font-weight:800;fill:#fff;pointer-events:none}
 .l2esc{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--accs);color:var(--ink)}
 .l2estado{text-align:center;font-weight:700;margin:4px 0 0}.l2estado.bom{color:var(--ok)}.l2estado.ruim{color:var(--warn)}
+.l3gli{width:100%;max-width:420px;height:auto;display:block}.l3glib{fill:color-mix(in srgb,var(--p1) 18%,transparent);stroke:var(--ink);stroke-width:1.5}

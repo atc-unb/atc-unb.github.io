@@ -9,58 +9,59 @@ const SUP={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',
 const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
 let S={tab:'graxo',ag:null,q:null,t:null};let API=null,ROOT=null;
 
-/* ---------- Monte o ácido graxo ---------- */
-const AGS=[
- {n:'ácido palmitoleico',c:16,d:[9]},{n:'ácido oleico',c:18,d:[9]},{n:'ácido linoleico',c:18,d:[9,12]},
- {n:'ácido α-linolênico',c:18,d:[9,12,15]},{n:'ácido araquidônico',c:20,d:[5,8,11,14]},{n:'ácido eicosapentaenoico (EPA)',c:20,d:[5,8,11,14,17]}];
-/* Saturados (palmítico 16:0, esteárico 18:0) ficaram fora: não há dupla para marcar e o desafio confundia (Gabriel, 15/12/2026). */
+/* ---------- Monte o ácido graxo ----------
+   Terceira versão (Gabriel, 15/12/2026): a tela segue a ordem "o que montar → como ler → desenho → ligações".
+   O "como ler" tem uma linha por dupla, com ✓ quando o aluno marca a ligação certa. Além do ácido graxo livre,
+   há triacilglicerídeos (3 cadeias) e fosfolipídeos (2 cadeias), como nas provas. Sem desafio de ômega. */
+const AG={palm:['palmítico',16,[]],este:['esteárico',18,[]],palmo:['palmitoleico',16,[9]],ole:['oleico',18,[9]],lin:['linoleico',18,[9,12]],
+ alin:['α-linolênico',18,[9,12,15]],araq:['araquidônico',20,[5,8,11,14]],epa:['eicosapentaenoico (EPA)',20,[5,8,11,14,17]]};
+const MOLS3=[
+ {t:1,n:'ácido oleico',c:['ole']},{t:1,n:'ácido linoleico',c:['lin']},{t:1,n:'ácido α-linolênico',c:['alin']},{t:1,n:'ácido palmitoleico',c:['palmo']},
+ {t:1,n:'ácido araquidônico',c:['araq']},{t:1,n:'ácido eicosapentaenoico (EPA)',c:['epa']},
+ {t:3,n:'triacilglicerídeo da prova P3 2023.2',c:['palm','ole','alin']},{t:3,n:'triacilglicerídeo',c:['ole','lin','palm']},{t:3,n:'triacilglicerídeo',c:['este','ole','lin']},
+ {t:2,n:'fosfatidilcolina',c:['palm','ole']},{t:2,n:'fosfatidiletanolamina',c:['este','araq']},{t:2,n:'fosfatidilserina',c:['este','ole']}];
 const nota=(c,d)=>`${c}:${d.length}${d.length?`(Δ${d.map(sup).join(',')})`:''}`;
 const omega=(c,d)=>d.length?c-Math.max(...d):null;
-function novoAG(){let a;do{a=pick(AGS)}while(S.ag&&a.n===S.ag.alvo.n);
- const modo=a.d.length&&Math.random()<.35?'omega':'nota';
- S.ag={alvo:a,modo,sel:new Set(),feito:false,dica:''};}
-function confAG(){const A=S.ag,a=A.alvo,d=[...A.sel].sort((x,y)=>x-y);
- const certo=A.modo==='nota'?(d.length===a.d.length&&d.every((x,i)=>x===a.d[i])):(d.length===a.d.length&&omega(a.c,d)===omega(a.c,a.d)&&d.every((x,i)=>!i||x-d[i-1]===3));
- if(certo&&!A.feito){A.feito=true;A.dica='';API.premio(true);}
- else if(!certo){
-  if(A.modo==='nota'){const falta=a.d.filter(x=>!A.sel.has(x)),sobra=d.filter(x=>!a.d.includes(x));
-   A.dica=d.length===0?'':sobra.length?`A dupla em ${sobra.map(x=>x+'=' +(x+1)).join(' e ')} não está na notação. O Δ conta a partir da carboxila: o carbono da COOH é o 1.`:falta.length?`Bom caminho. ${falta.length===1?'Falta 1 dupla.':'Faltam '+falta.length+' duplas.'}`:'';}
-  else{const w=d.length?omega(a.c,d):null;
-   A.dica=d.length===0?'':d.length<a.d.length?`Faltam ${a.d.length-d.length===1?'1 dupla':(a.d.length-d.length)+' duplas'}.`:d.length>a.d.length?'Duplas demais.':d.some((x,i)=>i&&x-d[i-1]!==3)?'Nos ácidos graxos naturais, as duplas ficam a cada 3 carbonos (uma dupla, dois carbonos simples, outra dupla).':`Este é ômega-${w}. O ômega conta a partir do outro lado, o do CH₃: ${a.c} − ${Math.max(...d)} = ${w}.`;}}}
-function desenhoAG(){const A=S.ag,c=A.alvo.c,dx=18,W=64+dx*(c-1)+24,H=96,y0=58,y1=34;
- const P=i=>[58+dx*(i-1),i%2?y0:y1];
- let s=`<svg viewBox="0 0 ${W} ${H}" class="l3ag" role="img" aria-label="Cadeia de ${c} carbonos com ${A.sel.size} duplas" font-family="Lexend,system-ui,sans-serif">`;
- s+=`<text x="${P(1)[0]-4}" y="${y0+5}" text-anchor="end" class="l3t b">HOOC</text>`;
- for(let i=1;i<c;i++){const [x1,y1_]=P(i),[x2,y2]=P(i+1);const dup=A.sel.has(i);
-  s+=`<line x1="${x1}" y1="${y1_}" x2="${x2}" y2="${y2}" class="l3lg${dup?' dup':''}"/>`;
-  if(dup){const L=Math.hypot(x2-x1,y2-y1);let px=-(y2-y1)/L*5,py=(x2-x1)/L*5;if(Math.sign(py)!==Math.sign((y0+y1)/2-(y1_+y2)/2)){px=-px;py=-py;}s+=`<line x1="${x1+px+(x2-x1)*.15}" y1="${y1_+py+(y2-y1_)*.15}" x2="${x2+px-(x2-x1)*.15}" y2="${y2+py-(y2-y1_)*.15}" class="l3lg dup"/>`;}}
- for(let i=1;i<=c;i++){const [x,y]=P(i);const mostra=i>1&&(A.sel.has(i)||A.sel.has(i-1)||i%3===0&&i<c-1);
-  if(mostra)s+=`<text x="${x}" y="${i%2?y+20:y-9}" text-anchor="middle" class="l3t${A.sel.has(i)||A.sel.has(i-1)?' on':''}">${i}</text>`;}
- s+=`<text x="${P(c)[0]+4}" y="${(c%2?y0:y1)+(c%2?20:-9)}" text-anchor="start" class="l3t w">ω</text></svg>`;return s;}
-function comoLer(a,modo){const ds=a.d.map(x=>`Δ${sup(x)} → ligação <b>${x}–${x+1}</b>`).join('; ');
- if(modo==='nota')return `<details class="l3ler" open><summary>Como ler ${nota(a.c,a.d)}</summary><ol>
-  <li><b>${a.c}</b>, antes dos dois-pontos: número de carbonos. O desenho já tem ${a.c}; o carbono 1 é o da COOH.</li>
-  <li><b>${a.d.length}</b>, depois dos dois-pontos: quantas duplas você vai marcar.</li>
-  <li><b>Δ${a.d.map(sup).join(',')}</b>: em que carbono cada dupla começa, contando a partir da COOH. A dupla Δ${sup(a.d[0])} liga o carbono ${a.d[0]} ao ${a.d[0]+1}.</li></ol>
-  <p class="sm" style="margin:6px 0 0">Então toque em: ${ds}.</p></details>`;
- const w=omega(a.c,a.d),u=a.c-w,lista=[...a.d].reverse();
- return `<details class="l3ler" open><summary>Como achar um ômega-${w}</summary><ol>
-  <li><b>Ômega-${w}</b>: a última dupla começa no ${w}º carbono contando do <b>outro lado</b>, o do CH₃ (ω).</li>
-  <li>Com ${a.c} carbonos, esse é o carbono ${a.c} − ${w} = <b>${u}</b> contando da COOH: ligação <b>${u}–${u+1}</b>.</li>
-  ${lista.length>1?`<li>Nos ácidos graxos naturais, as outras duplas vêm a cada 3 carbonos, voltando para a COOH: ${lista.slice(1).map(x=>`<b>${x}–${x+1}</b>`).join(', ')}.</li>`:''}</ol></details>`;}
-function graxo(){if(!S.ag)novoAG();const A=S.ag,a=A.alvo,d=[...A.sel].sort((x,y)=>x-y);
- const pedido=A.modo==='nota'?`Monte o <b>${a.n}</b>, <b>${nota(a.c,a.d)}</b>.`:`Monte um ácido graxo <b>ômega-${omega(a.c,a.d)}</b> com <b>${a.c} carbonos</b> e <b>${a.d.length} ${a.d.length===1?'dupla':'duplas'}</b>.`;
- const w=omega(a.c,d);
- return `<div class="l1des"><b>Desafio:</b> ${pedido}<br><span class="sm">Toque nas ligações para virar dupla (toque de novo para desfazer). Quando acertar, a resposta aparece sozinha.</span></div>
- ${A.feito?'':comoLer(a,A.modo)}
- <div class="l3agbox">${desenhoAG()}</div>
- <p class="l3sua">Sua molécula: <b>${nota(a.c,d)}</b>${d.length?` · ômega-${w}`:' · saturada'}</p>
- <p class="sm b" style="margin:10px 0 6px">Ligações (o carbono 1 é o da COOH)</p>
- <div class="l3lig">${Array.from({length:a.c-1},(_,k)=>k+1).map(i=>`<button class="chipb${A.sel.has(i)?' on':''}" data-l3b="${i}" aria-pressed="${A.sel.has(i)}"${A.feito?' disabled':''}>${i}${A.sel.has(i)?'=':'–'}${i+1}</button>`).join('')}</div>
- ${A.feito?`<div class="fb ok" style="margin-top:12px"><b class="v">Acertou!</b> ${a.n[0].toUpperCase()+a.n.slice(1)}: ${nota(a.c,a.d)}${a.d.length?`, ômega-${omega(a.c,a.d)} (${a.c} − ${Math.max(...a.d)}). ${omega(a.c,a.d)===3||omega(a.c,a.d)===6?'Ômega-3 e ômega-6 são essenciais: o corpo humano não faz duplas depois do carbono 9.':''}`:', saturado: nenhuma dupla.'}</div>`:A.dica?`<p class="l1dica">${A.dica}</p>`:''}
- <div class="row" style="margin-top:10px"><button class="btn${A.feito?' pri':''}" data-l3="novoag">${A.feito?'Próximo ácido graxo →':'Trocar de ácido graxo'}</button>${!A.feito&&A.sel.size?'<button class="btn" data-l3="limpag">Desfazer tudo</button>':''}</div>
- <p class="sm mut" style="margin-top:10px">Para lembrar: Δ conta da carboxila (COOH = carbono 1); ômega conta do outro lado, do CH₃.</p>`;}
-
+function novoAG(){let m;do{m=pick(MOLS3)}while(S.ag&&m===S.ag.m);
+ S.ag={m,cad:m.c.map(k=>({k,n:AG[k][0],c:AG[k][1],d:AG[k][2],sel:new Set()})),feito:false,aviso:''};}
+const cadOk=c=>c.sel.size===c.d.length&&c.d.every(x=>c.sel.has(x));
+function desenho(ch,livre){const c=ch.c,dx=17,W=60+dx*(c-1)+24,H=90,y0=56,y1=32;
+ const P=i=>[54+dx*(i-1),i%2?y0:y1];
+ let s=`<svg viewBox="0 0 ${W} ${H}" class="l3ag" role="img" aria-label="Cadeia de ${c} carbonos com ${ch.sel.size} duplas" font-family="Lexend,system-ui,sans-serif">`;
+ s+=`<text x="${P(1)[0]-5}" y="${y0+5}" text-anchor="end" class="l3t b">${livre?'HOOC':'O=C'}</text>`;
+ for(let i=1;i<c;i++){const [x1,ya]=P(i),[x2,yb]=P(i+1);const dup=ch.sel.has(i),certo=ch.d.includes(i);
+  s+=`<line x1="${x1}" y1="${ya}" x2="${x2}" y2="${yb}" class="l3lg${dup?' dup':''}${dup&&!certo?' fora':''}"/>`;
+  if(dup){const L=Math.hypot(x2-x1,yb-ya);let px=-(yb-ya)/L*5,py=(x2-x1)/L*5;if(Math.sign(py)!==Math.sign((y0+y1)/2-(ya+yb)/2)){px=-px;py=-py;}
+   s+=`<line x1="${x1+px+(x2-x1)*.15}" y1="${ya+py+(yb-ya)*.15}" x2="${x2+px-(x2-x1)*.15}" y2="${yb+py-(yb-ya)*.15}" class="l3lg dup${certo?'':' fora'}"/>`;}}
+ for(let i=2;i<=c;i++){const [x,y]=P(i);const mark=ch.d.includes(i)||ch.d.includes(i-1)||ch.sel.has(i)||ch.sel.has(i-1);
+  if(mark||i%3===0)s+=`<text x="${x}" y="${i%2?y+19:y-8}" text-anchor="middle" class="l3t${mark?' on':''}">${i}</text>`;}
+ return s+'</svg>';}
+function blocoCad(ch,ci,mol,feito){const livre=mol.t===1;const extra=[...ch.sel].filter(x=>!ch.d.includes(x)).sort((a,b)=>a-b);
+ const onde=mol.t===1?'':mol.t===3?`<span class="xs mut">presa ao carbono ${ci+1} do glicerol</span>`:`<span class="xs mut">presa ao carbono ${ci+1} do glicerol${ci===1?' (o carbono 3 leva o fosfato e a cabeça polar)':''}</span>`;
+ const linhas=[`<li><b>${ch.c}</b> → ${ch.c} carbonos (o carbono 1 é o ${livre?'da COOH':'do C=O'}).</li>`,
+  `<li><b>:${ch.d.length}</b> → ${ch.d.length?`marque ${ch.d.length} ${ch.d.length===1?'dupla':'duplas'}`:'nenhuma dupla: cadeia saturada, nada para marcar'}.</li>`,
+  ...ch.d.map(x=>`<li class="${ch.sel.has(x)?'ok':''}"><b>Δ${sup(x)}</b> → dupla entre o carbono ${x} e o ${x+1}: toque em <b>${x}–${x+1}</b>${ch.sel.has(x)?' <span class="l3v">✓</span>':''}</li>`),
+  ...extra.map(x=>`<li class="no">A dupla ${x}=${x+1} não está na notação. Toque nela de novo para desfazer.</li>`)];
+ return `<div class="l3cad${cadOk(ch)?' pronta':''}">
+ <div class="l3cadtit">${mol.t>1?`<b>Cadeia ${ci+1}</b> · `:''}<b class="l3nota">${nota(ch.c,ch.d)}</b> · ${ch.n} ${cadOk(ch)?'<span class="l3v">✓</span>':''}<br>${onde}</div>
+ <ol class="l3ler">${linhas.join('')}</ol>
+ <div class="l3agbox">${desenho(ch,livre)}</div>
+ ${ch.d.length?`<div class="l3lig" role="group" aria-label="Ligações da cadeia ${ci+1}">${Array.from({length:ch.c-1},(_,k)=>k+1).map(i=>`<button class="chipb${ch.sel.has(i)?' on':''}" data-l3b="${ci}:${i}" aria-pressed="${ch.sel.has(i)}"${feito?' disabled':''}>${i}${ch.sel.has(i)?'=':'–'}${i+1}</button>`).join('')}</div>`:''}
+ </div>`;}
+function glicerol(A){const m=A.m,rows=[0,1,2].map(i=>i<A.cad.length?nota(A.cad[i].c,A.cad[i].d):'fosfato + cabeça polar');
+ return `<svg viewBox="0 0 330 118" class="l3gli" role="img" aria-label="Glicerol com ${A.cad.length} cadeias" font-family="Lexend,system-ui,sans-serif">
+ <rect x="6" y="6" width="70" height="106" rx="12" class="l3glib"/><text x="41" y="62" text-anchor="middle" class="l3t b">glicerol</text>
+ ${rows.map((r,i)=>{const y=24+i*35,cad=i<A.cad.length,ok=cad&&cadOk(A.cad[i]);return `<line x1="76" y1="${y}" x2="84" y2="${y}" class="l3lg"/><text x="88" y="${y+4}" class="l3t">C${i+1}</text><line x1="108" y1="${y}" x2="124" y2="${y}" class="l3lg"/><text x="130" y="${y+5}" class="l3t ${cad?'b':''}${ok?' on':''}">${cad?`cadeia ${i+1}: ${r}${ok?' ✓':''}`:r}</text>`;}).join('')}</svg>`;}
+function graxo(){if(!S.ag)novoAG();const A=S.ag,m=A.m;
+ const tit=m.t===1?`Monte o <b>${m.n}</b>`:m.t===3?`Monte o <b>${m.n}</b> com as cadeias ${A.cad.map(c=>nota(c.c,c.d)).join(', ')}`:`Monte a <b>${m.n}</b> com as cadeias ${A.cad.map(c=>nota(c.c,c.d)).join(' e ')}`;
+ const intro=m.t===3?'Um triacilglicerídeo é um glicerol com 3 cadeias de ácido graxo, uma em cada carbono. Monte uma de cada vez.':m.t===2?'Um fosfolipídeo como este tem 2 cadeias de ácido graxo no glicerol. O terceiro carbono leva o fosfato e a cabeça polar.':'Leia a notação e toque nas ligações que viram dupla.';
+ const res=A.feito?`<div class="fb ok" style="margin-top:12px"><b class="v">Acertou!</b> ${A.cad.map(c=>`${nota(c.c,c.d)} (${c.n}): ${c.d.length?(c.d.length===1?'monoinsaturado':'poli-insaturado')+`, ômega-${omega(c.c,c.d)}`:'saturado'}`).join('; ')}.</div>`:'';
+ return `<div class="l1des"><b>Desafio:</b> ${tit}.<br><span class="sm">${intro}</span></div>
+ ${m.t>1?`<div class="l3agbox">${glicerol(A)}</div>`:''}
+ ${A.aviso?`<p class="l1dica">${A.aviso}</p>`:''}
+ ${A.cad.map((ch,ci)=>blocoCad(ch,ci,m,A.feito)).join('')}
+ ${res}
+ <div class="row" style="margin-top:10px"><button class="btn${A.feito?' pri':''}" data-l3="novoag">${A.feito?'Próxima molécula →':'Trocar de molécula'}</button></div>`;}
 /* ---------- Como atravessa a membrana ---------- */
 const MODOS=['Difusão simples pela bicamada','Difusão facilitada por canal','Difusão facilitada por carreador (uniporte)','Transporte ativo primário (gasta ATP direto)','Transporte ativo secundário (cotransporte)'];
 const CASOS=[
@@ -104,7 +105,7 @@ function acucar(){if(!S.q)novaQ();const q=S.q;
  <p class="sm mut" style="margin-top:10px">Para lembrar: redutor é o açúcar com um carbono anomérico livre (que não está na ligação).</p>`;}
 
 /* ---------- Montagem da tela ---------- */
-const TABS=[['graxo','Monte o ácido graxo'],['transp','Atravessa como?'],['acucar','Ligações dos açúcares']];
+const TABS=[['graxo','Monte os lipídeos'],['transp','Atravessa como?'],['acucar','Ligações dos açúcares']];
 function corpo(){return S.tab==='graxo'?graxo():S.tab==='transp'?transp():acucar();}
 function pinta(){ROOT.innerHTML=`<h1>Laboratório de açúcares, lipídeos e membranas</h1><p class="mut">Monte, decida e confira o que mais cai na P3. Tudo é gerado na hora: faça quantos quiser.</p>
  <div class="tabs">${TABS.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-l3tab="${t[0]}">${t[1]}</button>`).join('')}</div><div class="qcard" id="l3card">${corpo()}</div>`;}
@@ -113,16 +114,17 @@ function resp(sel,obj,fbSel,i){const ok=i===obj.a;
  ROOT.querySelectorAll(sel).forEach((b,k)=>{b.disabled=true;if(k===obj.a)b.classList.add('right');else if(k===i)b.classList.add('wrong');});
  ROOT.querySelector(fbSel).innerHTML=`<div class="fb ${ok?'ok':'no'}"><b class="v">${ok?'Certo!':'Ainda não.'}</b> ${obj.e}</div>`;API.premio(ok);}
 function clique(e){const tb=e.target.closest('[data-l3tab]');if(tb){S.tab=tb.dataset.l3tab;pinta();return;}
- const bd=e.target.closest('[data-l3b]');if(bd&&S.ag&&!S.ag.feito){const i=+bd.dataset.l3b,A=S.ag;
-  if(A.sel.has(i))A.sel.delete(i);
-  else if(A.sel.has(i-1)||A.sel.has(i+1)){A.dica='Duas duplas seguidas no mesmo carbono não aparecem nos ácidos graxos naturais. Escolha outra ligação.';repinta();return;}
-  else A.sel.add(i);
-  confAG();repinta();const f=ROOT.querySelector(`[data-l3b="${i}"]`);if(f&&!f.disabled)f.focus();return;}
+ const bd=e.target.closest('[data-l3b]');if(bd&&S.ag&&!S.ag.feito){const [ci,i]=bd.dataset.l3b.split(':').map(Number),ch=S.ag.cad[ci];S.ag.aviso='';
+  if(ch.sel.has(i))ch.sel.delete(i);
+  else if(ch.sel.has(i-1)||ch.sel.has(i+1))S.ag.aviso='Duas duplas vizinhas, no mesmo carbono, não aparecem nos ácidos graxos naturais. Escolha outra ligação.';
+  else ch.sel.add(i);
+  if(S.ag.cad.every(cadOk)){S.ag.feito=true;API.premio(true);}
+  repinta();const f=ROOT.querySelector(`[data-l3b="${ci}:${i}"]`);if(f&&!f.disabled)f.focus();return;}
  const t=e.target.closest('[data-l3t]');if(t&&S.t&&!S.t.resp){S.t.resp=true;resp('[data-l3t]',{a:S.t.c[1],e:S.t.c[2]},'.l3tfb',+t.dataset.l3t);return;}
  const o=e.target.closest('[data-l3o]');if(o&&S.q&&!S.q.resp){S.q.resp=true;resp('[data-l3o]',S.q,'.l3fb',+o.dataset.l3o);return;}
  const b=e.target.closest('[data-l3]');if(b){const a=b.dataset.l3;
-  if(a==='novoag')novoAG();if(a==='limpag'){S.ag.sel.clear();S.ag.dica='';}if(a==='novot')novoT();if(a==='novaq')novaQ();repinta();}}
-window.LABMOD={desc:'monte o ácido graxo, transporte na membrana e açúcar redutor',
+  if(a==='novoag')novoAG();if(a==='novot')novoT();if(a==='novaq')novaQ();repinta();}}
+window.LABMOD={desc:'monte ácidos graxos, triacilglicerídeos e fosfolipídeos, transporte na membrana e açúcares',
  render(main,api){API=api;ROOT=main;pinta();
   if(!main.dataset.l3on){main.dataset.l3on='1';main.addEventListener('click',e=>{if(location.hash.startsWith('#lab'))clique(e);});}}};
 })();
