@@ -15,6 +15,6 @@ for(const h of ['trilhas','treino','provas','simulado','lab','montar','cartoes',
 await p.goto('http://localhost:8765/modulo-4/#provas');await p.waitForTimeout(300);await p.click('[data-act=prova]');await p.waitForTimeout(300);
 await p.click('.qcard [data-v]');await p.waitForTimeout(200);
 console.log('key',await p.evaluate(()=>Object.keys(localStorage)),'q',await p.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('atc-m4-v1')).q).length));
-await p.goto('http://localhost:8765/');await p.waitForTimeout(300);console.log('tag',await p.$$eval('.modc .tag',x=>x.map(e=>e.textContent)));
+await p.goto('http://localhost:8765/');await p.waitForTimeout(300);console.log('tag',await p.$$eval('.modc .st',x=>x.map(e=>e.textContent)));
 console.log('painel'); await p.goto('http://localhost:8765/painel/');await p.waitForTimeout(1000);console.log(await p.$eval('#main',e=>e.innerText.slice(0,160)));
 console.log('ERRS',errs);await b.close();})();

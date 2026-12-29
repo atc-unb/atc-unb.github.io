@@ -35,7 +35,8 @@ Pendências:
 5. Opcional: verificação da marca no Google (Branding) para trocar o endereço do Supabase pelo nome do site na tela de login. Hoje há um aviso explicando o endereço na janela "Antes de entrar" e na página de privacidade.
 6. Antes de abrir para a turma: painel, "Apagar os dados do semestre".
 7. "Para hoje", busca e ligação com o laboratório publicados em 28/12/2026; aguardando o feedback do Gabriel.
-8. Redesign "Atlas da célula": ajustes do primeiro feedback e do teste de usabilidade publicados; aguardando nova revisão do Gabriel (telas em /mnt/project-files/redesign/atlas/).
+8. Página inicial "área do aluno": pronta no ramo area-do-aluno, ainda não publicada. Falta trocar as capas pelas imagens originais de 1K do Google Flow (só o Gabriel consegue baixar) e publicar.
+9. Redesign "Atlas da célula": ajustes do primeiro feedback e do teste de usabilidade publicados; aguardando nova revisão do Gabriel (telas em /mnt/project-files/redesign/atlas/).
 
 ## Estilo didático aprovado (trilha 1 do Módulo 2 é o modelo)
 
@@ -228,6 +229,22 @@ Pedido do Gabriel: melhorar a experiência do aluno. As três peças:
 - De passagem: o menu de cima não some mais ao trocar de aba no laboratório, e o "hoje: N de 20 respostas" da página inicial (sobra da meta antiga) virou "N respostas hoje".
 
 Simulação (cinco perfis e o professor, encenados pelo Claude): quem tem pressa no celular não via o botão da revisão sem rolar, então quem já respondeu algo não vê mais o parágrafo e os três itens de apresentação da página inicial (o aluno novo continua vendo); o repetente achou desanimador ver uma pilha grande, daí a rodada curta; quem usa só celular pediu atalhos para cada grupo de resultados; o aluno de outro curso escreve "lipídio" e "triglicerídeo", daí os sinônimos; o professor pediu a busca fora do simulado e as questões sem mostrar a resposta. Teste: dev/testes/t13.js.
+
+## Página inicial "área do aluno" (28/12/2026)
+
+Pedido do Gabriel: cara de Hotmart e plataforma de cursinho. Ele aprovou o rascunho e as capas. De cima para baixo:
+
+- **Próxima trilha** (#aula): a trilha em que o aluno parou, com passo e minutos; se já terminou, a primeira que falta no módulo dele; com todas concluídas, vira "Hora do simulado". Aluno novo vê "Comece por aqui".
+- **Atalhos** (.atal): Questões, Simulado e Véspera do módulo que o aluno usou por último.
+- **Para hoje**: num cartão só, mostrando a primeira rodada; o resto aparece como "Depois, mais N".
+- **Seu progresso**: trilhas concluídas e questões respondidas nos módulos abertos. O anel só aparece depois da primeira trilha concluída.
+- **Busca** e **capas dos módulos** (.capa.modc), com uma linha de assuntos (campo curto em core/config.js) e barra de trilhas.
+
+core/trilhas.js guarda título, passos e minutos das trilhas, para a página inicial não carregar os quatro licoes.js. É gerado: ao mudar uma trilha, rodar node dev/trilhas.js (o dados.js acusa se estiver velho).
+
+Capas: core/capas/capa-N.webp, geradas no Google Flow (Nano Banana 3), na conta do Gabriel, e conferidas: água com ligação de hidrogênio de H para O; cadeia de aminoácidos com as cores das famílias; bicamada com duas caudas por fosfolipídeo e açúcar só do lado de fora; DNA girando para a direita, com pares verde/coral e azul/âmbar. As atuais têm 491 px (captura de tela). Com as originais: python3 dev/capas/gerar.py core/capas agua proteina membrana dna (corta, corrige dois pares de cor do DNA e gera os webp).
+
+Simulação (cinco perfis e o professor, encenados pelo Claude, com a página aberta em cada situação): o calouro e o professor pediram os assuntos de cada módulo na capa; quem tem prova amanhã só tinha a trilha 1 como caminho e via "0% das trilhas", daí os atalhos e o anel escondido; o repetente via "26 questões", daí mostrar só a primeira rodada; quem tem pressa no celular pequeno pediu o "Para hoje" antes do progresso; o aluno de outro curso não achava a busca no fim da página, que subiu para antes dos módulos. Também saíram daí o arranjo em tablet, texto ampliado e alto contraste. Teste: dev/testes/t13.js.
 
 ## Capacidade do Supabase (conta feita em 14/12/2026)
 

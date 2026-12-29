@@ -22,14 +22,18 @@ async function main(){const b=await chromium.launch({executablePath:'/usr/bin/go
   const vaza=async q=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'rolagem lateral '+w+' '+q);
   // Para hoje
   await p.goto(U+'/');await p.waitForSelector('.hj');let t=await p.textContent('.hj');
-  assert(/6 questões e 2 flashcards/.test(t)&&/1 questão/.test(t)&&/2 questões que você errou/.test(t),t);await vaza('inicio');await shot('1-inicio');
-  await p.click('.hj .btn.pri');await p.waitForSelector('#qc');assert(/1 de 5/.test(await p.textContent('.qtop')),'código que não existe mais fica fora');await shot('2-sessao');
+  assert(/6 questões e 2 flashcards, incluindo 2 que você errou · Módulo 2/.test(t)&&/mais 1 de outro módulo/.test(t),t);await vaza('inicio');await shot('1-inicio');
+  await p.click('.hj .btn');await p.waitForSelector('#qc');assert(/1 de 5/.test(await p.textContent('.qtop')),'código que não existe mais fica fora');await shot('2-sessao');
   for(let i=0;i<5;i++){await p.click('#qc [data-v="1"]');await p.click('#snext');}
   await vaza('fim');assert(/Agora 2 flashcards/.test(await p.textContent('main')));await p.click('[data-act=hojefc]');
   for(let i=0;i<2;i++){await p.click('.flash');await p.click('[data-g="2"]');}
   t=await p.textContent('main');assert(/Revisão do Módulo 2 feita/.test(t)&&/Seguir para o Módulo 4: 1 questão/.test(t),t);await shot('3-seguir');
   await p.click('main .btn.pri');await p.waitForURL(/modulo-4/);await p.waitForSelector('#qc');await p.click('#qc [data-v]');await p.click('#snext');
   assert(/Revisão de hoje completa/.test(await p.textContent('main')));await p.click('main .btn.pri');await p.waitForSelector('.hj.ok');assert(/Revisão de hoje feita/.test(await p.textContent('.hj')));await shot('4-feita');
+  // Área do aluno: próxima trilha, atalhos, progresso e capas
+  t=await p.textContent('.aula');assert(/Continue de onde parou|Próxima trilha/.test(t)&&/Cinética: Vmax, KM e kcat/.test(t),t);assert.equal(await p.getAttribute('.aula','href'),'modulo-2/#licao-t9');
+  assert.equal(await p.$$eval('.atal a',x=>x.length),3);assert(/2 de 46/.test(await p.textContent('.prog')));
+  assert.equal(await p.$$eval('.capa img',x=>x.filter(i=>i.complete&&i.naturalWidth>300).length),4,'capas carregam');
   // Busca na página inicial
   await p.click('.buscabtn');await p.waitForSelector('#bq');await shot('5-busca-vazia');await p.fill('#bq','km');await p.waitForSelector('.bit');await p.waitForTimeout(200);await vaza('busca');await shot('6-busca-km');
   await p.fill('#bq','hemogoblina');await p.waitForSelector('[data-bq=hemoglobina]:not(.bex *)');await shot('7-sugestao');await p.click('[data-bq=hemoglobina]');await p.waitForSelector('.bit');
@@ -55,7 +59,7 @@ async function main(){const b=await chromium.launch({executablePath:'/usr/bin/go
   await p.goto(U+'/modulo-2/#simulado');await p.click('[data-act=simgo]');assert(!await p.isVisible('#btnBusca'));await p.keyboard.press('/');assert(!await p.$('.busca'));
   console.log('ok',w,tema);await c.close();}
  // aluno novo não vê o cartão; toda rota do catálogo abre
- {const [c,p]=await novo(390,844,'dark',[]);await p.goto(U+'/');await p.waitForSelector('.modc');assert(!await p.$('.hj'));
+ {const [c,p]=await novo(390,844,'dark',[]);await p.goto(U+'/');await p.waitForSelector('.modc');assert(!await p.$('.hj')&&!await p.$('.atal'));assert(/Comece por aqui/.test(await p.textContent('.aula')));assert.equal(await p.getAttribute('.aula','href'),'modulo-1/#licao-t1');
   const A=await p.evaluate(()=>ATIVIDADES);
   for(const m in A)for(const a of A[m]){await p.goto(`${U}/modulo-${m}/#${a.rota}`);await p.waitForSelector('.tabs .on');await p.waitForFunction(n=>document.querySelector('.tabs .on').textContent===n,a.nome);
    for(const t in a.trilhas)assert(await p.evaluate(x=>TRILHAS.some(y=>y.id===x),t));}

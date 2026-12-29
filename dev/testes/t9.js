@@ -7,7 +7,7 @@ await ctx.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({body:MOCK,contentTyp
 await ctx.route('https://fonts.googleapis.com/**',r=>r.abort());await ctx.route('**/core/config.js',r=>r.fulfill({body:CFG,contentType:'text/javascript'}));
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto('http://localhost:8765/');await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(500);
-console.log('home vazia:',await p.$eval('#continuar',e=>e.innerText.slice(0,80)));
+console.log('home vazia:',await p.$eval('#aula',e=>e.innerText.slice(0,80)));
 // aluno anônimo responde e reporta
 await p.goto('http://localhost:8765/modulo-4/#provas');await p.waitForTimeout(400);await p.click('[data-act=prova]');await p.waitForTimeout(200);
 await p.click('#qc [data-v="1"]');await p.waitForTimeout(150);
@@ -21,7 +21,7 @@ await p.goto('http://localhost:8765/modulo-4/#cartoes');await p.waitForTimeout(3
 console.log('fc rep:',await p.$$eval('[data-rep]',x=>x.map(e=>e.dataset.rep)));
 // continuar
 await p.goto('http://localhost:8765/modulo-4/#licao-t3');await p.waitForTimeout(300);await p.click('[data-act=lnext]');await p.waitForTimeout(150);await p.click('[data-act=lnext]');await p.waitForTimeout(150);
-await p.goto('http://localhost:8765/');await p.waitForTimeout(500);console.log('continuar:',await p.$eval('#continuar',e=>e.innerText.replace(/\n/g,' | ')),'href',await p.$eval('#continuar a',e=>e.getAttribute('href')));
+await p.goto('http://localhost:8765/');await p.waitForTimeout(500);console.log('continuar:',await p.$eval('#aula',e=>e.innerText.replace(/\n/g,' | ')),'href',await p.$eval('#aula a',e=>e.getAttribute('href')));
 await p.screenshot({path:'/tmp/r_index.png'});
 // menu instalar
 await p.click('#brand');await p.waitForTimeout(150);console.log('instalar no menu:',!!await p.$('[data-menu=instalar]'));await p.click('[data-menu=instalar]');await p.waitForTimeout(150);console.log('modal inst:',await p.$eval('#instbox h2',e=>e.innerText));await p.click('#instok');

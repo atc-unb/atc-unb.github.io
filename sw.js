@@ -1,9 +1,10 @@
 /* Deixa o site abrir sem internet. Arquivos do site: tenta a rede primeiro (para pegar a versão nova)
    e usa a cópia guardada se a rede falhar ou demorar. Login e banco (Supabase) nunca passam por aqui. */
-const VERSAO='atc-2026-12-28atlas28';
+const VERSAO='atc-2026-12-28atlas29';
 const BASE=[
   './','index.html','privacidade.html','manifest.webmanifest',
-  'core/style.css','core/app.js','core/menu.js','core/nuvem.js','core/config.js','core/parahoje.js','core/atividades.js','core/busca.js',
+  'core/style.css','core/app.js','core/menu.js','core/nuvem.js','core/config.js','core/parahoje.js','core/atividades.js','core/busca.js','core/trilhas.js',
+  'core/capas/capa-1.webp','core/capas/capa-2.webp','core/capas/capa-3.webp','core/capas/capa-4.webp',
   'perfil/','perfil/perfil.js',
   'modulo-1/','modulo-1/modulo.js','modulo-1/licoes.js','modulo-1/questoes.js','modulo-1/qmol.js','modulo-1/visuais.js','modulo-1/figuras.js','modulo-1/tutor.js','modulo-1/lab.js',
   'modulo-2/','modulo-2/modulo.js','modulo-2/licoes.js','modulo-2/questoes.js','modulo-2/qmol.js','modulo-2/visuais.js','modulo-2/lab.js','modulo-2/figuras.js','modulo-2/tutor.js',
