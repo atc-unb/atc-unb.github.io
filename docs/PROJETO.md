@@ -35,7 +35,7 @@ Pendências:
 5. Opcional: verificação da marca no Google (Branding) para trocar o endereço do Supabase pelo nome do site na tela de login. Hoje há um aviso explicando o endereço na janela "Antes de entrar" e na página de privacidade.
 6. Antes de abrir para a turma: painel, "Apagar os dados do semestre".
 7. "Para hoje", busca e ligação com o laboratório publicados em 28/12/2026; aguardando o feedback do Gabriel.
-8. Página inicial "área do aluno": pronta no ramo area-do-aluno, ainda não publicada. Falta trocar as capas pelas imagens originais de 1K do Google Flow (só o Gabriel consegue baixar) e publicar.
+8. Página inicial "área do aluno" publicada em 28/12/2026. Opcional: trocar as capas pelas originais de 1K do Google Flow (só o Gabriel consegue baixar), com dev/capas/gerar.py, e subir a VERSAO do sw.js.
 9. Redesign "Atlas da célula": ajustes do primeiro feedback e do teste de usabilidade publicados; aguardando nova revisão do Gabriel (telas em /mnt/project-files/redesign/atlas/).
 
 ## Estilo didático aprovado (trilha 1 do Módulo 2 é o modelo)
