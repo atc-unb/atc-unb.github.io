@@ -12,25 +12,26 @@ Site de estudo da monitoria de "Do Átomo à Célula" (UnB Ceilândia, prof. Lu�
 
 - Endereço: https://atc-unb.github.io
 - Repositório: github.com/atc-unb/atc-unb.github.io (GitHub Pages, ramo main)
+- Nome da plataforma: fica como está (decisão do Gabriel, 28/12/2026)
 - Monitor e único administrador: Gabriel
 - Login com Google pelo Supabase (projeto lmnkducdizmefwgmkhyz). Tabelas: admins, perfis, progresso, respostas, reportes. As regras de acesso (RLS) estão em supabase/schema.sql e supabase/reportes.sql, já aplicadas.
 - Chaves: o config.js só pode ter a chave publicável do Supabase. Nunca colocar chave secret, service_role ou o segredo do OAuth do Google em arquivo do site nem no chat. Quem digita senha e segredo é o Gabriel.
 
-## Situação em 14/12/2026 (atualizada)
+## Situação em 28/12/2026
 
 | Módulo | Prova | Situação |
 |---|---|---|
 | 1 Química da vida | P1 | publicado em 09/12/2026: 11 trilhas, 132 V/F das provas 2022.1 a 2025.1 e da atividade de treino, tutor, véspera, 21 figuras dos slides 01 a 04 e laboratório (modulo-1/lab.js) |
 | 2 Proteínas e enzimas | P2 | publicado; trilhas 1 e 2 no ar no estilo novo; trilhas 1 a 11 no estilo novo, publicadas em 09/12/2026 |
-| 3 Carboidratos, lipídeos e membranas | P3 | publicado em 14/12/2026: 12 trilhas no estilo novo (carboidratos t1 a t5, lipídeos t6 a t9, membranas e transporte t10 a t12), 180 V/F das provas 2022.1, 2022.2, 2023.2, 2024.1 e 2025.2 e dos slides, 20 de completar, 27 de múltipla escolha, 17 abertas, 36 cartões, tutor, véspera, 14 figuras dos slides do professor e 40 ilustrações próprias (20 em modulo-3/figuras.js e 20 em modulo-3/figuras2.js, acrescentadas a pedido do Gabriel para que toda trilha tenha desenho próprio). Aguardando o feedback geral do Gabriel |
+| 3 Carboidratos, lipídeos e membranas | P3 | publicado em 14/12/2026: 12 trilhas no estilo novo (carboidratos t1 a t5, lipídeos t6 a t9, membranas e transporte t10 a t12), 180 V/F das provas 2022.1, 2022.2, 2023.2, 2024.1 e 2025.2 e dos slides, 20 de completar, 27 de múltipla escolha, 17 abertas, 36 cartões, tutor, véspera, 14 figuras dos slides do professor e 40 ilustrações próprias (20 em modulo-3/figuras.js e 20 em modulo-3/figuras2.js, acrescentadas a pedido do Gabriel para que toda trilha tenha desenho próprio). Aprovado pelo Gabriel em 28/12/2026 |
 | 4 Ácidos nucleicos e célula | P4 | publicado; as 12 trilhas no estilo novo, publicadas em 09/12/2026; 12 figuras do slide de ácidos nucleicos. As figuras do Alberts ficaram fora do site público (direitos da editora). No lugar delas entraram 11 ilustrações próprias em modulo-4/figuras2.js (célula com organelas numeradas, RE rugoso e liso, proteassomo, vesícula, exocitose e endocitose, lisossomo, cadeia transportadora, microtúbulo e motores, actina T e D, filamento intermediário, desmossomo) |
 
 Pendências:
 
-1. Módulo 3: ajustar as trilhas conforme o feedback geral do Gabriel (prints em /mnt/project-files/modulo-3-prints/).
-2. Módulo 1: os slides recebidos vão até interações intermoleculares (aulas 01 a 04). Ácidos e bases, pH, pKa, tampões e oxirredução (trilhas 7 a 10) foram montados só com ilustrações próprias e com as provas; se chegarem os slides dessas aulas, recortar as figuras do professor e conferir as definições.
+1. (Resolvida em 28/12/2026) Módulo 3 aprovado pelo Gabriel.
+2. (Resolvida em 28/12/2026) Slides de ácidos e bases do Módulo 1: o Gabriel considera o assunto tranquilo; não é mais pendência.
 3. Módulo 1: as provas não têm gabarito. As respostas foram resolvidas a partir dos slides; um item ambíguo da P1 2022.1 ("A trigonelina é um íon", zwitterion) ficou fora do banco.
-4. Quando o professor mandar o plano de ensino de 2027.1: preencher dataProva em cada modulo-N/modulo.js e liberar os módulos aos poucos (decisão do Gabriel em 14/12/2026). No começo do semestre só o Módulo 1 fica liberado e os outros três bloqueados; ao terminar cada módulo, libera-se o próximo, e os anteriores continuam abertos. Hoje o campo pronto de cada módulo em core/config.js controla "Disponível" ou "Em breve"; falta decidir se a liberação será manual (o monitor muda o config) ou automática pelas datas do plano.
+4. Quando o professor mandar o plano de ensino de 2027.1: preencher dataProva em cada modulo-N/modulo.js. A liberação dos módulos é manual, feita pelo Gabriel (decisão de 28/12/2026), pelo campo pronto de cada módulo em core/config.js ("Disponível" ou "Em breve"). Por enquanto os quatro módulos ficam disponíveis. A ideia para o semestre continua: começar com o Módulo 1, liberar o próximo ao terminar cada um e manter os anteriores abertos.
 5. Opcional: verificação da marca no Google (Branding) para trocar o endereço do Supabase pelo nome do site na tela de login. Hoje há um aviso explicando o endereço na janela "Antes de entrar" e na página de privacidade.
 6. Antes de abrir para a turma: painel, "Apagar os dados do semestre".
 7. Redesign "Atlas da célula": ajustes do primeiro feedback e do teste de usabilidade publicados; aguardando nova revisão do Gabriel (telas em /mnt/project-files/redesign/atlas/).
@@ -198,6 +199,8 @@ Pedido do Gabriel: o 1 tinha a régua do pKa e o 4 as montagens, mas o 2 e o 3 n
 - Segunda rodada (Gabriel, 15/12/2026): no Módulo 3, cada desafio do ácido graxo traz um quadro "Como ler" que decodifica a notação (carbonos, número de duplas, Δ → qual ligação tocar) ou explica como achar um ômega-N; os saturados saíram do "monte" (não havia o que marcar). No Módulo 2 entrou a aba "Sítios da enzima" (primeira aba): quebra-cabeça de tocar numa peça e depois num sítio (sítio ativo e sítio alostérico); peças: substrato, inibidor competitivo, incompetitivo (só encaixa com o substrato já no sítio), não competitivo, modulador alostérico negativo e positivo; o sítio ativo muda de forma (deformado ou mais aberto) conforme o que está no alostérico; botão "Deixar a enzima trabalhar" mostra o resultado; cinco desafios que conferem sozinhos.
 - Terceira rodada do Módulo 3 (Gabriel, 15/12/2026, achou o quadro "Como ler" confuso): aba renomeada "Monte os lipídeos". Cada cadeia é um cartão em ordem fixa: notação grande, "como ler" com uma linha por parte (carbonos; :N duplas; cada Δ → "toque em 9–10", com ✓ quando marcada; dupla errada aparece em laranja com "toque de novo para desfazer"), desenho e as ligações. Entraram triacilglicerídeos (3 cadeias, incluindo o da P3 2023.2: 16:0, 18:1(Δ⁹), 18:3(Δ⁹,¹²,¹⁵)) e fosfolipídeos (fosfatidilcolina, fosfatidiletanolamina, fosfatidilserina, 2 cadeias), com um esquema do glicerol mostrando C1, C2, C3 e o que vai em cada um. Desafio de ômega saiu; o ômega aparece no resultado.
 - Lições aplicadas: desafio confere sozinho, sem botão de confirmar; fora do alvo só dica de direção; nos desafios de achar o KM, a linha e o número do KM ficam escondidos até acertar (antes entregavam a resposta); o controle fica logo abaixo do gráfico; "Conferir" da carga com grupos em branco só avisa quantos faltam; testado em 320 e 390 px, claro e escuro, sem vazar e sem erro.
+
+- Sítios da enzima, versão atual (28/12/2026; Gabriel pediu perguntas e respostas mais didáticas e mais tranquilas de resolver). O quebra-cabeça com 6 peças de uma vez virou 6 etapas guiadas, uma ideia por vez: substrato, inibidor competitivo, modulador positivo, modulador negativo, não competitivo e incompetitivo. Cada etapa tem uma explicação curta, um passo por vez ("Passo 1 de 3"), só as peças daquela etapa e uma pergunta de duas opções no fim; a resposta errada explica o motivo e deixa tentar de novo. A etapa 7, "Sem ajuda", sorteia desafios com 3 peças e tem "Ver uma dica". Os números no alto deixam pular ou voltar. As peças ficam embaixo da enzima, para caber na tela do celular. O inibidor incompetitivo é desenhado ao lado do substrato, preso no complexo ES, porque no slide do professor ele não ocupa o sítio ativo. Textos em ETAPAS e PZDES no modulo-2/lab.js; teste em dev/testes/t12.js.
 
 ## Próxima trilha e degraus do dia (15/12/2026)
 
