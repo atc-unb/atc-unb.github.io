@@ -263,6 +263,10 @@ function clique(e){const tb=e.target.closest('[data-l2tab]');if(tb){S.tab=tb.dat
   if(a==='novopep'){novoPep();ROOT.querySelector('#l2card').innerHTML=pep();}
   if(a==='confpep')confPep();}}
 window.LABMOD={desc:'encaixe nos sítios da enzima, curva com inibidores, carga do peptídeo e contas',
+ /* aba pedida pela busca ou pelo fim da trilha; t = trilha de origem, para começar pelo assunto dela */
+ abrir(aba,t){if(!TABS.some(x=>x[0]===aba))return;S.tab=aba;
+  if(aba==='sitios'&&t==='t11')abreEtapa(2); /* modulador positivo */
+  if(aba==='curva'&&t==='t9'){do{novoDes()}while(S.des.inib!=='nenhum');}}, /* achar o KM, ainda sem inibidor */
  render(main,api){API=api;ROOT=main;pinta();
   if(!main.dataset.l2on){main.dataset.l2on='1';main.addEventListener('click',e=>{if(location.hash.startsWith('#lab'))clique(e);});
    main.addEventListener('keydown',e=>{if(location.hash.startsWith('#lab')&&(e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-l2st]')){e.preventDefault();clique(e);}});}}};

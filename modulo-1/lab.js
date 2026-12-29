@@ -138,6 +138,10 @@ function clique(e){const tb=e.target.closest('[data-l1tab]');if(tb){S.tab=tb.dat
  const at=e.target.closest('[data-l1a]');if(at&&S.mol&&!S.mol.feito){const i=+at.dataset.l1a;S.mol.sel.has(i)?S.mol.sel.delete(i):S.mol.sel.add(i);ROOT.querySelector('#l1molbox').innerHTML=molSVG();
   const nv=ROOT.querySelector(`[data-l1a="${i}"]`);if(nv&&e.type==='keydown')nv.focus();}}
 window.LABMOD={desc:'régua do pKa, quem predomina e toque na molécula',
+ /* aba pedida pela busca ou pelo fim da trilha; t = trilha de origem, para começar pelo assunto dela */
+ abrir(aba,t){if(!TABS.some(x=>x[0]===aba))return;S.tab=aba;
+  if(aba==='mol'&&(t==='t4'||t==='t5')){const q=t==='t5'?['doa']:['neg','pos'];do{novaMol()}while(!q.includes(S.mol.t)||!resposta(S.mol.m,S.mol.t).size);}
+  if(aba==='exerc'&&t==='t9'){do{novaQ()}while(!/tampon/.test(S.q.p));}},
  render(main,api){API=api;ROOT=main;pinta();
   if(!main.dataset.l1on){main.dataset.l1on='1';main.addEventListener('click',e=>{if(location.hash.startsWith('#lab'))clique(e);});
    main.addEventListener('keydown',e=>{if(location.hash.startsWith('#lab')&&(e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-l1a]')){e.preventDefault();clique(e);}});}}};

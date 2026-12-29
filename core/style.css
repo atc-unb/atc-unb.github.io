@@ -772,3 +772,51 @@ svg .l2p-sub,svg .l2p-comp,svg .l2p-incomp,svg .l2p-neg,svg .l2p-pos,svg .l2p-nc
 .l2estado{text-align:center;font-weight:700;margin:4px 0 0}.l2estado.bom{color:var(--ok)}.l2estado.ruim{color:var(--warn)}
 .l3gli{width:100%;max-width:420px;height:auto;display:block}.l3glib{fill:color-mix(in srgb,var(--p1) 18%,transparent);stroke:var(--ink);stroke-width:1.5}
 .mbox.convite{max-width:440px;text-align:left}.convic{font-size:34px;line-height:1;margin-bottom:8px}
+
+/* ---------- Para hoje, busca e convite para o laboratório (28/12/2026) ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hj{background:var(--glass);border:1px solid var(--gline);border-radius:20px;box-shadow:var(--sh);padding:16px 18px;margin:12px 0}
+.hj h2{margin:0 0 2px;font-size:20px}.hj p{margin:0 0 12px}
+.hj.ok{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 16px}.hj.ok p{margin:0;flex:1 1 200px}.hj.ok .hjms{flex-basis:100%;margin:4px 0 0}
+.hjok{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--oks);color:var(--ok);font-weight:700;flex:none}
+.hjms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px;margin-bottom:14px}
+.hjm{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border-radius:14px;border:1px solid var(--gline);background:var(--glass2);color:var(--ink);text-decoration:none;line-height:1.3}
+.hjm:hover{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+.hjm b,.hjm .sm{display:block}.hjm b{font-size:15px}
+.hjn{width:30px;height:30px;border-radius:50%;background:var(--mc);color:#fff;font-weight:700;display:grid;place-items:center;flex:none}
+.hjt{margin-left:12px;white-space:nowrap}
+.buscabtn{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;margin:12px 0 4px;padding:8px 16px;border-radius:999px;border:1px solid var(--gline);background:var(--glass2);color:var(--mut);font:inherit;font-size:16px;text-align:left;cursor:pointer}
+.buscabtn svg{width:20px;height:20px;flex:none;color:var(--ink)}.buscabtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.buscabtn:hover{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+body.prova #btnBusca{display:none}
+html.semrolar{overflow:hidden}
+.busca{position:fixed;inset:0;z-index:55;overflow-y:auto;overscroll-behavior:contain;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bbox{max-width:760px;margin:auto;padding:0 max(4vw,14px) 60px}
+.btopo{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;padding:12px 0;background:var(--bg)}
+.btopo>svg{position:absolute;left:14px;width:20px;height:20px;color:var(--mut);pointer-events:none}
+.btopo input{flex:1;min-width:0;min-height:48px;padding:8px 12px 8px 44px;border-radius:999px;border:1.5px solid var(--gline);background:var(--bg2);color:var(--ink);font:inherit;font-size:17px}
+.btopo .btn{min-height:44px;flex:none}
+.bex{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.busca .chipb{min-height:44px}
+.bsec{margin:18px 0}.bsec h3{margin:0 0 8px;font-size:16px}.bsec h3 .mut{font-weight:500}
+.bsec ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.bit{display:block;padding:10px 14px;border-radius:14px;border:1px solid var(--gline);background:var(--bg2);color:var(--ink);text-decoration:none;line-height:1.4;overflow-wrap:anywhere}
+.busca details.bit{margin:0;box-shadow:none;background:var(--bg2)}.bit summary{cursor:pointer;list-style:none;font-weight:400}.bit summary::-webkit-details-marker{display:none}
+.bit p{margin:8px 0 2px;padding-top:8px;border-top:1px solid var(--gline)}
+a.bit:hover,details.bit:hover{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+.bit b{display:block;font-weight:600}.btx{display:block;color:var(--mut);font-size:15px}
+.bmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13px;color:var(--mut);margin-bottom:2px}
+.bmod{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--ink)}.bmod::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--mc)}
+.bit mark{background:light-dark(#ffe58a,#5b4a12);color:var(--ink);border-radius:4px;padding:0 2px;margin:0 -2px}
+.convlab{display:flex;gap:14px;align-items:flex-start;text-align:left;max-width:520px;margin:22px auto 0}.convlab h2{margin:0 0 4px}.convlab p{margin:0 0 10px}
+.convlic svg{width:32px;height:32px}
+.delab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:10px 14px;margin:0 0 14px;border-radius:14px;border:1px solid var(--gline);background:var(--glass2)}
+.modmais{justify-content:center;margin-top:12px}
+html.a11y-contraste .busca{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+body.jaestuda .inicio .lead,body.jaestuda .inicio .ofere{display:none}
+@media(max-width:760px){body.pinicio #btnBusca{display:none}}
+@media(max-width:350px){body.pinicio .topin{gap:6px}body.pinicio .brand{font-size:13.5px!important}}
+.bat{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:2px}.bat::-webkit-scrollbar{display:none}.bat .chipb{flex:none;padding:4px 12px}
+.bsec{scroll-margin-top:76px}
+.modal.passo .lhead{flex-wrap:nowrap;align-items:flex-start}.modal.passo .lhead .chip{border-radius:14px}.modal.passo .lhead .btn{flex:none}
+@media(max-width:560px){.modal.passo .lnav .btn{font-size:15px;padding-inline:10px}.modal.passo .mbox{padding:12px}.modal.passo{padding:10px}}
+.delab .btn{font-size:14px;padding-inline:12px}.delab .row{gap:8px}

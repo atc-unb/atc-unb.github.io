@@ -34,7 +34,8 @@ Pendências:
 4. Quando o professor mandar o plano de ensino de 2027.1: preencher dataProva em cada modulo-N/modulo.js. A liberação dos módulos é manual, feita pelo Gabriel (decisão de 28/12/2026), pelo campo pronto de cada módulo em core/config.js ("Disponível" ou "Em breve"). Por enquanto os quatro módulos ficam disponíveis. A ideia para o semestre continua: começar com o Módulo 1, liberar o próximo ao terminar cada um e manter os anteriores abertos.
 5. Opcional: verificação da marca no Google (Branding) para trocar o endereço do Supabase pelo nome do site na tela de login. Hoje há um aviso explicando o endereço na janela "Antes de entrar" e na página de privacidade.
 6. Antes de abrir para a turma: painel, "Apagar os dados do semestre".
-7. Redesign "Atlas da célula": ajustes do primeiro feedback e do teste de usabilidade publicados; aguardando nova revisão do Gabriel (telas em /mnt/project-files/redesign/atlas/).
+7. "Para hoje", busca e ligação com o laboratório publicados em 28/12/2026; aguardando o feedback do Gabriel.
+8. Redesign "Atlas da célula": ajustes do primeiro feedback e do teste de usabilidade publicados; aguardando nova revisão do Gabriel (telas em /mnt/project-files/redesign/atlas/).
 
 ## Estilo didático aprovado (trilha 1 do Módulo 2 é o modelo)
 
@@ -94,7 +95,7 @@ Se mudar a lista de arquivos de um módulo, atualizar a lista BASE e a VERSAO do
 
 ## Como testar
 
-Os testes estão em dev/testes/. Eles usam Playwright com o Chrome e um servidor local na raiz do site (python3 -m http.server 8765). O mock-supabase.js imita o banco para testar login, painel e avisos de erro sem tocar no Supabase de verdade. O m2.js percorre todas as trilhas, abas, treino e simulado do Módulo 2; o m3.js faz o mesmo no Módulo 3. Revisão geral (feita em 14/12/2026, sem nenhum problema no site): o revisao.js abre todas as telas dos 4 módulos, mais início, perfil, painel e privacidade, no celular e no computador, nos temas claro e escuro, e percorre todas as trilhas; ele acusa erro de JavaScript, arquivo 404, imagem quebrada, rolagem lateral e página sem h1. O t10.js testa a janela de confirmar o nome. O dados.js confere os dados sem navegador: figuras e imagens citadas existem, arquivos no sw.js, gabaritos válidos, trechos da caça ao erro, V/F repetidos, tutor apontando para passos que existem e CHAVES do mesmo tamanho que OPEN. Em 14/12/2026 os caminhos antigos (/home/claude/...) dos testes t1 a t9 e conselho.js foram trocados por caminhos relativos, e o t6 passou a abrir o menu de aparência antes de escolher o tema. Os caminhos do Playwright e do Chrome no começo dos arquivos são os do ambiente do Claude; ajustar se mudar.
+Os testes estão em dev/testes/. Eles usam Playwright com o Chrome e um servidor local na raiz do site (python3 -m http.server 8765). O mock-supabase.js imita o banco para testar login, painel e avisos de erro sem tocar no Supabase de verdade. O m2.js percorre todas as trilhas, abas, treino e simulado do Módulo 2; o m3.js faz o mesmo no Módulo 3. Revisão geral (feita em 14/12/2026, sem nenhum problema no site): o revisao.js abre todas as telas dos 4 módulos, mais início, perfil, painel e privacidade, no celular e no computador, nos temas claro e escuro, e percorre todas as trilhas; ele acusa erro de JavaScript, arquivo 404, imagem quebrada, rolagem lateral e página sem h1. O t10.js testa a janela de confirmar o nome e o t13.js o "Para hoje", a busca e o convite para o laboratório. O dados.js confere os dados sem navegador: figuras e imagens citadas existem, arquivos no sw.js, gabaritos válidos, trechos da caça ao erro, V/F repetidos, tutor apontando para passos que existem e CHAVES do mesmo tamanho que OPEN. Em 14/12/2026 os caminhos antigos (/home/claude/...) dos testes t1 a t9 e conselho.js foram trocados por caminhos relativos, e o t6 passou a abrir o menu de aparência antes de escolher o tema. Os caminhos do Playwright e do Chrome no começo dos arquivos são os do ambiente do Claude; ajustar se mudar.
 
 ## Material de origem do Módulo 3
 
@@ -215,6 +216,18 @@ O Gabriel pediu uma revisão de problemas simples que deveriam ter sido vistos a
 - Lacunas: "Conferir" sem nada marcado revelava todas as respostas; agora avisa para escolher antes. No celular de 320 px, pares com palavras longas (M4) vazavam para o lado; agora quebram em duas linhas.
 - Questões: nenhuma com opções repetidas, gabarito fora das opções, explicação vazia ou enunciado repetido dentro do mesmo tipo.
 - Checklist para as próximas etapas: rodar dev/testes/revisao.js e dados.js, procurar "figura/enunciado/experimento/nesse" em questões novas, abrir cada tela em 320 px nos dois temas e clicar todos os botões.
+
+## Para hoje, busca e trilha ligada ao laboratório (28/12/2026)
+
+Pedido do Gabriel: melhorar a experiência do aluno. As três peças:
+
+- **Para hoje** (core/parahoje.js, cartão na página inicial e rota #hoje de cada módulo): junta flashcards vencidos, questões vencidas e erros para refazer dos quatro módulos. Rodada de até 10 questões e 5 flashcards por módulo; no fim, o botão segue para o próximo módulo com pendência. Só entra item que o aluno ainda não viu hoje, ou questão que errou e ainda não acertou de novo, para a lista acabar no mesmo dia. Por isso o número pode ser menor que o "para revisar agora" de dentro do módulo, que conta tudo o que venceu. As rodadas feitas no dia ficam em atc-hoje (só no navegador). O cartão não aparece para quem nunca respondeu nada. Com login, a página inicial traz da conta o progresso mais novo (baixarTodos em core/nuvem.js: primeiro só a data de cada módulo, depois só o que mudou).
+- **Busca** (core/busca.js; lupa no topo, campo na página inicial, tecla /): procura nos passos das trilhas, nas atividades, nas questões e nos flashcards dos módulos com pronto:true. O índice é montado na hora a partir de licoes.js e questoes.js, então conteúdo novo entra sozinho. Ignora acento, plural e gênero, entende letra grega (ω = ômega) e índices (H₂O = H2O), e sugere a palavra parecida quando há erro de digitação. Sinônimos ficam na lista SIN. O passo abre numa janela, sem mudar o lugar salvo na trilha. O botão Voltar do celular traz a busca de volta. No simulado a busca some.
+- **Trilha → laboratório** (core/atividades.js): no fim da trilha aparece "Quer testar isso na prática?" com a atividade do mesmo assunto, já no exercício certo quando dá (LABMOD.abrir(aba, trilha) em cada lab.js). Têm convite: M1 t4, t5, t8 e t9; M2 t2, t9, t10 e t11; M3 t4 a t8 e t12; M4 t1 a t3 e t5 a t8. As outras não têm atividade do assunto. Atividade nova: acrescentar em core/atividades.js, que ela entra no convite e na busca.
+- Endereços novos: #hoje, #lab/aba, #montar/aba, #passo-t9-5 (trilha 9, passo 5) e #questoes-v1.m3.
+- De passagem: o menu de cima não some mais ao trocar de aba no laboratório, e o "hoje: N de 20 respostas" da página inicial (sobra da meta antiga) virou "N respostas hoje".
+
+Simulação (cinco perfis e o professor, encenados pelo Claude): quem tem pressa no celular não via o botão da revisão sem rolar, então quem já respondeu algo não vê mais o parágrafo e os três itens de apresentação da página inicial (o aluno novo continua vendo); o repetente achou desanimador ver uma pilha grande, daí a rodada curta; quem usa só celular pediu atalhos para cada grupo de resultados; o aluno de outro curso escreve "lipídio" e "triglicerídeo", daí os sinônimos; o professor pediu a busca fora do simulado e as questões sem mostrar a resposta. Teste: dev/testes/t13.js.
 
 ## Capacidade do Supabase (conta feita em 14/12/2026)
 

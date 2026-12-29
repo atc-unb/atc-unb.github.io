@@ -40,7 +40,7 @@ function limpo(v){const b={q:{},lic:{},fc:{},xp:0,days:0,last:'',combo:0,best:0,
   if(typeof o.meta!=='number'||!(o.meta>=5&&o.meta<=200))o.meta=20;return o;}
 try{const raw=localStorage.getItem(KEY);if(raw)ST=limpo(JSON.parse(raw));}catch(e){}
 const save=()=>{ST.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}if(window.NUVEM)NUVEM.salvar(ST);};
-window.ATC={get ST(){return ST},set ST(v){ST=limpo(v);try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}},KEY,redraw:()=>go(),get items(){return ITEMS},abrirQuestoes:ids=>startSession(ids.map(i=>BYID[i]).filter(Boolean),{title:'Questões'})};
+window.ATC={get ST(){return ST},set ST(v){ST=limpo(v);try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}},KEY,redraw:()=>go(),get items(){return ITEMS},abrirPasso:(t,s)=>openCard(t,s),abrirQuestoes:ids=>startSession(ids.map(i=>BYID[i]).filter(Boolean),{title:'Questões'})};
 
 /* ================= Itens ================= */
 const ITEMS=[];
@@ -130,19 +130,35 @@ const ICON={
  resumo:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>'};
 
 /* ================= Rotas ================= */
-const ROUTES={praticar:vPraticar,revisar:vRevisar,inicio:vHome,trilhas:vTrilhas,treino:vTreino,provas:vProvas,simulado:vSimulado,lab:vLab,montar:vMontar,cartoes:vCartoes,erro:vErro,lacunas:vLacunas,dissertativas:vDiss,caderno:vCaderno,vespera:vVespera};
+const ROUTES={praticar:vPraticar,revisar:vRevisar,inicio:vHome,trilhas:vTrilhas,treino:vTreino,provas:vProvas,simulado:vSimulado,lab:vLab,montar:vMontar,cartoes:vCartoes,erro:vErro,lacunas:vLacunas,dissertativas:vDiss,caderno:vCaderno,vespera:vVespera,hoje:vHoje};
 let S=null; // sessão de questões ativa
 const HUBS=['praticar','revisar'];
-function go(){const saiu=LS&&location.hash!=='#licao-'+LS.id?{id:LS.id,step:LS.step}:null;S=null;LS=null;FC=null;let h=(location.hash||'#inicio').slice(1);if(ROUTES[h]&&h!=='inicio'&&!HUBS.includes(h)&&!MOD.recursos.includes(h))h='inicio';
+function go(){const saiu=LS&&location.hash!=='#licao-'+LS.id?{id:LS.id,step:LS.step}:null;S=null;LS=null;FC=null;document.body.classList.remove('prova');if(MODAL){MODAL=null;document.querySelectorAll('.modal.passo').forEach(x=>x.remove());}
+  let h=(location.hash||'#inicio').slice(1);
+  /* endereços vindos da busca e do fim da trilha: #lab/aba, #montar/aba, #passo-t7-5, #questoes-v1.m3 */
+  const ab=/^(lab|montar)\/(\w+)$/.exec(h),ps=/^passo-(t\d+)-(\d+)$/.exec(h),qq=/^questoes-([\w.]+)$/.exec(h);
+  if(ab){h=ab[1];abreAba(h,ab[2]);}if(DELAB&&!(ab&&DELAB.rota===ab[0]))DELAB=null;
+  if(ps&&TR[ps[1]]&&TR[ps[1]].cards[ps[2]-1])h='trilhas';
+  if(ROUTES[h]&&h!=='inicio'&&h!=='hoje'&&!HUBS.includes(h)&&!MOD.recursos.includes(h))h='inicio';
   if(!ROUTES[h]&&!(h.startsWith('licao-')&&TR[h.slice(6)]))h='inicio';
   const g=grupoDe(h);document.body.classList.toggle('foco',h.startsWith('licao-'));
   document.querySelectorAll('#nav a,#bnav a').forEach(a=>{const on=a.dataset.g===g;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   if(h.startsWith('licao-')&&TR[h.slice(6)])vLicao(h.slice(6));else (ROUTES[h]||vHome)();
-  if((g==='praticar'||g==='revisar')&&!HUBS.includes(h))main.insertAdjacentHTML('afterbegin',subnav(g,h));
+  if((g==='praticar'||g==='revisar')&&!HUBS.includes(h))moldura(h);
+  if(ps&&h==='trilhas'){let vb=false;try{vb=!!sessionStorage.getItem('atc-da-busca');sessionStorage.removeItem('atc-da-busca');}catch(e){}openCard(ps[1],ps[2]-1,vb);}
+  if(qq){const its=qq[1].split('.').map(i=>BYID[i]).filter(Boolean);if(its.length)startSession(shuf(its),{title:'Questões da busca',again:()=>startSession(shuf(its),{title:'Questões da busca'})});}
   const pendente=saiu&&!(ST.lic[saiu.id]&&ST.lic[saiu.id].done)&&saiu.step>0;
-  if(h!=='inicio'&&!(pendente&&!h.startsWith('licao-')))marcarLugar(h);
+  if(h!=='inicio'&&h!=='hoje'&&!ps&&!(pendente&&!h.startsWith('licao-')))marcarLugar(h);
   window.scrollTo(0,0);hud();
   if(pendente)toast(`Seu lugar ficou salvo no passo ${saiu.step+1}. Volte quando quiser.`);}
+/* abre o laboratório ou as montagens já na aba pedida; t = trilha de onde o aluno veio, para começar pelo assunto dela */
+let DELAB=null;
+function abreAba(h,aba){const t=DELAB&&DELAB.rota===h+'/'+aba?DELAB.t:null;
+  if(h==='lab'){if(window.LABMOD)LABMOD.abrir(aba,t);else if(['comp','trans','trad','tudo'].includes(aba))LAB.tab=aba;}
+  else if(['forq','ord','mol'].includes(aba)){MT.tab=aba;if(aba==='ord'&&t)MT.o={t7:0,t8:6}[t]||0;}}
+/* menu da seção e, para quem veio do fim de uma trilha, o caminho de volta. Pode ser chamada de novo quando a tela é redesenhada. */
+function moldura(h){if(main.querySelector('.subnav'))return;const tr=DELAB&&TR[DELAB.t],nx=tr&&TRILHAS[TRILHAS.indexOf(tr)+1];
+  main.insertAdjacentHTML('afterbegin',subnav(grupoDe(h),h)+(tr?`<div class="delab"><span class="sm">Você veio da trilha <b>${esc(tr.titulo)}</b>.</span><span class="row"><button class="btn sm" data-act="treinoT" data-t="${tr.id}">Treinar esta trilha</button>${nx?`<a class="btn sm" href="#licao-${nx.id}">Próxima trilha →</a>`:''}</span></div>`:''));}
 function subnav(g,h){const G=GRUPOS.find(x=>x.k===g);const rs=G.rotas.filter(r=>!HUBS.includes(r)&&MOD.recursos.includes(r));
   return `<nav class="subnav" aria-label="${G.nome}"><a class="subvolta" href="${G.href}">← ${G.nome}</a>${rs.map(r=>`<a href="#${r}" class="${r===h?'on':''}"${r===h?' aria-current="page"':''}>${NOMES[r]}</a>`).join('')}</nav>`;}
 /* guarda onde o aluno parou, para o "Continuar de onde parei" */
@@ -302,8 +318,11 @@ function lessonDone(){
   const nx=TRILHAS[TRILHAS.indexOf(tr)+1];document.body.classList.remove('foco');
   main.innerHTML=`<div class="qwrap fim" style="text-align:center"><div class="endbig" style="color:${PCOL[tr.parte]}">✓</div><h1>Trilha concluída</h1><p class="lead mut">${esc(tr.titulo)}${first?' · +50 XP':''}</p>
   <p>Agora fixe com recuperação ativa: 10 questões só desta trilha, incluindo as da prova.</p>
-  <div class="fimops"><button class="btn pri big" data-act="treinoT" data-t="${tr.id}">Treinar esta trilha</button><button class="btn big" data-act="rever" data-t="${tr.id}">↺ Rever a trilha do começo</button>${nx?`<a class="btn big" href="#licao-${nx.id}">Próxima: ${esc(nx.titulo)} →</a>`:'<a class="btn big" href="#simulado">Ir para o simulado →</a>'}</div></div>`;
+  <div class="fimops"><button class="btn pri big" data-act="treinoT" data-t="${tr.id}">Treinar esta trilha</button><button class="btn big" data-act="rever" data-t="${tr.id}">↺ Rever a trilha do começo</button>${nx?`<a class="btn big" href="#licao-${nx.id}">Próxima: ${esc(nx.titulo)} →</a>`:'<a class="btn big" href="#simulado">Ir para o simulado →</a>'}</div>${convitePratica(tr.id)}</div>`;
   LS=null;}
+/* convite do fim da trilha para a atividade do laboratório ou das montagens que treina o mesmo assunto (core/atividades.js) */
+function convitePratica(t){const a=((window.ATIVIDADES||{})[MOD.n]||[]).find(x=>x.trilhas[t]);if(!a)return '';
+  return `<div class="card convlab"><span class="convlic">${ICON[a.rota.startsWith('lab')?'lab':'puzzle']}</span><div><h2 class="csub">Quer testar isso na prática?</h2><p>${esc(a.trilhas[t])}</p><a class="btn" href="#${a.rota}" data-act="delab" data-t="${t}">Abrir ${esc(a.nome)} →</a></div></div>`;}
 
 /* ================= Renderização de questões ================= */
 /* Figura junto da questão quando ela fala de uma molécula, tabela ou gráfico (regras em modulo-N/visuais.js) */
@@ -427,21 +446,23 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rep]');if(
 
 /* Revisão de um passo da trilha sem sair da sessão */
 let MODAL=null;
-function openCard(t,s){MODAL={t,s};drawModal();}
-function drawModal(){document.querySelectorAll('.modal').forEach(x=>x.remove());if(!MODAL)return;const tr=TR[MODAL.t],c=tr.cards[MODAL.s],n=tr.cards.length;
-  const d=document.createElement('div');d.className='modal';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+function openCard(t,s,busca){MODAL={t,s,busca,foco:document.activeElement};drawModal('x');}
+function fechaModal(){const f=MODAL&&MODAL.foco;MODAL=null;document.querySelectorAll('.modal.passo').forEach(x=>x.remove());if(f&&document.contains(f)&&f!==document.body)f.focus({preventScroll:true});}
+function drawModal(foco){document.querySelectorAll('.modal').forEach(x=>x.remove());if(!MODAL)return;const tr=TR[MODAL.t],c=tr.cards[MODAL.s],n=tr.cards.length;
+  const d=document.createElement('div');d.className='modal passo';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Passo da trilha '+tr.titulo);
   d.innerHTML=`<div class="mbox" style="--pc:${PCOL[tr.parte]}"><div class="lhead"><span class="chip c${tr.parte}">Trilha ${tr.id.slice(1)} · ${esc(tr.titulo)} · passo ${MODAL.s+1} de ${n}</span><button class="btn sm" data-mact="x">Fechar</button></div>
    <div class="lcard k-${c.k}" style="margin-top:10px">${c.k==='q'?`<span class="kind">PERGUNTA DESTE PASSO</span><p class="qs">${esc(c.q.s||c.q.q)}</p><p class="sm mut">Resposta: <b>${c.q.tipo==='vf'?(c.q.a?'Verdadeiro':'Falso'):esc(c.q.o[c.q.a])}</b>. ${esc(c.q.e)}</p>`:cardHTML(c,tr)}</div>
-   <div class="lnav"><button class="btn" data-mact="p" ${MODAL.s===0?'disabled':''}>← Passo anterior</button><button class="btn" data-mact="n" ${MODAL.s===n-1?'disabled':''}>Próximo passo →</button></div></div>`;
-  d.addEventListener('click',e=>{const b=e.target.closest('[data-mact]');if(e.target===d||(b&&b.dataset.mact==='x')){MODAL=null;d.remove();return;}if(!b)return;if(b.dataset.mact==='p')MODAL.s--;if(b.dataset.mact==='n')MODAL.s++;drawModal();});
-  document.body.appendChild(d);d.querySelector('[data-mact=x]').focus();}
+   <div class="lnav"><button class="btn" data-mact="p" ${MODAL.s===0?'disabled':''}>← Passo anterior</button><button class="btn" data-mact="n" ${MODAL.s===n-1?'disabled':''}>Próximo passo →</button></div>
+   ${LS||S?'':`<div class="row modmais">${MODAL.busca?'<button class="btn sm" data-mact="b">← Voltar para a busca</button>':''}<a class="btn sm" href="#licao-${tr.id}">Estudar esta trilha</a></div>`}</div>`;
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-mact]');if(e.target===d||(b&&b.dataset.mact==='x')){fechaModal();return;}if(!b)return;if(b.dataset.mact==='b'){history.back();return;}if(b.dataset.mact==='p')MODAL.s--;if(b.dataset.mact==='n')MODAL.s++;drawModal(b.dataset.mact);});
+  document.body.appendChild(d);const fo=d.querySelector(`[data-mact=${foco||'x'}]:not([disabled])`)||d.querySelector('[data-mact=x]');fo.focus();}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tutact]');if(!b)return;const act=b.dataset.tutact;
   if(act==='rever')openCard(b.dataset.t,+b.dataset.s);
   else if(act==='outra'){if(!S)return;const cur=S.items[S.i];const pool=shuf(ITEMS.filter(o=>o.c===b.dataset.c&&o.id!==cur.id&&!o.les&&!S.items.includes(o)));if(!pool.length){toast('Não há outra questão desse ponto.');return;}
     S.items.splice(S.i+1,0,pool[0]);b.disabled=true;b.textContent='Ela vem na próxima';const nb=$('#snext');if(nb)nb.textContent='Próxima →';}
   else if(act==='ia'){const box=b.closest('.tutor').querySelector('.iabox');box.hidden=!box.hidden;if(!box.hidden)box.querySelector('textarea').focus();}
   else if(act==='iago')askTutor(b);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&MODAL){MODAL=null;document.querySelectorAll('.modal').forEach(x=>x.remove());}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&MODAL)fechaModal();});
 
 /* ================= Sessões ================= */
 function pick(topics,kinds,n){
@@ -452,7 +473,7 @@ function pick(topics,kinds,n){
   const out=[];for(const arr of [due,fresh,rest])for(const i of arr){if(out.length>=n)break;if(!out.includes(i))out.push(i);}
   return shuf(out);}
 function startSession(items,opt){if(!items.length){toast('Nenhuma questão nesse filtro.');return;}
-  S={items,i:0,res:[],opt,t0:NOW()};drawS();}
+  S={items,i:0,res:[],opt,t0:NOW()};document.body.classList.toggle('prova',!!opt.sim);drawS();}
 function drawS(){
   const it=S.items[S.i],n=S.items.length;
   main.innerHTML=`<div class="qwrap"><div class="qtop"><span>${esc(S.opt.title)}</span><span>${S.i+1} de ${n}${ST.combo>=3?` · <span class="combo">${ST.combo} seguidas</span>`:''}</span></div>
@@ -460,19 +481,19 @@ function drawS(){
    <div class="lnav"><button class="btn" data-act="sexit">Sair</button><button class="btn pri" id="snext" data-act="snext" disabled>${S.i===n-1?'Ver resultado':'Próxima →'}</button></div></div>`;
   renderQ(it,$('#qc'),(ok,parcial)=>{S.res[S.i]={id:it.id,ok,parcial};const b=$('#snext');b.disabled=false;if(it.k!=='open')b.focus();});}
 function endSession(){
-  const r=S.res.filter(Boolean),n=S.items.length;let pts=0;r.forEach(x=>pts+=x.ok?(x.parcial?.5:1):0);
+  document.body.classList.remove('prova');const r=S.res.filter(Boolean),n=S.items.length;let pts=0;r.forEach(x=>pts+=x.ok?(x.parcial?.5:1):0);
   const nota=n?pts/n*10:0;const byT={};S.items.forEach((it,i)=>{const x=S.res[i];byT[it.t]=byT[it.t]||[0,0];byT[it.t][1]++;if(x&&x.ok)byT[it.t][0]+=x.parcial?.5:1;});
   const wrong=S.items.filter((it,i)=>!(S.res[i]&&S.res[i].ok));
   if(S.opt.sim){ST.sims.push({d:dayKey(),nota:Math.round(nota*10)/10,min:Math.round((NOW()-S.t0)/60000)});save();}
-  const title=S.opt.title,again=S.opt.again;
+  const title=S.opt.title,again=S.opt.again,hj=S.opt.hoje;if(hj&&r.length===n&&!HJ.c.length)HOJE.marcar(MOD.n);
   const tt=S.opt.trilha&&TR[S.opt.trilha],nxT=tt&&TRILHAS[TRILHAS.indexOf(tt)+1];
-  const segue=tt?(nxT?`<a class="btn pri" href="#licao-${nxT.id}">Próxima trilha: ${esc(nxT.titulo)} →</a>`:'<a class="btn pri" href="#simulado">Última trilha feita. Ir para o simulado →</a>'):'';
+  const segue=hj?(HJ.c.length?`<button class="btn pri" data-act="hojefc">Agora ${HJ.c.length===1?'1 flashcard':HJ.c.length+' flashcards'} →</button>`:hojeSegue()):tt?(nxT?`<a class="btn pri" href="#licao-${nxT.id}">Próxima trilha: ${esc(nxT.titulo)} →</a>`:'<a class="btn pri" href="#simulado">Última trilha feita. Ir para o simulado →</a>'):'';
   main.innerHTML=`<div class="qwrap"><span class="chip">${esc(title)}</span><div class="row" style="align-items:flex-end;gap:16px;margin:12px 0"><div class="endbig" style="color:${nota>=7?'var(--ok)':nota>=5?'var(--warn)':'var(--bad)'}">${nota.toFixed(1).replace('.',',')}</div><div class="mut">nota de 0 a 10<br>${pts.toString().replace('.',',')} de ${n} · ${Math.round((NOW()-S.t0)/60000)} min</div></div>
    ${tableHTML(['Trilha','Acertos'],Object.entries(byT).map(([t,v])=>[esc(TR[t].titulo),`${String(v[0]).replace('.',',')}/${v[1]}`]))}
    ${wrong.length?`<h2>Revise o que errou</h2><div class="list">${wrong.map(itemSummary).join('')}</div>`:'<p>Gabaritou. Bora para a próxima.</p>'}
    ${S.opt.quinze?`<div class="card" style="margin-top:16px"><p style="margin-top:0"><b>Para fechar:</b> 5 flashcards rápidos, menos de 2 minutos.</p><button class="btn pri" data-act="fc5">Fazer 5 flashcards</button></div>`:''}
    ${metaHTML()}
-   <div class="row" style="margin-top:18px">${segue}${wrong.length?`<button class="btn${segue?'':' pri'}" data-act="redoWrong">Refazer só os erros</button>`:''}<button class="btn" data-act="again">${tt?'Mais questões desta trilha':'Outra rodada'}</button><a class="btn" href="#inicio">Ver progresso</a></div></div>`;
+   <div class="row" style="margin-top:18px">${segue}${wrong.length?`<button class="btn${segue?'':' pri'}" data-act="redoWrong">Refazer só os erros</button>`:''}${hj?'':`<button class="btn" data-act="again">${tt?'Mais questões desta trilha':'Outra rodada'}</button>`}<a class="btn" href="#inicio">Ver progresso</a></div></div>`;
   LAST={wrong,again};S=null;}
 let LAST=null;
 function itemSummary(it){
@@ -540,13 +561,13 @@ const comp={A:'T',T:'A',G:'C',C:'G'},compR={A:'U',T:'A',G:'C',C:'G'};
 const rnd=(n,al='ACGT')=>Array.from({length:n},()=>al[Math.floor(Math.random()*al.length)]).join('');
 let LAB={tab:'comp'};
 function vLab(){
-  if(window.LABMOD){LABMOD.render(main,{premio:ok=>{ST.xp+=ok?8:1;if(ok)ST.combo++;else ST.combo=0;touchDay();save();hud();},esc});return;}
+  if(window.LABMOD){main.innerHTML='';const cx=document.createElement('div');main.appendChild(cx);LABMOD.render(cx,{premio:ok=>{ST.xp+=ok?8:1;if(ok)ST.combo++;else ST.combo=0;touchDay();save();hud();},esc});return;}
   const tabs=[['comp','Fita complementar'],['trans','Transcrição'],['trad','Tradução'],['tudo','Do gene à proteína']];
   main.innerHTML=`<h1>Laboratório de sequências</h1><p class="mut">Gere quantas sequências quiser. Se travar, abra o passo a passo, entenda, e faça a próxima sozinho.</p>
   <div class="tabs">${tabs.map(t=>`<button class="${LAB.tab===t[0]?'on':''}" data-act="labtab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div><div id="labq" class="qcard"></div>
   <h2>Tabela do código genético</h2><p class="mut sm">Leia a 1ª base na linha, a 2ª na coluna e ache a 3ª dentro da célula. Digite um códon para destacar:</p>
   <input class="ans" id="codsearch" maxlength="3" placeholder="ex.: GGA" style="max-width:200px"><div id="codres" class="sm" style="margin:6px 0"></div>${codonTable()}`;
-  labNew();$('#codsearch').addEventListener('input',e=>{const v=e.target.value.toUpperCase().replace(/T/g,'U').replace(/[^ACGU]/g,'');document.querySelectorAll('.codons span').forEach(s=>s.classList.toggle('hl',v.length===3&&s.dataset.c===v));
+  moldura('lab');labNew();$('#codsearch').addEventListener('input',e=>{const v=e.target.value.toUpperCase().replace(/T/g,'U').replace(/[^ACGU]/g,'');document.querySelectorAll('.codons span').forEach(s=>s.classList.toggle('hl',v.length===3&&s.dataset.c===v));
    $('#codres').textContent=v.length===3?`${v} → ${COD[v]==='*'?'parada':AA3[COD[v]]+(v==='AUG'?' (início)':'')}`:'';});}
 function codonTable(){const b='UCAG';let h='<div class="codons">';for(const x of b)for(const y of b){h+='<div>';for(const z of b){const c=x+y+z,a=COD[c];h+=`<span data-c="${c}" class="${a==='*'?'stop':c==='AUG'?'start':''}">${c} ${a==='*'?'parada':AA3[a]}</span>`}h+='</div>'}return h+'</div>';}
 function labNew(){
@@ -592,7 +613,7 @@ let MT={tab:'forq',o:0,sel:[]};
 function vMontar(){
   const tabs=[['forq','Forquilha de replicação'],['ord','Ordene os passos'],['mol','Classifique moléculas']];
   main.innerHTML=`<h1>Montagens</h1><p class="mut">Atividades de montar: a prova 2023.1 pediu para nomear as enzimas da forquilha; a 2025.2 pediu para classificar moléculas.</p>
-  <div class="tabs">${tabs.map(t=>`<button class="${MT.tab===t[0]?'on':''}" data-act="mttab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div><div id="mtb"></div>`;
+  <div class="tabs">${tabs.map(t=>`<button class="${MT.tab===t[0]?'on':''}" data-act="mttab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div><div id="mtb"></div>`;moldura('montar');
   const b=$('#mtb');
   if(MT.tab==='forq'){const names=FQ.map(f=>f[1]);
     b.innerHTML=`<div class="qcard"><p class="qs">Escreva o nome da enzima em cada número (prova 2023.1).</p><div class="figbox">${FIG.forquilha(false)}</div>
@@ -619,7 +640,22 @@ function vCartoes(){
 function fcStart(t,n){const now=NOW();const st=i=>ST.fc['c'+i]||{b:0,d:0};let idx=CARDS.map((c,i)=>i).filter(i=>!t||CARDS[i][0]===t);
   const due=idx.filter(i=>st(i).b&&st(i).d<=now).sort((a,b)=>st(a).b-st(b).b),nw=shuf(idx.filter(i=>!st(i).b)),rest=idx.filter(i=>st(i).b&&st(i).d>now).sort((a,b)=>st(a).d-st(b).d);
   FC={q:[...due,...nw,...rest].slice(0,n||20),i:0,flip:false};fcDraw();}
-function fcDraw(){if(!FC||FC.i>=FC.q.length){main.innerHTML=`<div class="qwrap" style="text-align:center"><div class="endbig" style="color:var(--p3)">✓</div><h1>Rodada concluída</h1><div class="row" style="justify-content:center"><button class="btn pri" data-act="fcgo2">Mais 20</button><a class="btn" href="#inicio">Início</a></div></div>`;return;}
+function fcStartIds(ids){const q=ids.map(i=>+i.slice(1)).filter(i=>CARDS[i]);if(!q.length)return;FC={q,i:0,flip:false,hoje:true};fcDraw();window.scrollTo(0,0);}
+/* ================= Para hoje (chega pelo cartão da página inicial, core/parahoje.js) ================= */
+let HJ=null;
+function vHoje(){
+  /* respostas de perguntas que saíram do site não podem ficar pendentes para sempre */
+  let velho=false;Object.entries(ST.q).forEach(([i,s])=>{if(s&&!BYID[i]&&s.b<5){s.b=5;velho=true;}});Object.entries(ST.fc).forEach(([i,s])=>{if(s&&!CARDS[+i.slice(1)]&&s.b){s.b=0;velho=true;}});if(velho)save();
+  HJ=HOJE.lista(ST);const its=HJ.q.map(i=>BYID[i]);
+  if(its.length)startSession(shuf(its),{title:'Para hoje · Módulo '+MOD.n,hoje:true,again:()=>vHoje()});
+  else if(HJ.c.length)fcStartIds(HJ.c);
+  else main.innerHTML=`<div class="qwrap" style="text-align:center"><div class="endbig" style="color:var(--ok)">✓</div><h1>Nada para revisar aqui hoje</h1><p class="mut">O que você acertou hoje volta nos próximos dias.</p><div class="row" style="justify-content:center">${hojeSegue()}<a class="btn" href="#inicio">Ir para o Módulo ${MOD.n}</a></div></div>`;}
+/* próximo módulo com revisão pendente, ou a volta para a página inicial */
+function hojeSegue(){const p=HOJE.modulos().find(x=>x.m.n!==MOD.n&&!x.feito);
+  return p?`<a class="btn pri" href="../modulo-${p.m.n}/#hoje">Seguir para o Módulo ${p.m.n}: ${HOJE.resumo(p)} →</a><a class="btn" href="../">Parar por aqui</a>`:'<a class="btn pri" href="../">Revisão de hoje completa. Voltar ao início →</a>';}
+function fcDraw(){if(FC&&FC.hoje&&FC.i>=FC.q.length){HOJE.marcar(MOD.n);
+    main.innerHTML=`<div class="qwrap" style="text-align:center"><div class="endbig" style="color:var(--ok)">✓</div><h1>Revisão do Módulo ${MOD.n} feita</h1><p class="mut">O que você acertou volta nos próximos dias. O que errou volta mais cedo.</p><div class="fimops">${hojeSegue()}</div></div>`;return;}
+  if(!FC||FC.i>=FC.q.length){main.innerHTML=`<div class="qwrap" style="text-align:center"><div class="endbig" style="color:var(--p3)">✓</div><h1>Rodada concluída</h1><div class="row" style="justify-content:center"><button class="btn pri" data-act="fcgo2">Mais 20</button><a class="btn" href="#inicio">Início</a></div></div>`;return;}
   const c=CARDS[FC.q[FC.i]];
   main.innerHTML=`<div class="qwrap"><div class="qtop"><span>Flashcards</span><span>${FC.i+1} de ${FC.q.length}</span></div><div class="pbar"><i style="width:${pct(FC.i/FC.q.length)}%;background:var(--p3)"></i></div>
    <div class="qcard flash${FC.flip?' virado':''}" data-act="fcflip" role="button" tabindex="0"><div>${tchip(c[0])}</div><div class="fr" style="margin-top:12px">${esc(c[1])}</div>${FC.flip?`<div class="bk">${esc(c[2])}</div>`:`<p class="mut sm" style="margin-top:16px">toque para virar${matchMedia('(hover:hover)').matches?' (ou aperte espaço)':''}</p>`}</div>
@@ -647,6 +683,8 @@ function vVespera(){main.innerHTML=window.VESPERA?VESPERA():'<h1>Resumo</h1><p c
 /* ================= Ações ================= */
 const ACT={
  rever(b){document.body.classList.add('foco');vLicao(b.dataset.t);window.scrollTo(0,0);},
+ delab(b){DELAB={t:b.dataset.t,rota:b.getAttribute('href').slice(1)};},
+ hojefc(){fcStartIds(HJ?HJ.c:[]);},
  lprev(){if(LS.step>0){LS.step--;drawLicao();}},
  lnext(){const n=TR[LS.id].cards.length;if(LS.step<n-1){LS.step++;drawLicao();window.scrollTo(0,0);}else lessonDone();},
  treinoT(b){const t=b.dataset.t;startSession(pick([t],['vf','fix','mc','mol','open'],10),{title:'Treino: '+TR[t].titulo,trilha:t,again:()=>ACT.treinoT(b)});},

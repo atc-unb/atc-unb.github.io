@@ -125,6 +125,10 @@ function clique(e){const tb=e.target.closest('[data-l3tab]');if(tb){S.tab=tb.dat
  const b=e.target.closest('[data-l3]');if(b){const a=b.dataset.l3;
   if(a==='novoag')novoAG();if(a==='novot')novoT();if(a==='novaq')novaQ();repinta();}}
 window.LABMOD={desc:'monte ácidos graxos, triacilglicerídeos e fosfolipídeos, transporte na membrana e açúcares',
+ /* aba pedida pela busca ou pelo fim da trilha; t = trilha de origem, para começar pelo assunto dela */
+ abrir(aba,t){if(!TABS.some(x=>x[0]===aba))return;S.tab=aba;
+  const cad={t6:1,t7:3,t8:2}[t];if(aba==='graxo'&&cad){do{novoAG()}while(S.ag.m.t!==cad);}
+  if(aba==='acucar'&&(t==='t4'||t==='t5')){const poli=t==='t5';do{novaQ()}while(/^Como são as ligações/.test(S.q.p)!==poli);}},
  render(main,api){API=api;ROOT=main;pinta();
   if(!main.dataset.l3on){main.dataset.l3on='1';main.addEventListener('click',e=>{if(location.hash.startsWith('#lab'))clique(e);});}}};
 })();

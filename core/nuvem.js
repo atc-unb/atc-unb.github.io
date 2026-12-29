@@ -122,7 +122,7 @@ N.sair=async()=>{const uid=N.user&&N.user.id;await flush();await sb.auth.signOut
   for(let n=1;n<=4;n++){const k='atc-m'+n+'-v1';try{const v=JSON.parse(localStorage.getItem(k)||'null');if(v&&v.uid&&v.uid===uid)localStorage.removeItem(k);}catch(e){}}
   if(window.ATC&&ATC.ST&&ATC.ST.uid===uid)ATC.ST={};
   desenhar();toastN('Você saiu. Seu progresso continua salvo na sua conta.');
-  if(window.ATC)ATC.redraw();};
+  if(window.ATC)ATC.redraw();if(window.INICIO_REDRAW)INICIO_REDRAW();};
 
 let fila=[],tSalvar=null,ultimoEstado=null,tFila=null;
 const FK='atc-fila';
@@ -152,6 +152,7 @@ async function aoEntrar(user){
   recuperarFila();if(fila.length)flush();
   desenhar();
   if(MOD&&window.ATC)await sincronizar();
+  else if(window.INICIO_REDRAW){await baixarTodos();INICIO_REDRAW();}
   if(window.ATC)ATC.redraw();
   if(!conf)pedirNome(true);
 }
@@ -159,6 +160,17 @@ function avisoConsentimentoPendente(){avisoPrivacidade(true);
   const no=document.querySelector('#privNo');if(no)no.onclick=async()=>{document.getElementById('privbox').remove();await sb.auth.signOut();desenhar();};
   const ok=document.querySelector('#privOk');if(ok){ok.textContent='Concordo';ok.onclick=async()=>{lsSet(CONSENT,new Date().toISOString());document.getElementById('privbox').remove();
     const {data}=await sb.auth.getSession();if(data&&data.session)aoEntrar(data.session.user);};}}
+
+/* Página inicial: traz da conta o progresso dos módulos que está mais novo que o deste navegador, para o "Para hoje"
+   mostrar também o que foi feito em outro aparelho. Primeiro só a data de cada módulo; o progresso inteiro, só do que mudou. */
+async function baixarTodos(){try{
+  const {data,error}=await sb.from('progresso').select('modulo,ts:estado->ts').eq('user_id',N.user.id);if(error||!data)return;
+  for(const r of data){const k='atc-m'+r.modulo+'-v1';let l=null;try{l=JSON.parse(lsGet(k)||'null');}catch(e){}
+    const deOutro=l&&l.uid&&l.uid!==N.user.id,tem=l&&!deOutro&&(Object.keys(l.q||{}).length||Object.keys(l.lic||{}).length);
+    if(tem&&(+r.ts||0)<=(l.ts||0))continue;
+    const x=await sb.from('progresso').select('estado').eq('user_id',N.user.id).eq('modulo',r.modulo).maybeSingle();
+    if(!x.error&&x.data&&x.data.estado&&(!tem||(x.data.estado.ts||0)>(l.ts||0)))lsSet(k,JSON.stringify(Object.assign({},x.data.estado,{uid:N.user.id})));}
+ }catch(e){}}
 
 async function sincronizar(){
   const {data,error}=await sb.from('progresso').select('estado,atualizado_em').eq('user_id',N.user.id).eq('modulo',MOD.n).maybeSingle();
