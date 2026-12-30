@@ -19,8 +19,15 @@ const limpa=h=>String(h||'').replace(/<br\s*\/?>|<\/(li|p|div|ul|ol)>/g,' ').rep
 /* ---------- Índice ---------- */
 let IDX=null,carregando=null;
 const TIPO={pega:'Pegadinha do professor',prof:'Como caiu na prova',dia:'No dia a dia'};
-async function lerModulo(n){const w={};
-  await Promise.all(['licoes','questoes'].map(async f=>{const r=await fetch(`${RAIZ}modulo-${n}/${f}.js`);if(!r.ok)throw new Error(f);new Function('window',await r.text())(w);}));return w;}
+/* lê o módulo dentro de um quadro invisível, para as variáveis dele não se misturarem com as da página
+   (a regra de segurança do site não deixa executar texto baixado com fetch) */
+function lerModulo(n){return new Promise((ok,erro)=>{const q=document.createElement('iframe');q.hidden=true;q.title='';q.setAttribute('aria-hidden','true');q.tabIndex=-1;
+  const url=f=>new URL(`${RAIZ}modulo-${n}/${f}.js`,location.href).pathname;
+  q.srcdoc=`<!DOCTYPE html><script src="${url('licoes')}"></script><script src="${url('questoes')}"></script>`;
+  const fim=setTimeout(()=>{q.remove();erro(new Error('demorou'));},20000);
+  q.onload=()=>{clearTimeout(fim);const j=q.contentWindow,w={};['TRILHAS','CARDS','VF','MC','OPEN','FIX'].forEach(k=>{w[k]=j[k]&&JSON.parse(JSON.stringify(j[k]));});q.remove();
+    w.TRILHAS&&w.CARDS&&w.VF?ok(w):erro(new Error('modulo '+n));};
+  document.body.appendChild(q);});}
 function carrega(){if(IDX)return Promise.resolve();if(carregando)return carregando;
   carregando=Promise.all(PRONTOS.map(async m=>{const w=MOD&&MOD.n===m.n&&window.TRILHAS?window:await lerModulo(m.n),n=m.n,out={passos:[],cards:[],qs:[],atv:[]};
     const ent=(a,tit,txt,x)=>{const t=normal(tit),b=normal(txt);a.push(Object.assign({n,tit,txt,t,b},x));};

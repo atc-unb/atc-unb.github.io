@@ -1,8 +1,8 @@
 // Teste 1: sem Supabase configurado (como fica antes de você criar a conta)
 const {chromium}=require('/opt/node-tools/node_modules/playwright');
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-proxy-server']});
-const p=await b.newPage({viewport:{width:1280,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.route('https://cdn.jsdelivr.net/**',r=>r.abort());await p.route('https://fonts.googleapis.com/**',r=>r.abort());
+const p=await b.newPage({serviceWorkers:'block',viewport:{width:1280,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('**/core/lib/supabase.js',r=>r.abort());await p.route('https://fonts.googleapis.com/**',r=>r.abort());
 await p.goto('http://localhost:8765/');await p.waitForTimeout(400);await p.screenshot({path:'/tmp/a_home.png'});
 console.log('mods',await p.$$eval('.modc',x=>x.length),'conta',await p.$eval('#conta',e=>e.innerHTML.length));
 await p.click('a.modc');await p.waitForTimeout(600);

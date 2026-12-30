@@ -5,8 +5,8 @@ const assert=require('assert');
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-proxy-server']});
 const errs=[],D=process.env.SHOTS;
 await Promise.all([[320,640],[390,844],[1280,900]].flatMap(t=>['dark','light'].map(m=>[...t,m])).map(async([w,h,tema])=>{
- const c=await b.newContext({viewport:{width:w,height:h}});await c.addInitScript(t=>localStorage.setItem('atc-tema',t),tema);
- const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
+ const c=await b.newContext({serviceWorkers:'block',viewport:{width:w,height:h}});await c.addInitScript(t=>localStorage.setItem('atc-tema',t),tema);
+ const p=await c.newPage();await p.route('**/core/lib/supabase.js',r=>r.abort());p.on('pageerror',e=>errs.push(e.message));
  await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());
  await p.goto('http://localhost:8765/modulo-2/#lab');await p.waitForSelector('.l2nav');
  const shot=async n=>{if(D)await p.screenshot({path:`${D}/${w}-${tema}-${n}.png`});};

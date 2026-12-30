@@ -283,3 +283,15 @@ Feita com o plugin ux-ui-audit (sondas de contraste, toque, títulos e heurísti
 Slides 01 (breve histórico da teoria atômica), 02 (configuração eletrônica), 03 (ligações covalentes em biomoléculas) e 04 (interações intermoleculares em sistemas aquosos); atividade de treino do tópico 1; provas P1 2022.1 (café), 2022.2 (frutas cítricas), 2023.1 (urina), 2023.2 (bebidas alcoólicas), 2024.1 (ácido hialurônico) e 2025.1 (ácido pantotênico). Convenções do professor seguidas no site: C–H, C–S e S–H são apolares; ordem de eletronegatividade HPSCNO; ligação de hidrogênio só com H ligado a N ou O; faixa de tampão pKa ± 1; nomes das interações (íon-dipolo, íon-dipolo induzido, dipolo-dipolo induzido, forças de dispersão).
 
 Recortes do M1 (fundo preto): /home/claude/tools/corte-m1.py. Recortes do M4 (fundo branco) feitos com o mesmo método, apagando título e rodapé.
+
+## Proteções do site (30/12/2026)
+
+Pedido do Gabriel. Nada muda na aparência.
+
+- Biblioteca de login guardada no site: core/lib/supabase.js é a cópia sem alterações do supabase-js 2.121.0 (dist/umd/supabase.js do npm). O site não usa mais o cdn.jsdelivr.net. Para atualizar: `npm pack @supabase/supabase-js@VERSAO`, copiar dist/umd/supabase.js mantendo a linha de comentário do topo com a versão nova, subir a VERSAO do sw.js e rodar t2, t10 e t14.
+- Regra de segurança (CSP) na tag meta do head de cada HTML: só roda código que está em arquivo do próprio site. Por isso, não escrever código dentro do HTML (`<script>…</script>`), nem `onclick="…"` em texto montado no JavaScript, nem eval/new Function: o navegador bloqueia. Ligar o clique com .onclick ou addEventListener. Página nova copia a tag meta de uma página existente. Se o endereço do Supabase mudar, trocar também na CSP (connect-src) dos 9 HTML.
+- O código que ficava dentro das páginas foi para core/tema.js (tema, no head de todas), core/inicio.js (página inicial) e core/404.js.
+- A busca (core/busca.js) lê os módulos num iframe invisível, no lugar do new Function.
+- Planilha do painel: texto que começa com = + - ou @ ganha um apóstrofo, para o Excel não executar como fórmula.
+- Testes: t14.js usa a biblioteca de verdade com o Supabase simulado (login completo), confere a CSP, a planilha e a busca. O dados.js acusa código dentro do HTML ou de servidor externo. Nos testes, interceptar **/core/lib/supabase.js e abrir a página com serviceWorkers:'block' (senão o service worker entrega a biblioteca guardada).
+- Assuntos de segurança em aberto não entram neste documento, porque o repositório é público; ficam na conversa com o Gabriel.

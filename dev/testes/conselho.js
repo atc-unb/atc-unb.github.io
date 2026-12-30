@@ -4,8 +4,8 @@ const CFG=fs.readFileSync(__dirname+'/../../core/config.js','utf8').replace("sup
 const U='http://localhost:8765';const F=[];const note=(who,s)=>{F.push(who+': '+s);console.log(who+': '+s);};
 async function ctxFor(b,opt,login){const c=await b.newContext(opt);
   await c.route('https://fonts.googleapis.com/**',r=>r.abort());
-  if(login){await c.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({body:MOCK,contentType:'text/javascript'}));await c.route('**/core/config.js',r=>r.fulfill({body:CFG,contentType:'text/javascript'}));}
-  else await c.route('https://cdn.jsdelivr.net/**',r=>r.abort());
+  if(login){await c.route('**/core/lib/supabase.js',r=>r.fulfill({body:MOCK,contentType:'text/javascript'}));await c.route('**/core/config.js',r=>r.fulfill({body:CFG,contentType:'text/javascript'}));}
+  else await c.route('**/core/lib/supabase.js',r=>r.abort());
   return c;}
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-proxy-server']});
 /* ---------- ANA: caloura, celular 360 ---------- */

@@ -5,7 +5,7 @@ const CFG=fs.readFileSync(__dirname+'/../../core/config.js','utf8').replace("sup
 const OUT=process.argv[2]||'/tmp';
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-proxy-server']});
 const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});
-await ctx.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({body:MOCK,contentType:'text/javascript'}));
+await ctx.route('**/core/lib/supabase.js',r=>r.fulfill({body:MOCK,contentType:'text/javascript'}));
 await ctx.route('https://fonts.googleapis.com/**',r=>r.abort());
 await ctx.route('**/core/config.js',r=>r.fulfill({body:CFG,contentType:'text/javascript'}));
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));

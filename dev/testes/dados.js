@@ -29,5 +29,8 @@ for(let m=1;m<=4;m++){const D=R+`modulo-${m}/`;
  const MOD=W.MOD||{};const provas=Object.keys(MOD.provas||{});
  [...(W.VF||[]),...(W.MC||[]),...(W.FIX||[])].forEach(x=>{const s=x[x.length-1];const ano=(String(s).match(/20\d\d\.\d/)||[])[0];if(ano&&provas.length&&!provas.includes(ano))out.push(`M${m}: fonte ${s} sem prova cadastrada`);});
  console.log(`M${m}: trilhas ${T.length}, VF ${(W.VF||[]).length}, FIX ${(W.FIX||[]).length}, MC ${(W.MC||[]).length}, OPEN ${(W.OPEN||[]).length}, CARDS ${(W.CARDS||[]).length}, conceitos ${(W.CONCEITOS||[]).length}, provas ${provas}`);}
+/* regra de segurança (CSP): nenhum código dentro do HTML nem de servidor externo */
+['404.html','index.html','privacidade.html','painel/index.html','perfil/index.html',...[1,2,3,4].map(m=>`modulo-${m}/index.html`)].forEach(f=>{const h=fs.readFileSync(R+f,'utf8');
+ if(!h.includes("script-src 'self';"))out.push(f+': sem a regra de segurança');if(/<script>|<script[^>]+src="(https?:)?\/\/|\son\w+="/.test(h))out.push(f+': código que a regra de segurança bloqueia');});
 if(fs.readFileSync(R+'core/trilhas.js','utf8')!==require('../trilhas.js'))out.push('core/trilhas.js está velho: rodar node dev/trilhas.js');
 console.log([...new Set(out)].join('\n')||'NADA');

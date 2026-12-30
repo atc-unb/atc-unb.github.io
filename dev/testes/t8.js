@@ -4,7 +4,7 @@ const CFG=`window.ATC_CONFIG=${JSON.stringify({supabaseUrl:'https://x.supabase.c
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-proxy-server']});
 for(const vp of [{width:390,height:844,n:'m'},{width:1280,height:860,n:'d'}]){
 const ctx=await b.newContext({viewport:{width:vp.width,height:vp.height},colorScheme:'light'});
-await ctx.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({body:MOCK,contentType:'text/javascript'}));
+await ctx.route('**/core/lib/supabase.js',r=>r.fulfill({body:MOCK,contentType:'text/javascript'}));
 await ctx.route('https://fonts.googleapis.com/**',r=>r.abort());await ctx.route('**/core/config.js',r=>r.fulfill({body:CFG,contentType:'text/javascript'}));
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto('http://localhost:8765/modulo-4/');await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(700);

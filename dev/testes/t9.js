@@ -3,7 +3,7 @@ const MOCK=fs.readFileSync(__dirname+'/mock-supabase.js','utf8');
 const CFG=`window.ATC_CONFIG=${JSON.stringify({supabaseUrl:'https://x.supabase.co',supabaseKey:'anon',semestre:'2027.1',modulos:[{n:1,nome:'Química da vida',resumo:'a',cor:'#b0479f',pronto:false},{n:2,nome:'Proteínas e enzimas',resumo:'b',cor:'#a3127f',pronto:false},{n:3,nome:'Carboidratos, lipídeos e membranas',resumo:'c',cor:'#6a2c91',pronto:false},{n:4,nome:'Ácidos nucleicos e célula',resumo:'d',cor:'#4b2373',pronto:true}]})};`;
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-proxy-server']});
 const ctx=await b.newContext({viewport:{width:390,height:844}});
-await ctx.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({body:MOCK,contentType:'text/javascript'}));
+await ctx.route('**/core/lib/supabase.js',r=>r.fulfill({body:MOCK,contentType:'text/javascript'}));
 await ctx.route('https://fonts.googleapis.com/**',r=>r.abort());await ctx.route('**/core/config.js',r=>r.fulfill({body:CFG,contentType:'text/javascript'}));
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto('http://localhost:8765/');await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(500);

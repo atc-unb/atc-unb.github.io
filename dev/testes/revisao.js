@@ -2,12 +2,12 @@ const {chromium}=require('/opt/node-tools/node_modules/playwright');
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-proxy-server']});
 const out=[];
 for(const vp of [{n:'cel',width:390,height:844},{n:'pc',width:1280,height:900}])for(const tema of ['light','dark']){
- const ctx=await b.newContext({viewport:vp});await ctx.addInitScript(t=>{try{localStorage.setItem('atc-tema',t)}catch(e){}},tema);
+ const ctx=await b.newContext({serviceWorkers:'block',viewport:vp});await ctx.addInitScript(t=>{try{localStorage.setItem('atc-tema',t)}catch(e){}},tema);
  const p=await ctx.newPage();let cur='';
  p.on('pageerror',e=>out.push(`${vp.n}/${tema} ${cur} PAGEERR ${e.message}`));
  p.on('console',m=>{if(m.type()==='error'&&!/ERR_FAILED|ERR_BLOCKED|jsdelivr|fonts/.test(m.text()))out.push(`${vp.n}/${tema} ${cur} CONSOLE ${m.text()}`)});
  p.on('response',r=>{if(r.url().includes('localhost')&&r.status()>=400)out.push(`${vp.n}/${tema} ${cur} HTTP${r.status()} ${r.url()}`)});
- await p.route('https://cdn.jsdelivr.net/**',r=>r.abort());await p.route('https://fonts.googleapis.com/**',r=>r.abort());await p.route('**/*supabase.co/**',r=>r.abort());
+ await p.route('**/core/lib/supabase.js',r=>r.abort());await p.route('https://fonts.googleapis.com/**',r=>r.abort());await p.route('**/*supabase.co/**',r=>r.abort());
  const pages=['/','/perfil/','/painel/','/privacidade.html'];
  for(let m=1;m<=4;m++)for(const h of ['','#trilhas','#treino','#provas','#simulado','#lab','#montar','#cartoes','#erro','#lacunas','#dissertativas','#caderno','#vespera','#praticar','#revisar'])pages.push(`/modulo-${m}/${h}`);
  for(const u of pages){cur=u;await p.goto('http://localhost:8765'+u);await p.waitForTimeout(250);

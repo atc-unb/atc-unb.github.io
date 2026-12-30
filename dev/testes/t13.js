@@ -16,7 +16,7 @@ const conta=()=>{const o=Date.now()-30*36e5,u='u-a@t.com';localStorage.setItem('
 async function main(){const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-proxy-server']});const errs=[];
  const novo=async(w,h,tema,scripts)=>{const c=await b.newContext({viewport:{width:w,height:h},serviceWorkers:'block'});await c.addInitScript(t=>localStorage.setItem('atc-tema',t),tema);
   for(const s of scripts)await c.addInitScript(s);const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
-  await p.route(u=>!u.href.startsWith(U),r=>r.request().url().includes('supabase-js')?r.fulfill({contentType:'text/javascript',body:mock}):r.abort());return [c,p];};
+  await p.route(u=>!u.href.startsWith(U),r=>r.abort());await p.route('**/core/lib/supabase.js',r=>r.fulfill({contentType:'text/javascript',body:mock}));return [c,p];};
  for(const [w,h,tema] of [[320,640,'dark'],[390,844,'dark'],[390,844,'light'],[1280,900,'dark'],[1280,900,'light']]){
   const [c,p]=await novo(w,h,tema,[semente]);const shot=async n=>{if(D)await p.screenshot({path:`${D}/${w}-${tema}-${n}.png`});};
   const vaza=async q=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'rolagem lateral '+w+' '+q);

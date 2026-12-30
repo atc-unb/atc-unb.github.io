@@ -25,17 +25,21 @@ async function tudo(tabela,filtro){const sb=NUVEM.sb;let out=[],de=0;const passo
     const {data,error}=await q;if(error)throw error;out=out.concat(data||[]);if(!data||data.length<passo)break;de+=passo;}
   return out;}
 
-function tela(html){main.innerHTML=html;}
+function tela(html){main.innerHTML=html;
+  const e=document.getElementById('pentrar');if(e)e.onclick=()=>{const b=document.getElementById('btnEntrar');b&&b.click();};
+  const r=document.getElementById('precarga');if(r)r.onclick=()=>location.reload();}
+/* célula do CSV: texto que começa como fórmula (= + - @) ganha um apóstrofo, para o Excel não executar */
+const celula=v=>{let s=String(v);if(typeof v!=='number'&&/^[\s\u0000-\u001f]*[=+\-@＝＋－＠]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
 
 async function iniciar(){
   if(!NUVEM.ativo){tela(`<h1>Painel do monitor</h1><div class="card"><p>O login ainda não está configurado neste site (faltam os dados do Supabase em <code>core/config.js</code>).</p></div>`);return;}
-  if(!NUVEM.user){tela(`<h1>Painel do monitor</h1><div class="card"><p>Entre com a conta Google do monitor para ver o painel.</p><button class="btn pri" onclick="document.querySelector('#btnEntrar').click()">Entrar</button></div>`);return;}
+  if(!NUVEM.user){tela(`<h1>Painel do monitor</h1><div class="card"><p>Entre com a conta Google do monitor para ver o painel.</p><button class="btn pri" id="pentrar">Entrar</button></div>`);return;}
   if(!NUVEM.admin){tela(`<h1>Painel do monitor</h1><div class="card"><p>Esta página é só para a monitoria. Sua conta (${esc(NUVEM.user.email)}) não tem acesso.</p><a class="btn" href="../">Voltar aos módulos</a></div>`);return;}
   tela('<p class="mut">Buscando os dados da turma…</p>');
   let K,perfis,prog,resp;REPS=[];
   try{[K,perfis,prog,resp]=await Promise.all([conteudo(M),tudo('perfis'),tudo('progresso',q=>q.eq('modulo',M)),tudo('respostas',q=>q.eq('modulo',M))]);
     try{REPS=await tudo('reportes',q=>q.eq('modulo',M));}catch(e){REPS=null;}}
-  catch(e){tela(`<h1>Painel do monitor</h1><div class="card"><p>Não consegui buscar os dados: ${esc(e.message||e)}</p><button class="btn" onclick="location.reload()">Tentar de novo</button></div>`);return;}
+  catch(e){tela(`<h1>Painel do monitor</h1><div class="card"><p>Não consegui buscar os dados: ${esc(e.message||e)}</p><button class="btn" id="precarga">Tentar de novo</button></div>`);return;}
   try{desenhar(K,perfis,prog,resp);}catch(e){tela(`<h1>Painel do monitor</h1><div class="card"><p>Erro ao montar o painel: ${esc(e.message)}</p></div>`);console.error(e);}}
 
 let ORD={k:'ultimo',dir:-1},FILTRO='',REPS=[];
@@ -110,7 +114,7 @@ function desenhar(K,perfis,prog,resp){
   document.querySelectorAll('[data-rep-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Apagar este aviso?'))return;b.disabled=true;const id=+b.dataset.repDel;const {error}=await NUVEM.sb.from('reportes').delete().eq('id',id);
     if(error){alert('Não deu certo: '+error.message);b.disabled=false;return;}REPS=REPS.filter(x=>x.id!==id);desenhar(K,perfis,prog,resp);});
   document.getElementById('csv').onclick=()=>{const linhas=[['nome','email','ultimo_acesso','trilhas_concluidas','respostas','acerto_%','dias_de_estudo']].concat(lista.map(a=>[a.nome,a.email,a.ultimo?new Date(a.ultimo).toISOString().slice(0,10):'',a.lic,a.n,a.n?pct(a.acc):'',a.dias]));
-    const csv='﻿'+linhas.map(l=>l.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
+    const csv='﻿'+linhas.map(l=>l.map(celula).join(';')).join('\n');
     const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=`alunos-modulo-${M}-${C.semestre}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);};
   document.getElementById('limpar').onclick=async()=>{const t=prompt('Isso apaga os dados de TODOS os alunos e não tem volta. Para confirmar, digite APAGAR');
     if(t!=='APAGAR')return;const {error}=await NUVEM.sb.rpc('limpar_semestre');if(error){alert('Não deu certo: '+error.message);return;}alert('Dados do semestre apagados.');iniciar();};
