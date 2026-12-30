@@ -14,7 +14,7 @@ Site de estudo da monitoria de "Do Átomo à Célula" (UnB Ceilândia, prof. Lu�
 - Repositório: github.com/atc-unb/atc-unb.github.io (GitHub Pages, ramo main)
 - Nome da plataforma: fica como está (decisão do Gabriel, 28/12/2026)
 - Monitor e único administrador: Gabriel
-- Login com Google pelo Supabase (projeto lmnkducdizmefwgmkhyz). Tabelas: admins, perfis, progresso, respostas, reportes. As regras de acesso (RLS) estão em supabase/schema.sql e supabase/reportes.sql, já aplicadas.
+- Login com Google pelo Supabase (projeto lmnkducdizmefwgmkhyz). Tabelas: admins, perfis, progresso, respostas, reportes. As regras de acesso (RLS) estão em supabase/schema.sql e supabase/reportes.sql, e os limites em supabase/seguranca.sql, todos já aplicados (rodar o seguranca.sql de novo se um dia rodar os outros dois). No login do Supabase só o Google fica ligado.
 - Chaves: o config.js só pode ter a chave publicável do Supabase. Nunca colocar chave secret, service_role ou o segredo do OAuth do Google em arquivo do site nem no chat. Quem digita senha e segredo é o Gabriel.
 
 ## Situação em 28/12/2026
@@ -294,4 +294,5 @@ Pedido do Gabriel. Nada muda na aparência.
 - A busca (core/busca.js) lê os módulos num iframe invisível, no lugar do new Function.
 - Planilha do painel: texto que começa com = + - ou @ ganha um apóstrofo, para o Excel não executar como fórmula.
 - Testes: t14.js usa a biblioteca de verdade com o Supabase simulado (login completo), confere a CSP, a planilha e a busca. O dados.js acusa código dentro do HTML ou de servidor externo. Nos testes, interceptar **/core/lib/supabase.js e abrir a página com serviceWorkers:'block' (senão o service worker entrega a biblioteca guardada).
+- Banco (supabase/seguranca.sql, aplicado em 30/12/2026): "Apagar os dados do semestre" apaga também as contas de login dos alunos (as dos administradores ficam); limites de avisos (30 por dia com login, 60 por hora somando os visitantes), de respostas (5000 por dia por aluno) e de tamanho (progresso até 300 KB por módulo). O aluno só preenche as colunas que o site usa: se o site passar a gravar uma coluna nova em respostas ou reportes, liberar a coluna no grant insert desse arquivo.
 - Assuntos de segurança em aberto não entram neste documento, porque o repositório é público; ficam na conversa com o Gabriel.
